@@ -80,7 +80,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #
 </head>
 <body>
 <header class="top">
-  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v5.9.1</span></div>
+  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v6.0</span></div>
   <nav class="tabs" id="tabs">
     <button data-t="paste" class="on">1. पेस्ट</button>
     <button data-t="list">2. सवाल <i id="qcount">0</i></button>
@@ -350,6 +350,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #
 .bq.bkrow{display:grid;gap:2px 10px;margin:0 0 .3em}
 .blank{display:inline-block;width:65%;border-bottom:1px solid #444;height:.95em;vertical-align:baseline}
 .bq.split{break-inside:auto}
+.bq.tbl{display:block;margin:2px 0 .6em}.btbl{width:100%;border-collapse:collapse;font-size:.92em;line-height:1.35}.btbl th,.btbl td{border:.6pt solid #9a9a9a;padding:2px 6px;text-align:left;vertical-align:top}.btbl th{color:#fff;font-weight:700}.btbl tbody tr:nth-child(even) td{background:#f4f4f4}
 .nh1{font-size:1.6em;font-weight:700;justify-content:center;text-align:center;line-height:1.25}
 .nh2{font-size:1.12em;font-style:italic;justify-content:center;text-align:center}
 .nh3{color:#fff;font-weight:700;padding:3px 8px;border-radius:4px;justify-content:center;text-align:center;margin:.2em 0 .6em}
@@ -22197,11 +22198,21 @@ function stripMd(t) { return t.replace(/\*\*(.+?)\*\*/g, '$1').replace(/__(.+?)_
 function parseNotes(raw) {
   const lines = raw.replace(/\r/g, '').replace(/ /g, ' ').split('\n');
   const out = [], mk = (kind, text, prefix) => ({ id: uid++, kind, prefix: prefix || '', text, opts: [], extra: [], img: null });
-  let para = [];
+  let para = [], lastTbl = null;
   const flush = () => { if (para.length) { out.push(mk('p', para.join('\n'))); para = []; } };
   for (let L of lines) {
     L = L.replace(/\\([\\`*_{}\[\]()#+\-.!|>~:\/"'=])/g, '$1').replace(/[ \t]*\\[ \t]*$/, '').replace(/^>\s?/, '').trim();
-    if (!L) { flush(); continue; }
+    if (!L) { flush(); lastTbl = null; continue; }
+    if (/^\|.*\|/.test(L) || (L.startsWith('|') && L.split('|').length >= 3)) {
+      flush();
+      if (/^[\s|:\-–—]+$/.test(L)) continue;
+      const cells = L.replace(/^\|/, '').replace(/\|\s*$/, '').split('|').map(c => stripMd(c.trim()));
+      if (lastTbl && out[out.length - 1] === lastTbl) lastTbl.rows.push(cells);
+      else { lastTbl = { id: uid++, kind: 'table', prefix: '', text: '', rows: [cells], opts: [], extra: [], img: null }; out.push(lastTbl); }
+      lastTbl.text = lastTbl.rows.map(r => r.join(' | ')).join('\n');
+      continue;
+    }
+    lastTbl = null;
     if (/^([-–—_*=]\s*){3,}$/.test(L)) { flush(); continue; }
     L = L.replace(/^[•*\-–]\s+(?=(?:\*\*)?[\(\[]?\s*(?:[A-Ha-h]|[कखगघङच])\s*[\)\].:])/, '');
     let m;
@@ -22233,6 +22244,7 @@ function parseNotes(raw) {
     para.push(stripMd(L));
   }
   flush();
+  out.forEach(it => { if (it.kind === 'table') { const n = Math.max(...it.rows.map(r => r.length)); it.rows = it.rows.map(r => r.concat(Array(n - r.length).fill(''))); } });
   return { qs: out, pre: [] };
 }
 /* ---------- labels ---------- *//* ---------- labels ---------- */
@@ -22262,7 +22274,7 @@ function fmt(t) {
   t = String(t || '');
   if (S.slash === 'keep') return t;
   const sep = S.slash === 'line' ? '\n' : ' ';
-  t = t.replace(/[ \t]*\\[ \t]*/g, ' ').replace(/[ \t]+\/+[ \t]+/g, sep).replace(/([\u0900-\u097F।?)])\/(?=[A-Za-z(])/g, '$1' + sep).replace(/([A-Za-z?)])\/(?=[\u0900-\u097F(])/g, '$1' + sep).replace(/[ \t]*\/+[ \t]*$/gm, '').replace(/^[ \t]*\/+[ \t]*/gm, '');
+  t = t.replace(/[ \t]*\\[ \t]*/g, ' ').replace(/([\u0900-\u097F।?)][^\S\n]*)\/+[^\S\n]*(?=[A-Za-z(])/g, '$1' + sep).replace(/([A-Za-z?)][^\S\n]*)\/+[^\S\n]*(?=[\u0900-\u097F(])/g, '$1' + sep).replace(/[ \t]+\/+[ \t]*$/gm, '').replace(/^[ \t]*\/+[ \t]+/gm, '');
   return t.replace(/ {2,}/g, ' ').replace(/ *\n */g, '\n').trim();
 }
 const qText = q => fmt(q.text);
@@ -22401,13 +22413,40 @@ function noteSlide(d, sn) {
   E.fitPt = 0;
   return E;
 }
+function tableSlide(d, sn) {
+  const { E, m } = frame(sn), B = E.body, A = S.area || { x: 0, y: 0, w: 100, h: 100 };
+  const bx = B.x + B.w * A.x / 100, bw = B.w * A.w / 100, bh = B.h * A.h / 100;
+  let y = B.y + B.h * A.y / 100;
+  const head = d.head != null ? fmt(Q[d.head].text) + (d.cont ? (S.lang === 'en' ? ' (contd.)' : ' (जारी)') : '') : '';
+  if (head) { const hp = fitPt(head, bw, bh * 0.2, m * 72 * 0.06, 12, true, 1), hh = hp * 1.5 / 72 + 0.08; E.push({ k: 'text', x: bx, y, w: bw, h: hh, runs: [{ t: head, b: true, c: S.qNum }], pt: hp, al: S.qAlign || 'left', va: 'middle' }); y += hh + 0.06; }
+  const all = (Q[d.i].rows || []).map(r => r.map(c => fmt(c)));
+  const rows = [all[0] || [], ...all.slice(d.from, d.to)];
+  const n = Math.max(1, ...rows.map(r => r.length));
+  const lens = Array.from({ length: n }, (_, k) => Math.max(4, ...rows.map(r => Math.min(40, (r[k] || '').length))));
+  const tot = lens.reduce((a, b) => a + b, 0), colW = lens.map(l => bw * l / tot);
+  const avail = B.y + B.h * (A.y + A.h) / 100 - y;
+  let pt = m * 72 * 0.045, rh = [];
+  for (; pt > 8; pt -= 0.5) {
+    rh = rows.map((r, ri) => Math.max(...Array.from({ length: n }, (_, k) => nLines(r[k] || ' ', (colW[k] - 0.16) * 72, pt, ri === 0))) * pt * 1.42 / 72 + 0.12);
+    if (rh.reduce((a, b) => a + b, 0) <= avail) break;
+  }
+  E.push({ k: 'table', x: bx, y, w: bw, h: rh.reduce((a, b) => a + b, 0), rows, colW, rowH: rh, pt });
+  return E;
+}
 function slideList() {
   const L = []; if (S.titleSlide) L.push({ t: 'title' });
   const lim = port() ? 380 : 520; let grp = null;
   const flushG = () => { if (grp && (grp.items.length || grp.head != null)) L.push(grp); grp = null; };
+  let lastHead = null;
   Q.forEach((q, i) => {
+    if (q.kind === 'table') {
+      const h = grp ? grp.head : lastHead; flushG();
+      const per = port() ? 9 : 6, body = Math.max(1, (q.rows || []).length - 1);
+      for (let f = 1; f <= body; f += per) L.push({ t: 'table', i, from: f, to: Math.min(f + per, (q.rows || []).length), head: h, cont: f > 1 });
+      return;
+    }
     if (q.kind) {
-      if (['h1', 'h2', 'h3', 'hd'].includes(q.kind)) { flushG(); grp = { t: 'note', head: i, items: [], len: 0 }; return; }
+      if (['h1', 'h2', 'h3', 'hd'].includes(q.kind)) { flushG(); lastHead = i; grp = { t: 'note', head: i, items: [], len: 0 }; return; }
       if (!grp) grp = { t: 'note', head: null, items: [], len: 0 };
       const n = q.text.length + 20;
       if (grp.items.length && grp.len + n > lim) { const h = grp.head; flushG(); grp = { t: 'note', head: h, items: [], len: 0, cont: true }; }
@@ -22422,7 +22461,7 @@ function slideList() {
   if (S.ansPos === 'end') { const k = keyEntries(), per = port() ? 10 : 16; for (let j = 0; j < k.length; j += per) L.push({ t: 'key', lines: k.slice(j, j + per) }); }
   return L;
 }
-function renderSlide(d, sn) { if (!d || d.t === 'title') return slideEls(null, 0, sn); if (d.t === 'key') return keySlide(d.lines, sn); if (d.t === 'note') return noteSlide(d, sn); return slideEls(Q[d.i], d.i, sn, !d.ans); }
+function renderSlide(d, sn) { if (!d || d.t === 'title') return slideEls(null, 0, sn); if (d.t === 'key') return keySlide(d.lines, sn); if (d.t === 'note') return noteSlide(d, sn); if (d.t === 'table') return tableSlide(d, sn); return slideEls(Q[d.i], d.i, sn, !d.ans); }
 function slideEls(q, i, sn, noAns) {
   const { E, W, H, m, port, pad } = frame(sn);
   const bx0 = E.body.x, by0 = E.body.y, bw0 = E.body.w, bh0 = E.body.h;
@@ -22434,12 +22473,12 @@ function slideEls(q, i, sn, noAns) {
     const th = nLines(t, (bw - 0.14) * 72, tp, true) * tp * 1.45 / 72 + 0.1;
     const sp = st ? fitPt(st, bw, bh * 0.2, m * 72 * 0.055, 10, false, 2) : 0;
     const sh = st ? nLines(st, (bw - 0.14) * 72, sp, false) * sp * 1.45 / 72 + 0.1 : 0;
-    const cnt = (S.lang === 'en' ? 'Total Questions: ' : 'कुल प्रश्न: ') + Q.length, cp = m * 72 * 0.035, ch = cp * 1.5 / 72 + 0.1;
+    const qn = Q.filter(x => !x.kind).length, cnt = qn ? (S.lang === 'en' ? 'Total Questions: ' : 'कुल प्रश्न: ') + qn : '', cp = m * 72 * 0.035, ch = cp * 1.5 / 72 + 0.1;
     let y = by + (bh - th - sh - ch - pad) / 2;
     E.push({ k: 'text', x: bx, y, w: bw, h: th, runs: [{ t, b: true, c: S.qFg }], pt: tp, al: 'center', va: 'middle' }); y += th;
     if (st) { E.push({ k: 'text', x: bx, y, w: bw, h: sh, runs: [{ t: st, c: S.optFg }], pt: sp, al: 'center', va: 'middle' }); y += sh; }
     y += pad * 0.6;
-    E.push({ k: 'text', x: bx + bw * 0.3, y, w: bw * 0.4, h: ch, runs: [{ t: cnt, b: true, c: S.qNum }], pt: cp, al: 'center', va: 'middle' });
+    if (cnt) E.push({ k: 'text', x: bx + bw * 0.3, y, w: bw * 0.4, h: ch, runs: [{ t: cnt, b: true, c: S.qNum }], pt: cp, al: 'center', va: 'middle' });
     return E;
   }
   const lab = qLabel(q, i), opts = qOpts(q), ex = qExtra(q, !noAns), img = q.img;
@@ -22508,6 +22547,7 @@ function slideHTML(E, s) {
     if (e.tr) st += `opacity:${(100 - e.tr) / 100};`;
     if (e.rot) st += `transform:rotate(${e.rot}deg);`;
     if (e.k === 'rect') return `<div class="e" style="${st}background:${e.fill};${e.round ? `border-radius:${0.08 * s}px` : ''}"></div>`;
+    if (e.k === 'table') return `<table class="e" style="${st}border-collapse:collapse;table-layout:fixed;font-family:'Noto Sans Devanagari',Arial,sans-serif;font-size:${e.pt / 72 * s}px;line-height:1.3">${e.rows.map((r, ri) => `<tr style="height:${e.rowH[ri] * s}px">${e.colW.map((cw, k) => `<td style="width:${cw * s}px;border:1px solid ${S.optFg}66;padding:${0.06 * s}px ${0.08 * s}px;vertical-align:middle;${ri === 0 ? `background:${S.qNum};color:${S.bg};font-weight:700` : `color:${S.qFg};${ri % 2 === 0 ? `background:${S.optBox}` : ''}`}">${esc(r[k] || '')}</td>`).join('')}</tr>`).join('')}</table>`;
     if (e.k === 'img') return `<img class="e" style="${st}${e.cover ? 'object-fit:cover;' : ''}${e.round ? `border-radius:${0.08 * s}px;` : ''}" src="${e.src}">`;
     st += `font-size:${e.pt / 72 * s}px;padding:${INSET * s}px;text-align:${e.al};justify-content:${e.va === 'middle' ? 'center' : 'flex-start'};`;
     if (e.fill) st += `background:${e.fill};border-radius:${0.08 * s}px;`;
@@ -22673,6 +22713,10 @@ async function makePPT() {
     sl.background = S.bgImg ? { data: dataOnly(S.bgImg.d) } : { color: hex(S.bg) };
     for (const e of E) {
       if (e.k === 'rect') sl.addShape(e.round ? p.ShapeType.roundRect : p.ShapeType.rect, Object.assign({ x: e.x, y: e.y, w: e.w, h: e.h, fill: { color: hex(e.fill) }, line: { type: 'none' } }, e.round ? { rectRadius: 0.08 } : {}));
+      else if (e.k === 'table') {
+        const trows = e.rows.map((r, ri) => e.colW.map((_, k) => { const t = r[k] || ''; return { text: t, options: { bold: ri === 0, color: hex(ri === 0 ? S.bg : S.qFg), fill: ri === 0 ? { color: hex(S.qNum) } : ri % 2 === 0 ? { color: hex(S.optBox) } : undefined, fontFace: hasDeva(t) ? (S.offHi === 'Kruti Dev 010' ? 'Nirmala UI' : S.offHi) : S.offEn, valign: 'middle' } }; }));
+        sl.addTable(trows, { x: e.x, y: e.y, w: e.w, colW: e.colW, rowH: e.rowH, fontSize: e.pt, border: { type: 'solid', pt: 0.75, color: hex(S.optFg) }, margin: 0.06 });
+      }
       else if (e.k === 'img' && e.cover) { const sc = Math.max(e.w / e.iw, e.h / e.ih); sl.addImage({ data: dataOnly(e.src), x: e.x, y: e.y, w: e.iw * sc, h: e.ih * sc, sizing: { type: 'cover', w: e.w, h: e.h } }); }
       else if (e.k === 'img') sl.addImage(Object.assign({ data: dataOnly(e.src), x: e.x, y: e.y, w: e.w, h: e.h }, e.tr ? { transparency: e.tr } : {}));
       else {
@@ -22782,6 +22826,10 @@ function bookHTML() {
 function noteHTML(q, just) {
   const c = S.bookHead, t = esc(fmt(q.text)), im = q.img ? `<img src="${q.img.d}" alt="">` : '';
   switch (q.kind) {
+    case 'table': {
+      const rows = q.rows || [];
+      return `<div class="bq span tbl"><table class="btbl"><thead><tr>${(rows[0] || []).map(x => `<th style="background:${c}">${esc(fmt(x))}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(r => `<tr>${r.map(x => `<td>${esc(fmt(x))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    }
     case 'h1': return `<div class="bq nh1 keep" style="color:${c}">${t}</div>`;
     case 'h2': return `<div class="bq nh2 keep">${t}</div>`;
     case 'h3': return `<div class="bq nh3 keep" style="background:${c}">${t}</div>`;
@@ -22884,7 +22932,8 @@ function buildBookPages() {
   if (titleEl) area.appendChild(titleEl);
   const mkCols = () => {
     const used = [...area.children].reduce((h, e) => Math.max(h, e.offsetTop + e.offsetHeight), 0);
-    const marginTop = used ? used + 4 : 0;
+    let marginTop = used ? used + 4 : 0;
+    if (area.clientHeight - marginTop < 30) { area = newPage(); marginTop = 0; }
     avail = area.clientHeight - marginTop;
     const row = document.createElement('div');
     row.style.cssText = `position:absolute;left:0;right:0;top:${marginTop}px;height:${avail}px;display:flex;gap:${gap}px`;
@@ -22907,8 +22956,38 @@ function buildBookPages() {
     return rest;
   };
   const queue = [...blocks];
+  const placeSpan = bl => {
+    const row = cs[0].parentElement, rowTop = parseFloat(row.style.top) || 0;
+    const kids = cs.flatMap(c => [...c.children]);
+    let top = rowTop;
+    if (kids.length) {
+      kids.forEach(k => k.remove());
+      const fill = H => { cs.forEach(c => { c.innerHTML = ''; c.style.height = H + 'px'; }); let i = 0; for (const k of kids) { cs[i].appendChild(k); if (cs[i].scrollHeight > H + 1) { if (cs[i].children.length === 1) return false; cs[i].removeChild(k); i++; if (i >= cs.length) return false; cs[i].appendChild(k); if (cs[i].scrollHeight > H + 1) return false; } } return true; };
+      let H = avail;
+      if (fill(avail)) { let lo = 10, hi = avail; for (let it = 0; it < 14 && hi - lo > 2; it++) { const mid = (lo + hi) / 2; if (fill(mid)) hi = mid; else lo = mid; } fill(hi); H = hi; }
+      else { cs.forEach(c => { c.innerHTML = ''; c.style.height = avail + 'px'; }); let i = 0; for (const k of kids) { cs[i].appendChild(k); if (cs[i].scrollHeight > avail + 1 && cs[i].children.length > 1 && i < cs.length - 1) { cs[i].removeChild(k); i++; cs[i].appendChild(k); } } }
+      row.style.height = H + 'px'; cs.forEach(c => c.style.height = H + 'px');
+      top = rowTop + H + 3 * mm;
+    } else row.remove();
+    const restOf = (src, rowsArr) => { const rest = src.cloneNode(true); rest.style.top = '0px'; const rb = rest.querySelector('tbody'); rb.innerHTML = ''; rowsArr.forEach(r => rb.appendChild(r)); return rest; };
+    bl.style.position = 'absolute'; bl.style.left = '0'; bl.style.right = '0'; bl.style.margin = '0'; bl.style.top = top + 'px';
+    area.appendChild(bl);
+    let room = area.clientHeight - top;
+    const tb = bl.querySelector('tbody');
+    if (bl.offsetHeight > room && top > 0 && (!tb || tb.rows.length < 2 || (() => { const r0 = tb.rows[0]; return bl.offsetHeight - tb.offsetHeight + r0.offsetHeight > room; })())) {
+      bl.remove(); area = newPage(); top = 0; bl.style.top = '0px'; area.appendChild(bl); room = area.clientHeight;
+    }
+    if (bl.offsetHeight > room && tb) {
+      const moved = [];
+      while (bl.offsetHeight > room && tb.rows.length > 1) { const r = tb.rows[tb.rows.length - 1]; moved.unshift(r); r.remove(); }
+      if (moved.length) { queue.unshift(restOf(bl, moved)); area = newPage(); cs = mkCols(); ci = 0; return; }
+    }
+    cs = mkCols(); ci = 0;
+  };
   while (queue.length) {
-    const bl = queue.shift(); cs[ci].appendChild(bl);
+    const bl = queue.shift();
+    if (bl.classList.contains('span')) { placeSpan(bl); continue; }
+    cs[ci].appendChild(bl);
     if (cs[ci].scrollHeight <= avail + 1) continue;
     const rest = bl.classList.contains('split') ? splitBlock(cs[ci], bl) : null;
     if (rest) queue.unshift(rest);
@@ -22919,6 +22998,13 @@ function buildBookPages() {
     } else continue;
     ci++;
     if (ci >= cs.length) { area = newPage(); cs = mkCols(); ci = 0; }
+  }
+  // balance the last row of the book so the final page's columns end together
+  if (cs.length > 1 && cs[0].children.length && !queue.length) {
+    const kids = cs.flatMap(c => [...c.children]);
+    const fill = H => { cs.forEach(c => { c.innerHTML = ''; c.style.height = H + 'px'; }); let i = 0; for (const k of kids) { cs[i].appendChild(k); if (cs[i].scrollHeight > H + 1) { if (cs[i].children.length === 1) return false; cs[i].removeChild(k); i++; if (i >= cs.length) return false; cs[i].appendChild(k); if (cs[i].scrollHeight > H + 1) return false; } } return true; };
+    if (!kids.some(k => k.classList.contains('cont')) && fill(avail)) { let lo = 10, hi = avail; for (let it = 0; it < 14 && hi - lo > 2; it++) { const mid = (lo + hi) / 2; if (fill(mid)) hi = mid; else lo = mid; } fill(hi); }
+    else fill(avail);
   }
   return { pages, host, PW, PH, wmm, hmm };
 }
@@ -23034,6 +23120,7 @@ async function makeDOCX() {
   const JUST = S.bookJustify ? D.AlignmentType.JUSTIFIED : D.AlignmentType.LEFT;
   const qPara = (q, i, more, after) => { const lab = qLabel(q, i); return new D.Paragraph({ keepNext: !!more, keepLines: true, alignment: JUST, spacing: { after }, indent: lab ? { left: labW, hanging: labW } : undefined, tabStops: lab ? [{ type: D.TabStopType.LEFT, position: labW }] : undefined, children: [...(lab ? dRuns(lab, { size: sz, bold: true, color: S.bookHead }) : []), ...(lab ? [new D.TextRun('\t')] : []), ...dRuns(qText(q), { size: sz, bold: S.bold })] }); };
   Q.forEach((q, i) => {
+    if (q.kind === 'table') { body.push({ __tbl: q }); return; }
     if (q.kind) {
       const t = fmt(q.text), H = hex(S.bookHead);
       if (q.kind === 'h1') body.push(new D.Paragraph({ alignment: D.AlignmentType.CENTER, keepNext: true, spacing: { before: 120, after: 80 }, children: dRuns(t, { size: Math.round(sz * 1.6), bold: true, color: S.bookHead }) }));
@@ -23077,13 +23164,35 @@ async function makeDOCX() {
     keys.forEach(t => body.push(new D.Paragraph({ spacing: { after: 40 }, children: dRuns(t, { size: sz }) })));
   }
   const colProps = { count: cols, space: gapTw, separate: !!S.colRule && cols > 1, equalWidth: true };
+  const mkTable = q => {
+    const rows = (q.rows || []).map(r => r.map(c => fmt(c)));
+    const n = Math.max(1, ...rows.map(r => r.length));
+    const lens = Array.from({ length: n }, (_, k) => Math.max(4, ...rows.map(r => Math.min(40, (r[k] || '').length))));
+    const tot = lens.reduce((a, b) => a + b, 0), cwid = lens.map(l => Math.round(textW * l / tot));
+    return new D.Table({ width: { size: textW, type: D.WidthType.DXA }, columnWidths: cwid,
+      rows: rows.map((r, ri) => new D.TableRow({ tableHeader: ri === 0, cantSplit: true, children: Array.from({ length: n }, (_, k) => new D.TableCell(Object.assign({ width: { size: cwid[k], type: D.WidthType.DXA }, margins: { left: 80, right: 80, top: 30, bottom: 30 }, children: [new D.Paragraph({ children: dRuns(r[k] || '', { size: Math.round(sz * 0.92), bold: ri === 0, color: ri === 0 ? '#FFFFFF' : undefined }) })] }, ri === 0 ? { shading: { type: D.ShadingType.CLEAR, fill: hex(S.bookHead), color: 'auto' } } : ri % 2 === 0 ? { shading: { type: D.ShadingType.CLEAR, fill: 'F4F4F4', color: 'auto' } } : {}))) })) });
+  };
   const sections = [];
-  if (titleKids.length && cols > 1) {
-    sections.push({ properties: { page }, headers: { default: mkHeader() }, footers: { default: mkFooter() }, children: titleKids });
-    sections.push({ properties: { page, type: D.SectionType.CONTINUOUS, column: colProps }, headers: { default: mkHeader() }, footers: { default: mkFooter() }, children: body.length ? body : [new D.Paragraph('')] });
-  } else {
-    sections.push({ properties: { page, column: colProps }, headers: { default: mkHeader() }, footers: { default: mkFooter() }, children: [...titleKids, ...(body.length ? body : [new D.Paragraph('')])] });
+  const HF = () => ({ headers: { default: mkHeader() }, footers: { default: mkFooter() } });
+  const pushSec = (children, oneCol) => {
+    if (!children.length) return;
+    const first = !sections.length;
+    const props = { page };
+    if (!first) props.type = D.SectionType.CONTINUOUS;
+    if (!oneCol) props.column = colProps;
+    sections.push(Object.assign({ properties: props, children }, HF()));
+  };
+  const multi = cols > 1;
+  let cur = [];
+  if (titleKids.length) { if (multi) pushSec(titleKids, true); else cur.push(...titleKids); }
+  for (const it of body) {
+    if (it && it.__tbl) {
+      if (multi) { pushSec(cur, false); cur = []; pushSec([mkTable(it.__tbl), new D.Paragraph({ spacing: { after: 120 }, children: [] })], true); }
+      else cur.push(mkTable(it.__tbl), new D.Paragraph({ spacing: { after: 120 }, children: [] }));
+    } else cur.push(it);
   }
+  pushSec(cur, !multi);
+  if (!sections.length) pushSec([new D.Paragraph('')], true);
   const doc = new D.Document({ styles: { default: { document: { run: { font: { ascii: S.wordEn, hAnsi: S.wordEn, cs: S.wordHi }, size: sz, color: hex(TXT) }, paragraph: { spacing: { line: LINE } } } } }, sections });
   const blob = await D.Packer.toBlob(doc);
   await saveFile(blob, fname() + '.docx');
@@ -23100,7 +23209,7 @@ async function saveFile(blob, name) {
 function saveBlob(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000); }
 
 /* ---------- question editor ---------- */
-const KINDS = { h1: 'बड़ा टाइटल', h2: 'सब-टाइटल', h3: 'बड़ी हेडिंग', hd: 'हेडिंग', p: 'पैराग्राफ़', li: 'पॉइंट' };
+const KINDS = { table: 'टेबल', h1: 'बड़ा टाइटल', h2: 'सब-टाइटल', h3: 'बड़ी हेडिंग', hd: 'हेडिंग', p: 'पैराग्राफ़', li: 'पॉइंट' };
 function qCard(q, i) {
   if (q.kind) return `<div class="q" data-i="${i}">
     <div class="qh"><select data-f="kind" style="width:auto;flex:1;padding:4px 8px">${Object.entries(KINDS).map(([k, n]) => `<option value="${k}"${k === q.kind ? ' selected' : ''}>${n}</option>`).join('')}</select>
@@ -23134,7 +23243,8 @@ function autoH(t) { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 
   root.addEventListener('input', e => {
     const c = e.target.closest('.q'); if (!c) return; const q = Q[+c.dataset.i], f = e.target.dataset.f, j = +e.target.dataset.j;
     if (!q) return;
-    if (f === 'text') q.text = e.target.value;
+    if (f === 'text' && q.kind === 'table') { q.text = e.target.value; q.rows = e.target.value.split('\n').filter(l => l.trim()).map(l => l.split('|').map(c => c.trim())); }
+    else if (f === 'text') q.text = e.target.value;
     else if (f === 'prefix') q.prefix = e.target.value;
     else if (f === 'kind') { q.kind = e.target.value; if (q.kind === 'li' && !q.prefix) q.prefix = '•'; changed(true); return; }
     else if (f === 'ol') q.opts[j].label = e.target.value;
@@ -23267,7 +23377,7 @@ function doParse(append, auto) {
 }
 /* ---------- bilingual: translate with Claude ---------- */
 const hasLat = t => (String(t).match(/[A-Za-z]{2,}/g) || []).length;
-function needsTr(q) { const t = q.text || ''; const d = hasDeva(t), l = hasLat(t) >= 2; return !q.bi && t.trim() && !(d && l); }
+function needsTr(q) { if (q.kind === 'table') return false; const t = q.text || ''; const d = hasDeva(t), l = hasLat(t) >= 2; return !q.bi && t.trim() && !(d && l); }
 const optNeedsTr = t => /[\u0900-\u097F]{2,}|[A-Za-z]{3,}/.test(t || '');
 let trBusy = false, trAgain = false;
 /* translation engines: 1) Chrome's built-in Translator (free, on this computer)  2) Claude (claude.ai link)  3) MyMemory free web service */
