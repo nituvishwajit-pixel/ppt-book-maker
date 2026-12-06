@@ -80,7 +80,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #
 </head>
 <body>
 <header class="top">
-  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v6.0</span></div>
+  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v6.1</span></div>
   <nav class="tabs" id="tabs">
     <button data-t="paste" class="on">1. पेस्ट</button>
     <button data-t="list">2. सवाल <i id="qcount">0</i></button>
@@ -218,6 +218,9 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #
 .prev .area{position:absolute;border:2px dashed #ff3d7f;border-radius:4px;cursor:move;touch-action:none;z-index:5;box-shadow:0 0 0 1px #fff8}
 .prev .area i{position:absolute;right:-13px;bottom:-13px;width:26px;height:26px;border-radius:50%;background:#ff3d7f;border:3px solid #fff;cursor:nwse-resize;touch-action:none}
 .prev .e{position:absolute;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;display:flex;flex-direction:column;font-family:"Noto Sans Devanagari",Arial,sans-serif;line-height:1.32}
+.prev .simgbox{position:absolute;border:2px dashed #2e9bff;border-radius:3px;cursor:move;touch-action:none;z-index:7;box-shadow:0 0 0 1px #fff8}
+.prev .simgbox i{position:absolute;right:-13px;bottom:-13px;width:26px;height:26px;border-radius:50%;background:#2e9bff;border:3px solid #fff;cursor:nwse-resize;touch-action:none}
+.prev .simgbox b{position:absolute;right:-12px;top:-12px;width:24px;height:24px;border-radius:50%;background:#e53935;color:#fff;border:2px solid #fff;font-size:13px;line-height:20px;text-align:center;cursor:pointer;font-weight:700}
 .pnav{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:10px}
 .pnav span{font-weight:600;min-width:90px;text-align:center}
 .note{background:#fff7d6;border:1px solid #f0d77a;border-radius:8px;padding:8px 10px;font-size:13px;margin-top:8px}
@@ -233,6 +236,8 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #
     <h2>स्लाइड (यहीं बनती है, यहीं बदलें)</h2>
     <div id="sprev" class="prev"></div>
     <div class="pnav"><button class="btn alt sm" id="pp">◀</button><span id="pno"></span><button class="btn alt sm" id="pn">▶</button></div>
+    <div class="pnav"><button class="btn sm" id="addSimg">🖼 इस स्लाइड पर फ़ोटो जोड़ें</button><input type="file" accept="image/*" id="simgFile" hidden></div>
+    <div class="hint" id="simgHint" style="text-align:center;display:none;margin-top:4px">फ़ोटो को खींचकर कहीं भी रखें · गुलाबी गोले से छोटा-बड़ा करें · ✕ से हटाएँ · यह सिर्फ़ इसी स्लाइड पर रहेगी</div>
     <label class="f">सवाल कहाँ आएँ (सारी स्लाइड पर एक साथ)</label>
     <div class="scopebox"><b>बदलाव कहाँ लगे:</b>
       <div class="chips" data-chip="scope"><button data-v="all">सभी स्लाइड पर</button><button data-v="one">सिर्फ़ इस स्लाइड पर</button></div>
@@ -312,6 +317,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #
     <div class="chips" id="themes"></div>
     <div class="colors" style="margin-top:12px" id="colors"></div>
     <label class="f">बैकग्राउंड फ़ोटो (चाहें तो)</label><div class="imgpick" data-img="bgImg"></div>
+    <label class="f">बैकग्राउंड फ़ोटो कितनी गहरी दिखे: <span id="bgov"></span>% <small>(कम करें = हल्की, वॉटरमार्क जैसी)</small></label><input type="range" min="5" max="100" data-k="bgOp" style="width:100%">
   </div>
   <div class="card">
     <h2>लेआउट और फ़ॉन्ट</h2>
@@ -22102,7 +22108,7 @@ const COLORS = [['bg', 'बैकग्राउंड'], ['hdBg', 'हेडर
 const DEF = Object.assign({
   lang: 'hi', title: '', subtitle: '', tl: '', tc: '', tr: '', bl: '', bc: '', br: '', hiL: null, hiC: null, hiR: null, fiL: null, fiC: null, fiR: null, hdSize: 100, ftSize: 100, hdTxt: 100, ftTxt: 100, ansPos: 'with', bookWeight: '600', bookEdge: 10, bookJustify: true, scope: 'all', og: 0, hdW: null, ftW: null, hdFont: 'same', ftFont: 'same', hdBold: true, hdItal: false, ftBold: false, ftItal: false, hdBgImg: null, ftBgImg: null, bookBands: false, ansKey: true, hLBgOn: false, hLBg: '#ffd54a', hLImg: null, hCBgOn: false, hCBg: '#ffd54a', hCImg: null, hRBgOn: false, hRBg: '#ffd54a', hRImg: null, fLBgOn: false, fLBg: '#ffd54a', fLImg: null, fCBgOn: false, fCBg: '#ffd54a', fCImg: null, fRBgOn: false, fRBg: '#ffd54a', fRImg: null, bookBorder: 'none', bookBorderColor: '#b3261e', bookLH: '1.45', bookGap: '0.7', bookTitle: '1.75', bookText: '#111111', wmText: '', wmLogo: null, wmOp: 10,
   mode: 'q', numStyle: 'asis', optStyle: 'asis', showAns: true, bold: true, slash: 'remove', area: { x: 0, y: 0, w: 100, h: 100 }, qAlign: 'left', vAlign: 'top',
-  size: '16:9', theme: 'board', bgImg: null, optLayout: 'auto', fontMode: 'auto', fontPt: 28, optBoxOn: '1',
+  size: '16:9', theme: 'board', bgImg: null, bgOp: 100, optLayout: 'auto', fontMode: 'auto', fontPt: 28, optBoxOn: '1',
   offHi: 'Nirmala UI', offEn: 'Arial', kruti: false, titleSlide: true, slideNo: true,
   paper: 'A4', cols: '2', bookFont: 'Martel', bookPt: 11, bookOpt: 'auto', bookHead: '#b3261e', colRule: true, wordHi: 'Nirmala UI', wordEn: 'Times New Roman'
 }, THEMES.board);
@@ -22111,7 +22117,7 @@ let S = Object.assign({}, DEF), Q = [], pv = 0, uid = 1;
 try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d) { S = Object.assign({}, DEF, d.S || {}); Q = d.Q || []; } } catch (e) {}
 Q.forEach(q => { q.id = uid++; });
 let saveT;
-function save() { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify({ S, Q })); } catch (e) { try { localStorage.setItem(KEY, JSON.stringify({ S: Object.assign({}, S, { bgImg: null }), Q: Q.map(q => Object.assign({}, q, { img: null })) })); } catch (e2) {} } }, 400); }
+function save() { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify({ S, Q })); } catch (e) { try { localStorage.setItem(KEY, JSON.stringify({ S: Object.assign({}, S, { bgImg: null }), Q: Q.map(q => Object.assign({}, q, { img: null })) })); toast && toast('फ़ोटो बहुत बड़ी हैं — ब्राउज़र में सेव नहीं हो पाईं (डाउनलोड पर कोई असर नहीं)'); } catch (e2) {} } }, 400); }
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const hex = c => String(c || '#000000').replace('#', '').toUpperCase();
 const hasDeva = t => /[ऀ-ॿ]/.test(t);
@@ -22366,6 +22372,7 @@ function frame(sn) {
   const [W, H] = SIZES[S.size] || SIZES['16:9'];
   const m = Math.min(W, H), port = H > W * 1.05, pad = m * 0.05;
   const E = [];
+  if (S.bgImg) E.push({ k: 'img', src: S.bgImg.d, x: 0, y: 0, w: W, h: H, cover: true, iw: S.bgImg.w || W, ih: S.bgImg.h || H, tr: 100 - Math.max(5, Math.min(100, S.bgOp != null ? +S.bgOp : 100)) });
   const hasHead = S.tl || S.tc || S.tr || S.hiL || S.hiC || S.hiR || S.hdBgImg, hasFoot = S.bl || S.bc || S.br || S.fiL || S.fiC || S.fiR || S.slideNo || S.ftBgImg;
   const hH = hasHead ? m * (port ? 0.11 : 0.125) * (S.hdSize || 100) / 100 : 0, fH = hasFoot ? m * (port ? 0.075 : 0.085) * (S.ftSize || 100) / 100 : 0;
   if (hasHead) band(E, 0, W, hH, S.hdBg, S.hdFg, [S.tl, S.tc, S.tr], [S.hiL, S.hiC, S.hiR], !!S.hdBold, '', pad, (S.hdTxt || 100) / 100, 'hd');
@@ -22461,7 +22468,22 @@ function slideList() {
   if (S.ansPos === 'end') { const k = keyEntries(), per = port() ? 10 : 16; for (let j = 0; j < k.length; j += per) L.push({ t: 'key', lines: k.slice(j, j + per) }); }
   return L;
 }
-function renderSlide(d, sn) { if (!d || d.t === 'title') return slideEls(null, 0, sn); if (d.t === 'key') return keySlide(d.lines, sn); if (d.t === 'note') return noteSlide(d, sn); if (d.t === 'table') return tableSlide(d, sn); return slideEls(Q[d.i], d.i, sn, !d.ans); }
+function slideBase(d, sn) { if (!d || d.t === 'title') return slideEls(null, 0, sn); if (d.t === 'key') return keySlide(d.lines, sn); if (d.t === 'note') return noteSlide(d, sn); if (d.t === 'table') return tableSlide(d, sn); return slideEls(Q[d.i], d.i, sn, !d.ans); }
+/* photos the user added on one particular slide (stored with that slide's content) */
+function simgHost(d) {
+  if (!d || d.t === 'key') return null;
+  if (d.t === 'title') return { o: S, k: 'titleImgs' };
+  if (d.t === 'q') return Q[d.i] ? { o: Q[d.i], k: 'simgs' } : null;
+  if (d.t === 'note') { const i = d.items && d.items.length ? d.items[0] : d.head; return Q[i] ? { o: Q[i], k: 'simgs' } : null; }
+  if (d.t === 'table') return Q[d.i] ? { o: Q[d.i], k: 'simgs' + (d.from || 0) } : null;
+  return null;
+}
+function simgList(d) { const h = simgHost(d); return h && Array.isArray(h.o[h.k]) ? h.o[h.k] : []; }
+function renderSlide(d, sn) {
+  const E = slideBase(d, sn), L = simgList(d);
+  if (L.length) { const [W, H] = SIZES[S.size] || SIZES['16:9']; L.forEach((im, j) => { const w = W * im.ww / 100, h = w * im.h / im.w; E.push({ k: 'img', src: im.d, x: W * im.x / 100, y: H * im.y / 100, w, h, simg: j }); }); }
+  return E;
+}
 function slideEls(q, i, sn, noAns) {
   const { E, W, H, m, port, pad } = frame(sn);
   const bx0 = E.body.x, by0 = E.body.y, bw0 = E.body.w, bh0 = E.body.h;
@@ -22567,19 +22589,21 @@ function drawPreview() {
   const maxW = Math.min(box.parentElement.clientWidth - 28, port() ? 380 : 900);
   box.style.width = maxW + 'px'; box.style.margin = '10px auto 0';
   const s = pvScale = maxW / W; box.style.height = H * s + 'px';
-  box.style.background = S.bgImg ? `url(${S.bgImg.d}) center/cover` : S.bg;
+  box.style.background = S.bg;
   let html = slideHTML(E, s);
   if (qi >= 0 || isNote) {
     const B = pvBody = E.body, A = (qi >= 0 && Q[qi].area) || S.area;
     html += `<div class="area" id="areaBox" style="left:${(B.x + B.w * A.x / 100) * s}px;top:${(B.y + B.h * A.y / 100) * s}px;width:${B.w * A.w / 100 * s}px;height:${B.h * A.h / 100 * s}px"><i></i></div>`;
   }
   pvBands = E.bands || null;
+  E.forEach(e => { if (e.simg == null) return; html += `<div class="simgbox" data-j="${e.simg}" title="खींचकर कहीं भी रखें" style="left:${e.x * s}px;top:${e.y * s}px;width:${e.w * s}px;height:${e.h * s}px"><b title="यह फ़ोटो हटाएँ">✕</b><i title="खींचकर छोटा-बड़ा करें"></i></div>`; });
   if (E.bands) for (const pre of ['hd', 'ft']) {
     const bd = E.bands[pre]; if (!bd) continue;
     if (bd.n) [bd.x0 + bd.w[0], bd.x0 + bd.w[0] + bd.w[1]].forEach((dx, j) => { html += `<div class="hdiv" data-b="${pre}" data-j="${j}" title="खींचकर हिस्सा छोटा-बड़ा करें" style="left:${dx * s - 9}px;top:${bd.y * s}px;height:${bd.h * s}px"><span></span></div>`; });
     html += `<div class="hhgt" data-b="${pre}" title="खींचकर पट्टी मोटी-पतली करें" style="top:${(pre === 'hd' ? bd.y + bd.h : bd.y) * s - 8}px;left:${W * s / 2 - 22}px"></div>`;
   }
   box.innerHTML = html;
+  $('#simgHint').style.display = simgList(D0).length ? 'block' : 'none'; $('#addSimg').disabled = !simgHost(D0);
   $('#pno').textContent = (pv + 1) + ' / ' + total;
   $('#fsv').textContent = S.fontMode === 'manual' ? (S.fontPt + ' pt') : 'अपने-आप';
   $('#qfv').textContent = qi >= 0 ? (E.fixed ? Math.round(E.fitPt) + ' pt (अलग)' : (E.fitPt ? Math.round(E.fitPt) + ' pt' : '')) : '—';
@@ -22603,6 +22627,14 @@ function drawPreview() {
   const box = $('#sprev');
   let raf = 0;
   box.addEventListener('pointerdown', e => {
+    const sb = e.target.closest('.simgbox');
+    if (sb) {
+      e.preventDefault();
+      const L = simgList(slideList()[pv]), j = +sb.dataset.j, im = L[j]; if (!im) return;
+      if (e.target.tagName === 'B') { L.splice(j, 1); changed(false); return; }
+      drag = { mode: e.target.tagName === 'I' ? 'isize' : 'imove', j, sx: e.clientX, sy: e.clientY, im0: Object.assign({}, im), L };
+      box.setPointerCapture(e.pointerId); return;
+    }
     const hb = e.target.closest('.hdiv, .hhgt');
     if (hb && pvBands) {
       const pre = hb.dataset.b, bd = pvBands[pre]; if (!bd) return;
@@ -22617,6 +22649,14 @@ function drawPreview() {
   });
   box.addEventListener('pointermove', e => {
     if (!drag) return;
+    if (drag.mode === 'imove' || drag.mode === 'isize') {
+      const [W, H] = SIZES[S.size] || SIZES['16:9'], im = drag.L[drag.j], o = drag.im0; if (!im) return;
+      const dx = (e.clientX - drag.sx) / pvScale / W * 100, dy = (e.clientY - drag.sy) / pvScale / H * 100;
+      if (drag.mode === 'imove') { im.x = Math.max(-o.ww * 0.8, Math.min(100 - o.ww * 0.2, o.x + dx)); im.y = Math.max(-10, Math.min(95, o.y + dy)); }
+      else im.ww = Math.max(4, Math.min(150, o.ww + dx));
+      if (!raf) raf = requestAnimationFrame(() => { raf = 0; drawPreview(); });
+      return;
+    }
     if (drag.mode === 'div' || drag.mode === 'hgt') {
       const bd = drag.bd, dxIn = (e.clientX - drag.sx) / pvScale, dyIn = (e.clientY - drag.sy) / pvScale;
       if (drag.mode === 'div') {
@@ -22637,7 +22677,7 @@ function drawPreview() {
     setArea(A, drag.one);
     const el = $('#areaBox'); if (el) { el.style.left = (pvBody.x + pvBody.w * A.x / 100) * pvScale + 'px'; el.style.top = (pvBody.y + pvBody.h * A.y / 100) * pvScale + 'px'; el.style.width = pvBody.w * A.w / 100 * pvScale + 'px'; el.style.height = pvBody.h * A.h / 100 * pvScale + 'px'; }
   });
-  const end = () => { if (!drag) return; if (drag.mode === 'div' || drag.mode === 'hgt') { drag = null; save(); syncInputs(); drawPreview(); return; } const one = drag.one; drag = null; const a = effArea(); setArea({ x: Math.round(a.x), y: Math.round(a.y), w: Math.round(a.w), h: Math.round(a.h) }, one); markArea(); save(); drawPreview(); };
+  const end = () => { if (!drag) return; if (drag.mode === 'imove' || drag.mode === 'isize') { const im = drag.L[drag.j]; drag = null; if (im) { im.x = Math.round(im.x * 10) / 10; im.y = Math.round(im.y * 10) / 10; im.ww = Math.round(im.ww * 10) / 10; } save(); drawPreview(); return; } if (drag.mode === 'div' || drag.mode === 'hgt') { drag = null; save(); syncInputs(); drawPreview(); return; } const one = drag.one; drag = null; const a = effArea(); setArea({ x: Math.round(a.x), y: Math.round(a.y), w: Math.round(a.w), h: Math.round(a.h) }, one); markArea(); save(); drawPreview(); };
   box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
 })();
 const AREAS = { full: ['पूरी स्लाइड', { x: 0, y: 0, w: 100, h: 100 }], center: ['बीच में', { x: 12, y: 8, w: 76, h: 84 }], left: ['बाएँ आधे में', { x: 0, y: 0, w: 56, h: 100 }], right: ['दाएँ आधे में', { x: 44, y: 0, w: 56, h: 100 }], top: ['ऊपर वाले हिस्से में', { x: 0, y: 0, w: 100, h: 60 }], bottom: ['नीचे वाले हिस्से में', { x: 0, y: 40, w: 100, h: 60 }] };
@@ -22654,6 +22694,17 @@ $('#qfm').onclick = () => { const q = curQ(); if (!q) return; q.fs = Math.max(8,
 $('#qfp').onclick = () => { const q = curQ(); if (!q) return; q.fs = Math.min(90, Math.round(slideAt(pv).fitPt || 24) + 2); changed(false); };
 $('#qfr').onclick = () => { const q = curQ(); if (!q) return; delete q.fs; changed(false); };
 const scopeQ = () => S.scope === 'one' ? curQ() : null;
+$('#addSimg').onclick = () => { const h = simgHost(slideList()[pv]); if (!h) return toast('इस स्लाइड (उत्तर कुंजी) पर फ़ोटो नहीं लग सकती'); $('#simgFile').value = ''; $('#simgFile').click(); };
+$('#simgFile').onchange = async e => {
+  const f = e.target.files && e.target.files[0]; if (!f) return;
+  const h = simgHost(slideList()[pv]); if (!h) return;
+  const im = await loadImg(f, 1400); if (!im) return toast('यह फ़ोटो खुल नहीं पाई');
+  const [W, H] = SIZES[S.size] || SIZES['16:9'];
+  let ww = 35; if (W * ww / 100 * im.h / im.w > H * 0.6) ww = H * 0.6 * im.w / im.h / W * 100;
+  const hh = W * ww / 100 * im.h / im.w / H * 100;
+  (h.o[h.k] = Array.isArray(h.o[h.k]) ? h.o[h.k] : []).push({ d: im.d, w: im.w, h: im.h, ww: Math.round(ww * 10) / 10, x: Math.round((100 - ww) / 2 * 10) / 10, y: Math.round((100 - hh) / 2 * 10) / 10 });
+  changed(false); toast('फ़ोटो इस स्लाइड पर लग गई — खींचकर जगह बदलें');
+};
 $('#olC').onclick = e => { const b = e.target.closest('button'); if (!b) return; const q = scopeQ(); if (q) q.ol = b.dataset.v; else S.optLayout = b.dataset.v; syncInputs(); changed(false); };
 const ogStep = d => { const q = scopeQ(); if (q) q.og = Math.round(((q.og != null ? q.og : (S.og || 0)) + d) * 100) / 100; else S.og = Math.round(((S.og || 0) + d) * 100) / 100; changed(false); };
 $('#ogU').onclick = () => ogStep(-0.1); $('#ogD').onclick = () => ogStep(0.1);
@@ -22671,7 +22722,7 @@ async function makeSlidePDF() {
   for (let i = 0; i < all.length; i++) {
     $('#busy').textContent = `PDF बन रहा है… स्लाइड ${i + 1} / ${all.length}`;
     const d = document.createElement('div');
-    d.className = 'prev'; d.style.cssText = `width:${W * s}px;height:${H * s}px;margin:0;border-radius:0;box-shadow:none;background:${S.bgImg ? `url(${S.bgImg.d}) center/cover` : S.bg}`;
+    d.className = 'prev'; d.style.cssText = `width:${W * s}px;height:${H * s}px;margin:0;border-radius:0;box-shadow:none;background:${S.bg}`;
     d.innerHTML = slideHTML(all[i], s); host.innerHTML = ''; host.appendChild(d);
     const cv = await html2canvas(d, { scale: 1.4, backgroundColor: S.bg, logging: false });
     if (i) pdf.addPage([W, H], W > H ? 'landscape' : 'portrait');
@@ -22710,14 +22761,14 @@ async function makePPT() {
   p.title = S.title || 'Questions';
   for (const E of allSlides()) {
     const sl = p.addSlide();
-    sl.background = S.bgImg ? { data: dataOnly(S.bgImg.d) } : { color: hex(S.bg) };
+    sl.background = { color: hex(S.bg) };
     for (const e of E) {
       if (e.k === 'rect') sl.addShape(e.round ? p.ShapeType.roundRect : p.ShapeType.rect, Object.assign({ x: e.x, y: e.y, w: e.w, h: e.h, fill: { color: hex(e.fill) }, line: { type: 'none' } }, e.round ? { rectRadius: 0.08 } : {}));
       else if (e.k === 'table') {
         const trows = e.rows.map((r, ri) => e.colW.map((_, k) => { const t = r[k] || ''; return { text: t, options: { bold: ri === 0, color: hex(ri === 0 ? S.bg : S.qFg), fill: ri === 0 ? { color: hex(S.qNum) } : ri % 2 === 0 ? { color: hex(S.optBox) } : undefined, fontFace: hasDeva(t) ? (S.offHi === 'Kruti Dev 010' ? 'Nirmala UI' : S.offHi) : S.offEn, valign: 'middle' } }; }));
         sl.addTable(trows, { x: e.x, y: e.y, w: e.w, colW: e.colW, rowH: e.rowH, fontSize: e.pt, border: { type: 'solid', pt: 0.75, color: hex(S.optFg) }, margin: 0.06 });
       }
-      else if (e.k === 'img' && e.cover) { const sc = Math.max(e.w / e.iw, e.h / e.ih); sl.addImage({ data: dataOnly(e.src), x: e.x, y: e.y, w: e.iw * sc, h: e.ih * sc, sizing: { type: 'cover', w: e.w, h: e.h } }); }
+      else if (e.k === 'img' && e.cover) { const sc = Math.max(e.w / e.iw, e.h / e.ih); sl.addImage({ data: dataOnly(e.src), x: e.x, y: e.y, w: e.iw * sc, h: e.ih * sc, sizing: { type: 'cover', w: e.w, h: e.h }, ...(e.tr ? { transparency: e.tr } : {}) }); }
       else if (e.k === 'img') sl.addImage(Object.assign({ data: dataOnly(e.src), x: e.x, y: e.y, w: e.w, h: e.h }, e.tr ? { transparency: e.tr } : {}));
       else {
         const o = { x: e.x, y: e.y, w: e.w, h: e.h, fontSize: e.pt, align: e.al, valign: e.va, margin: 5, wrap: true, fontFace: hasDeva(e.runs.map(r => r.t).join('')) ? S.offHi : S.offEn, paraSpaceAfter: 0, paraSpaceBefore: 0 };
@@ -23306,7 +23357,7 @@ function syncInputs() {
   $('#themes').querySelectorAll('button').forEach(b => b.classList.toggle('on', S.theme === b.dataset.v));
   $$('[data-c]').forEach(i => i.value = S[i.dataset.c]);
   markArea();
-  $('#wmv').textContent = S.wmOp;
+  $('#wmv').textContent = S.wmOp; $('#bgov').textContent = S.bgOp != null ? S.bgOp : 100;
   $$('[data-show]').forEach(x => x.textContent = S[x.dataset.show]);
   $('#biBox').style.display = S.lang === 'both' ? 'block' : 'none';
   $('#modeHint').textContent = S.mode === 'notes' ? 'मैटर जैसा लिखा है वैसा ही आएगा। # वाली लाइन टाइटल, ## सब-टाइटल, ### बड़ी हेडिंग, **मोटी लाइन** छोटी हेडिंग, 1. / • वाली लाइनें पॉइंट, बाकी पैराग्राफ़ बनेंगे। बुक 2 कॉलम में सजकर बनेगी, PPT में हर हेडिंग से नई स्लाइड।' : 'Q1. / 1. वाले नंबर और (A) (B) वाले ऑप्शन पहचाने जाएँगे। जहाँ नंबर नहीं है वहाँ नंबर नहीं लगेगा।';
@@ -23322,6 +23373,7 @@ document.addEventListener('input', e => {
   const k = e.target.dataset.k; if (!k) return;
   S[k] = e.target.type === 'checkbox' ? e.target.checked : e.target.type === 'number' || e.target.type === 'range' ? +e.target.value : e.target.value;
   if (k === 'wmOp') $('#wmv').textContent = S.wmOp;
+  if (k === 'bgOp') $('#bgov').textContent = S.bgOp;
   $$('[data-show="' + k + '"]').forEach(x => x.textContent = S[k]);
   $$('[data-k="' + k + '"]').forEach(x => { if (x !== e.target) { if (x.type === 'checkbox') x.checked = !!S[k]; else x.value = S[k]; } });
   if (k === 'offHi' || k === 'wordHi') { $('#krnote').style.display = S.offHi === 'Kruti Dev 010' ? 'block' : 'none'; $('#krnote2').style.display = S.wordHi === 'Kruti Dev 010' ? 'block' : 'none'; }
