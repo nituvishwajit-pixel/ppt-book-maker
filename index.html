@@ -80,7 +80,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #
 </head>
 <body>
 <header class="top">
-  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v6.5</span></div>
+  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v6.6</span></div>
   <nav class="tabs" id="tabs">
     <button data-t="paste" class="on">1. पेस्ट</button>
     <button data-t="list">2. सवाल <i id="qcount">0</i></button>
@@ -370,6 +370,29 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #
 .bo div{white-space:pre-wrap}
 .bx{white-space:pre-wrap;font-style:italic;margin:2px 0 0}
 .pwm{display:none}
+body.edmode .dock{display:none}
+body.edmode #edPDF,body.edmode #edHelp{display:inline-flex!important}
+body.edmode .edhint{display:none}
+body.edmode .edbar.help .edhint{display:block}
+@media (min-width:900px){
+  body.edmode main{max-width:none;margin:0 0 0 252px;padding-right:14px}
+  body.edmode .edbar{position:fixed;left:8px;top:calc(var(--hdh,104px) + 8px);bottom:10px;width:232px;overflow-y:auto;margin:0;z-index:20}
+  body.edmode .edbar .edhead{gap:6px}
+  body.edmode .edbar .edhead .btn{flex:1 1 40%;justify-content:center;min-height:34px}
+  body.edmode #edToggle,body.edmode #edReset{flex-basis:100%}
+  body.edmode .edbar .edst{flex-basis:100%;font-size:12px}
+  body.edmode .edtools button,body.edmode .edtools .clr,body.edmode .edtools .btnimg,body.edmode .edtools select{height:34px}
+  body.edmode .edtools .sep{width:100%;height:1px;margin:2px 0}
+  body.edmode .edtools select{width:100%;max-width:none}
+  body.edmode .edtools .clr{flex:1}
+  body.edmode .edtools button.hd,body.edmode .edtools .btnimg{flex:1;justify-content:center}
+}
+@media (max-width:899px){
+  body.edmode .edtools{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+  body.edmode .edtools > *{flex:0 0 auto}
+  body.edmode .edbar{top:calc(var(--hdh,104px) + 4px);padding:6px}
+  body.edmode .edbar .edhead .btn{min-height:34px}
+}
 .edbar{position:sticky;top:112px;z-index:14;background:#fff;border:1.5px solid #cfe3d8;border-radius:12px;padding:8px;margin:8px 0;box-shadow:0 4px 14px #0002}
 .edbar .edhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .edbar .edst{font-size:13px;color:#0f3d2e;font-weight:600}
@@ -393,7 +416,8 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #
 .edon .bcol{outline:1px dashed #d5e6dc}
 .edon .bcol.over{outline:2px solid #e03131}
 .edon .pc:focus,.edon .ht:focus,.edon .hb:focus{outline:1.5px solid #2b8a5e}
-.eddrag{opacity:.35}
+.eddrag{opacity:.35;pointer-events:none}
+.edon .eimg img{-webkit-user-drag:none;user-select:none}
 .edhandle{position:fixed;z-index:60;display:none;width:22px;height:26px;border-radius:6px;background:#0f3d2e;color:#fff;font-size:16px;line-height:26px;text-align:center;cursor:grab;touch-action:none;user-select:none;box-shadow:0 2px 6px #0004}
 .edline{position:fixed;z-index:61;display:none;height:3px;background:#e8590c;border-radius:2px;pointer-events:none}
 </style>
@@ -402,7 +426,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #
   <div class="card">
     <h2>बुक प्रीव्यू</h2>
     <div class="edbar" id="edbar">
-      <div class="edhead"><button class="btn sm" id="edToggle" style="background:#0f3d2e">✏️ बुक में एडिट करें</button><span class="edst" id="edSt"></span><button class="btn sm warn" id="edReset" style="display:none">⟲ एडिट हटाकर दोबारा बनाएँ</button></div>
+      <div class="edhead"><button class="btn sm" id="edToggle" style="background:#0f3d2e">✏️ बुक में एडिट करें</button><span class="edst" id="edSt"></span><button class="btn sm" id="edPDF" style="background:#b3261e;display:none">PDF ⬇</button><button class="btn sm" id="edHelp" style="background:#fff;color:#0f3d2e;border:1.5px solid #cfe3d8;display:none">❔ मदद</button><button class="btn sm warn" id="edReset" style="display:none">⟲ एडिट हटाकर दोबारा बनाएँ</button></div>
       <div class="edtools" id="edtools">
         <button data-ed="bold" title="बोल्ड"><b>B</b></button>
         <button data-ed="italic" title="इटैलिक"><i>I</i></button>
@@ -22998,6 +23022,9 @@ const ED = (() => {
     $('#edbar').classList.toggle('edon-bar', v); wrap().classList.toggle('edon', v);
     hosts().forEach(h => { if (v) { h.setAttribute('contenteditable', 'true'); h.spellcheck = false; } else h.removeAttribute('contenteditable'); });
     $('#edToggle').textContent = v ? '✔ एडिट बंद करें' : '✏️ बुक में एडिट करें';
+    const hdr = document.querySelector('header'); if (hdr) document.documentElement.style.setProperty('--hdh', hdr.offsetHeight + 'px');
+    const was = document.body.classList.contains('edmode'); document.body.classList.toggle('edmode', v);
+    if (was !== v) setTimeout(() => { E.rescale(); if (typeof place === 'function') place(); }, 30);
     if (!v) { hd.style.display = 'none'; E.img = null; }
     status(); check(); if (typeof place === 'function') place();
   }
@@ -23211,6 +23238,8 @@ const ED = (() => {
   $('#edFont').addEventListener('change', e => { const f = FONTS[e.target.value]; e.target.value = ''; if (f) wrapSel({ fontFamily: f }); });
   $('#edColor').addEventListener('change', e => wrapSel({ color: e.target.value }));
   $('#edBg').addEventListener('change', e => wrapSel({ backgroundColor: e.target.value }));
+  $('#edPDF').onclick = () => $('#dlPDF').click();
+  $('#edHelp').onclick = () => $('#edbar').classList.toggle('help');
   $('#edToggle').onclick = () => { if (!wrap().querySelector('.pc')) return toast('पहले बुक बनाएँ'); setOn(!E.on); };
   $('#edReset').onclick = () => { if (confirm('आपके सारे हाथ के बदलाव हट जाएँगे और बुक दोबारा बनेगी। ठीक है?')) { E.edited = false; applyBook(true); } };
   // typing inside the book
@@ -23240,9 +23269,8 @@ const ED = (() => {
     if (!hd._b || !wrap().contains(hd._b)) return; e.preventDefault();
     drag = hd._b; drag.classList.add('eddrag'); hd.setPointerCapture(e.pointerId); hd.style.cursor = 'grabbing';
   });
-  hd.addEventListener('pointermove', e => {
-    if (!drag) return;
-    hd.style.left = (e.clientX - 11) + 'px'; hd.style.top = (e.clientY - 13) + 'px';
+  hd.addEventListener('pointermove', e => { if (drag) { hd.style.left = (e.clientX - 11) + 'px'; hd.style.top = (e.clientY - 13) + 'px'; dragMove(e); } });
+  function dragMove(e) {
     hd.style.visibility = 'hidden'; const el = document.elementFromPoint(e.clientX, e.clientY); hd.style.visibility = '';
     drop = null; line.style.display = 'none';
     if (!el || !wrap().contains(el)) return;
@@ -23255,16 +23283,33 @@ const ED = (() => {
     }
     const c = el.closest('.bcol');
     if (c) { const last = c.lastElementChild, r = c.getBoundingClientRect(), y = last ? last.getBoundingClientRect().bottom : r.top; drop = { col: c }; Object.assign(line.style, { display: 'block', left: r.left + 'px', width: r.width + 'px', top: y + 'px' }); }
-  });
+  }
   const endDrag = () => {
     if (!drag) return;
     if (drop) { push(); if (drop.col) drop.col.appendChild(drag); else drop.t.parentNode.insertBefore(drag, drop.before ? drop.t : drop.t.nextSibling); mark(); check(); }
     drag.classList.remove('eddrag'); drag = null; drop = null; line.style.display = 'none'; hd.style.display = 'none'; hd.style.cursor = '';
   };
   hd.addEventListener('pointerup', endDrag); hd.addEventListener('pointercancel', endDrag);
+  // images: no browser copy-drag; press on an image and move the mouse to carry it
+  wrap().addEventListener('dragstart', e => { if (E.on && (e.target.tagName === 'IMG' || (e.target.querySelector && e.target.querySelector('img')))) e.preventDefault(); });
+  let pend = null;
+  wrap().addEventListener('mousedown', e => {
+    if (!E.on || e.button !== 0 || e.target.tagName !== 'IMG' || !e.target.closest('.eimg')) return;
+    e.preventDefault(); pend = { d: e.target.closest('.eimg'), x: e.clientX, y: e.clientY, on: false };
+  });
+  document.addEventListener('mousemove', e => {
+    if (!pend) return;
+    if (!pend.on) { if (Math.abs(e.clientX - pend.x) + Math.abs(e.clientY - pend.y) < 6) return; pend.on = true; drag = pend.d; drag.classList.add('eddrag'); ibar.style.display = 'none'; grip.style.display = 'none'; document.body.style.cursor = 'grabbing'; }
+    dragMove(e);
+  });
+  document.addEventListener('mouseup', () => {
+    if (!pend) return; const p0 = pend; pend = null; document.body.style.cursor = '';
+    if (p0.on) { endDrag(); const im = p0.d.querySelector('img'); setTimeout(() => selImg(im), 0); }
+  });
   // lifecycle
   E.reset = R => { E.edited = false; E.undo = []; E.redo = []; E.range = null; E.R = { PW: R.PW, PH: R.PH, wmm: R.wmm, hmm: R.hmm }; hd.style.display = 'none'; };
   E.after = () => { setOn(E.on); };
+  E.off = () => { if (E.on) setOn(false); };
   E.rescale = () => {
     if (!E.R) return; const s = Math.min(1, (wrap().clientWidth - 4) / E.R.PW);
     wrap().querySelectorAll('.pgbox').forEach(box => { box.style.width = E.R.PW * s + 'px'; box.style.height = E.R.PH * s + 'px'; box.firstElementChild.style.transform = `scale(${s})`; });
@@ -23763,7 +23808,7 @@ document.addEventListener('input', e => { const k = e.target.dataset.c; if (k) {
 
 /* ---------- tabs, actions ---------- */
 let tab = 'paste';
-$('#tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; tab = b.dataset.t; $$('#tabs button').forEach(x => x.classList.toggle('on', x === b)); $$('.panel').forEach(p => p.classList.toggle('on', p.id === tab)); window.scrollTo(0, 0); redraw(true); };
+$('#tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; tab = b.dataset.t; if (tab !== 'book') ED.off(); $$('#tabs button').forEach(x => x.classList.toggle('on', x === b)); $$('.panel').forEach(p => p.classList.toggle('on', p.id === tab)); window.scrollTo(0, 0); redraw(true); };
 function goTab(t) { $(`#tabs button[data-t="${t}"]`).click(); }
 let rT;
 function changed(full) { save(); if (full) renderQs(); clearTimeout(rT); rT = setTimeout(redraw, 120); }
