@@ -80,7 +80,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #
 </head>
 <body>
 <header class="top">
-  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v6.2</span></div>
+  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v6.4</span></div>
   <nav class="tabs" id="tabs">
     <button data-t="paste" class="on">1. पेस्ट</button>
     <button data-t="list">2. सवाल <i id="qcount">0</i></button>
@@ -370,11 +370,66 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #
 .bo div{white-space:pre-wrap}
 .bx{white-space:pre-wrap;font-style:italic;margin:2px 0 0}
 .pwm{display:none}
+.edbar{position:sticky;top:112px;z-index:14;background:#fff;border:1.5px solid #cfe3d8;border-radius:12px;padding:8px;margin:8px 0;box-shadow:0 4px 14px #0002}
+.edbar .edhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.edbar .edst{font-size:13px;color:#0f3d2e;font-weight:600}
+.edtools{display:none;flex-wrap:wrap;gap:5px;margin-top:8px;align-items:center}
+.edon-bar .edtools{display:flex}
+.edtools button{min-width:38px;height:38px;border:1px solid #cfd8d3;background:#f7faf8;border-radius:8px;font-size:15px;cursor:pointer;padding:0 8px;color:#123}
+.edtools button:hover{background:#e3f1e8}
+.edtools button.hd{background:#fff3e0;border-color:#f0b46b;font-weight:700}
+.edtools button.del{background:#fdecea;border-color:#e2b4b0;color:#8a1c14}
+.edtools select{width:auto;max-width:150px;height:38px;border:1px solid #cfd8d3;border-radius:8px;font-size:14px;padding:0 4px}
+.edtools .clr{display:inline-flex;align-items:center;gap:4px;border:1px solid #cfd8d3;border-radius:8px;padding:2px 6px;height:38px;font-size:13px;background:#f7faf8}
+.edtools .clr input{width:30px;height:28px;border:0;padding:0;background:none}
+.edtools .btnimg{position:relative;overflow:hidden;display:inline-flex;align-items:center;height:38px;border:1px solid #cfd8d3;background:#eef5ff;border-radius:8px;padding:0 10px;font-size:14px;cursor:pointer}.edtools .btnimg input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.edon .eimg img{cursor:pointer}.edon img.imgsel{outline:3px solid #e8590c}
+.edtools .sep{width:1px;height:28px;background:#dde5e0;margin:0 3px}
+.edhint{font-size:12.5px;color:#556;margin:6px 2px 0;display:none}
+.edon-bar .edhint{display:block}
+.edon .pc,.edon .ht,.edon .hb{outline:1px dashed #8cc4a8;cursor:text}
+.edon .bcol{outline:1px dashed #d5e6dc}
+.edon .bcol.over{outline:2px solid #e03131}
+.edon .pc:focus,.edon .ht:focus,.edon .hb:focus{outline:1.5px solid #2b8a5e}
+.eddrag{opacity:.35}
+.edhandle{position:fixed;z-index:60;display:none;width:22px;height:26px;border-radius:6px;background:#0f3d2e;color:#fff;font-size:16px;line-height:26px;text-align:center;cursor:grab;touch-action:none;user-select:none;box-shadow:0 2px 6px #0004}
+.edline{position:fixed;z-index:61;display:none;height:3px;background:#e8590c;border-radius:2px;pointer-events:none}
 </style>
 <section class="panel" id="book">
   <div class="applybar" id="applybar"><button class="btn" id="applyBook">✔ बदलाव लागू करें (प्रीव्यू देखें)</button></div>
   <div class="card">
     <h2>बुक प्रीव्यू</h2>
+    <div class="edbar" id="edbar">
+      <div class="edhead"><button class="btn sm" id="edToggle" style="background:#0f3d2e">✏️ बुक में एडिट करें</button><span class="edst" id="edSt"></span><button class="btn sm warn" id="edReset" style="display:none">⟲ एडिट हटाकर दोबारा बनाएँ</button></div>
+      <div class="edtools" id="edtools">
+        <button data-ed="bold" title="बोल्ड"><b>B</b></button>
+        <button data-ed="italic" title="इटैलिक"><i>I</i></button>
+        <button data-ed="underline" title="अंडरलाइन"><u>U</u></button>
+        <span class="sep"></span>
+        <button data-ed="smaller" title="अक्षर छोटे">A−</button>
+        <button data-ed="bigger" title="अक्षर बड़े">A+</button>
+        <select id="edFont" title="फ़ॉन्ट बदलें"><option value="">फ़ॉन्ट…</option><option value="Martel">Martel</option><option value="Tiro">Tiro हिंदी</option><option value="Noto">Noto Sans</option><option value="Hind">Hind</option><option value="Kokila">Kokila</option><option value="Arial">Arial</option><option value="Times">Times</option></select>
+        <label class="clr" title="अक्षर का रंग">अक्षर <input type="color" id="edColor" value="#b3261e"></label>
+        <label class="clr" title="पीछे का रंग (हाइलाइट)">पीछे <input type="color" id="edBg" value="#fff3bf"></label>
+        <span class="sep"></span>
+        <button data-ed="justifyLeft" title="बाएँ">⇤</button>
+        <button data-ed="justifyCenter" title="बीच में">↔</button>
+        <button data-ed="justifyRight" title="दाएँ">⇥</button>
+        <span class="sep"></span>
+        <select id="edSym" title="लाइन के आगे चिह्न लगाएँ"><option value="">★ चिह्न…</option><option>★</option><option>☆</option><option>➤</option><option>→</option><option>⇒</option><option>▶</option><option>►</option><option>✔</option><option>✓</option><option>✘</option><option>●</option><option>○</option><option>◆</option><option>◇</option><option>■</option><option>□</option><option>❖</option><option>✦</option><option>☞</option><option>✿</option><option>♦</option><option>•</option><option>–</option><option value="x">✕ चिह्न हटाएँ</option></select>
+        <label class="btnimg" title="इमेज जोड़ें">🖼 इमेज<input type="file" id="edImg" accept="image/*"></label>
+        <span class="sep"></span>
+        <button data-ed="heading" class="hd" title="चुनी लाइन को हेडिंग जैसा हाइलाइट करें (दोबारा दबाएँ तो हट जाएगा)">★ हेडिंग</button>
+        <button data-ed="up" title="सवाल/पैराग्राफ़ ऊपर खिसकाएँ">⬆ ऊपर</button>
+        <button data-ed="down" title="सवाल/पैराग्राफ़ नीचे खिसकाएँ">⬇ नीचे</button>
+        <button data-ed="clear" title="चुने टेक्स्ट की सजावट हटाएँ">✕ सादा</button>
+        <button data-ed="del" class="del" title="चुना टेक्स्ट हटाएँ; कुछ न चुना हो तो पूरा सवाल/पैराग्राफ़">🗑 हटाएँ</button>
+        <span class="sep"></span>
+        <button data-ed="undo" title="पिछला बदलाव वापस">↶ वापस</button>
+        <button data-ed="redo" title="दोबारा करें">↷</button>
+      </div>
+      <p class="edhint">माउस से टेक्स्ट चुनें और बटन दबाएँ। <b>चिह्न</b>: जिस लाइन पर क्लिक करेंगे उसके आगे लगेगा (कई लाइनें चुनें तो हर लाइन के आगे)। <b>इमेज</b>: जहाँ क्लिक किया है उसके नीचे जुड़ेगी; इमेज पर क्लिक करके A−/A+ से छोटी-बड़ी, ⇤ ↔ ⇥ से खिसका सकते हैं। सीधे टाइप करके भी लिख या मिटा सकते हैं। किसी सवाल के बाईं ओर <b>⠿</b> पकड़कर उसे कहीं भी खींचकर रख सकते हैं। लाल किनारे वाला कॉलम भर गया है, उसका बाकी हिस्सा PDF में कट जाएगा। जो दिख रहा है वही PDF में आएगा (Word फ़ाइल में ये एडिट नहीं जाते)।</p>
+    </div>
     <div class="bwrap" id="bwrap"></div>
     <p class="hint">प्रीव्यू में पेज ठीक वैसे ही दिखते हैं जैसे PDF में आएँगे: हर पेज अलग, अपने बॉर्डर, हेडर-फ़ुटर और पेज नंबर के साथ। (Word अपने हिसाब से पेज बाँटता है, इसलिए उसमें पेज थोड़ा आगे-पीछे हो सकते हैं।)</p>
   </div>
@@ -383,7 +438,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #
     <div class="g2">
       <div><label class="f">पेज साइज़</label><select data-k="paper"><option>A4</option><option>A5</option><option>Letter</option><option>Legal</option></select></div>
       <div><label class="f">कॉलम</label><select data-k="cols"><option value="2">2 कॉलम</option><option value="1">1 कॉलम</option></select></div>
-      <div><label class="f">PDF फ़ॉन्ट</label><select data-k="bookFont"><option value="Martel">Martel (प्रिंट जैसा)</option><option value="Tiro">Tiro (किताबी)</option><option value="Noto">Noto Sans (साफ़)</option><option value="Hind">Hind (आधुनिक)</option></select></div>
+      <div><label class="f">PDF फ़ॉन्ट</label><select data-k="bookFont"><option value="Martel">Martel (प्रिंट जैसा)</option><option value="Tiro">Tiro (किताबी)</option><option value="Noto">Noto Sans (साफ़)</option><option value="Hind">Hind (आधुनिक)</option><option value="Kokila">Kokila (कंप्यूटर में हो तो)</option></select></div>
       <div><label class="f">फ़ॉन्ट साइज़ (pt)</label><input type="number" min="8" max="20" step="0.5" data-k="bookPt"></div>
       <div><label class="f">ऑप्शन</label><select data-k="bookOpt"><option value="auto">अपने-आप</option><option value="1">एक के नीचे एक</option><option value="2">2 कॉलम</option><option value="4">एक लाइन में 4</option></select></div>
       <div><label class="f">हेडिंग / नंबर रंग</label><input type="color" data-k="bookHead" style="height:42px;padding:2px"></div>
@@ -22842,7 +22897,7 @@ function borderPNG(wmm, hmm) {
   }
   const d = c.toDataURL('image/png'); borderPNG.c = { k: key, d }; return d;
 }
-const BOOKFAM = { Martel: "'Martel','Tiro Devanagari Hindi',serif", Tiro: "'Tiro Devanagari Hindi',serif", Noto: "'Noto Sans Devanagari',sans-serif", Hind: "'Hind',sans-serif" };
+const BOOKFAM = { Martel: "'Martel','Tiro Devanagari Hindi',serif", Tiro: "'Tiro Devanagari Hindi',serif", Noto: "'Noto Sans Devanagari',sans-serif", Hind: "'Hind',sans-serif", Kokila: "'Kokila','Tiro Devanagari Hindi',serif" };
 async function loadBookFont() { const f = BOOKFAM[S.bookFont] || BOOKFAM.Martel; try { for (const w of [400, 600, 700]) await document.fonts.load(w + ' 16px ' + f, 'कA'); } catch (e) {} }
 function colWmm() { const [w] = PAPER[S.paper] || PAPER.A4; const c = +S.cols || 2; return (w - LR() * 2 - BM.gap * (c - 1)) / c; }
 function bookOptCols(otxt, fam, pt) {
@@ -22915,11 +22970,273 @@ function wmHTML() {
   if (S.wmText) h += `<div style="font:700 ${S.cols == 1 ? 64 : 56}pt ${BOOKFAM[S.bookFont]};color:${S.bookHead};opacity:${S.wmOp / 100};transform:rotate(-35deg);white-space:nowrap;position:absolute">${esc(S.wmText)}</div>`;
   return h;
 }
+
+/* ---------- in-book editor (edit the preview, PDF uses it) ---------- */
+const ED = (() => {
+  const E = { on: false, edited: false, R: null, undo: [], redo: [], range: null };
+  const wrap = () => $('#bwrap');
+  const hosts = () => [...wrap().querySelectorAll('.pc, .ht, .hb')];
+  const pages = () => [...wrap().querySelectorAll('.pgbox > div')];
+  const snap = () => hosts().map(h => h.innerHTML);
+  const restore = a => { hosts().forEach((h, i) => { if (a[i] != null) h.innerHTML = a[i]; }); E.img = null; check(); };
+  const push = () => { E.undo.push(snap()); if (E.undo.length > 60) E.undo.shift(); E.redo = []; };
+  const mark = () => { if (!E.edited) { E.edited = true; } status(); };
+  function status() {
+    $('#edSt').textContent = E.edited ? '✔ आपके बदलाव PDF में आएँगे' : (E.on ? 'टेक्स्ट चुनें और बटन दबाएँ' : '');
+    $('#edReset').style.display = E.edited ? '' : 'none';
+  }
+  function check() {
+    wrap().querySelectorAll('.bcol').forEach(c => {
+      if (c.scrollHeight > c.clientHeight + 2) { const row = c.parentElement, pc = row && row.parentElement; if (row && pc && !row.nextElementSibling) { const need = Math.min(pc.clientHeight - row.offsetTop, Math.max(...[...row.children].map(x => x.scrollHeight))); if (need > c.clientHeight) { row.style.height = need + 'px'; [...row.children].forEach(x => x.style.height = need + 'px'); } } }
+      c.classList.toggle('over', c.scrollHeight > c.clientHeight + 2);
+    });
+  }
+  function setOn(v) {
+    E.on = v;
+    $('#edbar').classList.toggle('edon-bar', v); wrap().classList.toggle('edon', v);
+    hosts().forEach(h => { if (v) { h.setAttribute('contenteditable', 'true'); h.spellcheck = false; } else h.removeAttribute('contenteditable'); });
+    $('#edToggle').textContent = v ? '✔ एडिट बंद करें' : '✏️ बुक में एडिट करें';
+    if (!v) { hd.style.display = 'none'; }
+    status(); check();
+  }
+  // selection helpers
+  const inBook = n => n && wrap().contains(n.nodeType === 1 ? n : n.parentNode);
+  document.addEventListener('selectionchange', () => { const sl = getSelection(); if (sl.rangeCount && inBook(sl.anchorNode)) E.range = sl.getRangeAt(0).cloneRange(); });
+  const sel = () => { const sl = getSelection(); if (E.range && (!sl.rangeCount || !inBook(sl.anchorNode))) { sl.removeAllRanges(); sl.addRange(E.range); } return sl.rangeCount && inBook(sl.anchorNode) ? sl : null; };
+  const BLK = '.ehd, .eimg, .bq, .bk-title';
+  function blockOf(n) {
+    let el = n && (n.nodeType === 1 ? n : n.parentNode);
+    if (!el || !wrap().contains(el)) return null;
+    const b = el.closest(BLK); if (b && wrap().contains(b)) return b;
+    while (el && el.parentElement && !el.parentElement.matches('.bcol, .pc, .ht, .hb')) el = el.parentElement;
+    return el && el.parentElement && el.parentElement.matches('.bcol, .pc') ? el : null;
+  }
+  function wrapSel(css) {
+    const sl = sel(); if (!sl) return toast('पहले बुक में टेक्स्ट चुनें');
+    const r = sl.getRangeAt(0);
+    if (r.collapsed) { const b = blockOf(r.startContainer); if (!b) return; push(); Object.assign(b.style, css); mark(); return; }
+    push();
+    const sp = document.createElement('span'); Object.assign(sp.style, css);
+    sp.appendChild(r.extractContents());
+    sp.querySelectorAll('span').forEach(x => { Object.keys(css).forEach(k => x.style[k] = ''); });
+    r.insertNode(sp);
+    sl.removeAllRanges(); const nr = document.createRange(); nr.selectNodeContents(sp); sl.addRange(nr); E.range = nr.cloneRange();
+    mark(); check();
+  }
+  function exec(cmd, val) {
+    const sl = sel(); if (!sl) return toast('पहले बुक में टेक्स्ट चुनें');
+    push(); document.execCommand('styleWithCSS', false, true); document.execCommand(cmd, false, val); mark(); check();
+  }
+  function fontStep(k) {
+    const sl = sel(); if (!sl) return toast('पहले बुक में टेक्स्ट चुनें');
+    const r = sl.getRangeAt(0); let n = r.startContainer; if (n.nodeType !== 1) n = n.parentNode;
+    const cur = parseFloat(getComputedStyle(n).fontSize) || 15;
+    wrapSel({ fontSize: Math.max(6, Math.round(cur * k * 10) / 10) + 'px' });
+  }
+  const tint = (h, a) => { const m = /^#?([0-9a-f]{6})$/i.exec(h || ''); if (!m) return '#fff3e0'; const v = parseInt(m[1], 16); const mix = c => Math.round(c + (255 - c) * (1 - a)); return `rgb(${mix(v >> 16 & 255)},${mix(v >> 8 & 255)},${mix(v & 255)})`; };
+  function headStyle(el) { const c = S.bookHead || '#b3261e'; Object.assign(el.style, { fontWeight: '700', color: c, background: tint(c, 0.14), borderBottom: '2px solid ' + c, borderRadius: '4px', padding: '.2em .45em', textAlign: 'center', fontSize: '1.12em', margin: '.35em 0' }); el.dataset.hd = '1'; }
+  function unHead(el) { ['fontWeight', 'color', 'background', 'borderBottom', 'borderRadius', 'padding', 'textAlign', 'fontSize', 'margin'].forEach(k => el.style[k] = ''); delete el.dataset.hd; }
+  function heading() {
+    const sl = sel(); if (!sl) return toast('पहले वो लाइन चुनें या उस पर क्लिक करें');
+    const r = sl.getRangeAt(0), b = blockOf(r.startContainer); if (!b) return;
+    push();
+    const ex = r.startContainer.nodeType === 1 ? r.startContainer.closest('[data-hd]') : r.startContainer.parentNode.closest('[data-hd]');
+    if (ex && wrap().contains(ex)) { if (ex.classList.contains('ehd') && !ex.textContent.trim()) ex.remove(); else unHead(ex); mark(); check(); return; }
+    const whole = r.collapsed || r.toString().trim() === b.textContent.trim();
+    if (whole) headStyle(b);
+    else {
+      const d = document.createElement('div'); d.className = 'ehd';
+      d.appendChild(r.extractContents()); headStyle(d);
+      r.insertNode(d);
+      [d.previousSibling, d.nextSibling].forEach(x => { if (x && x.nodeType === 3 && !x.textContent.trim()) x.remove(); });
+    }
+    mark(); check();
+  }
+  const cols = () => [...wrap().querySelectorAll('.bcol')];
+  function move(dir) {
+    const sl = sel(); const b = sl && blockOf(sl.getRangeAt(0).startContainer);
+    if (!b) return toast('पहले उस सवाल/पैराग्राफ़ पर क्लिक करें');
+    push();
+    if (dir < 0) {
+      const p = b.previousElementSibling;
+      if (p) b.parentNode.insertBefore(b, p);
+      else { const cs = cols(), i = cs.indexOf(b.parentNode); if (i > 0) cs[i - 1].appendChild(b); else { E.undo.pop(); return; } }
+    } else {
+      const nx = b.nextElementSibling;
+      if (nx) b.parentNode.insertBefore(nx, b);
+      else { const cs = cols(), i = cs.indexOf(b.parentNode); if (i >= 0 && i < cs.length - 1) cs[i + 1].insertBefore(b, cs[i + 1].firstChild); else { E.undo.pop(); return; } }
+    }
+    b.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    const nr = document.createRange(); nr.selectNodeContents(b); nr.collapse(true); getSelection().removeAllRanges(); getSelection().addRange(nr); E.range = nr.cloneRange();
+    mark(); check();
+  }
+  function del() {
+    const sl = sel(); if (!sl) return toast('पहले बुक में टेक्स्ट चुनें');
+    const r = sl.getRangeAt(0);
+    if (!r.collapsed) { push(); r.deleteContents(); mark(); check(); return; }
+    const b = blockOf(r.startContainer); if (!b) return;
+    push(); b.remove(); mark(); check(); toast('हटा दिया (↶ वापस से लौटा सकते हैं)');
+  }
+  function clearFmt() {
+    const sl = sel(); if (!sl) return toast('पहले बुक में टेक्स्ट चुनें');
+    push(); document.execCommand('removeFormat');
+    const r = sl.getRangeAt(0); const root = r.commonAncestorContainer.nodeType === 1 ? r.commonAncestorContainer : r.commonAncestorContainer.parentNode;
+    root.querySelectorAll('span[style]').forEach(x => { if (r.intersectsNode(x)) { x.style.fontSize = ''; x.style.fontFamily = ''; x.style.background = ''; x.style.backgroundColor = ''; x.style.color = ''; } });
+    const h = root.closest('[data-hd]'); if (h && wrap().contains(h)) unHead(h);
+    mark(); check();
+  }
+  // images
+  function imgAct(c) {
+    const im = E.img, box = im.closest('.eimg') || im.parentElement; push();
+    if (c === 'bigger' || c === 'smaller') { const w = parseFloat(im.style.width) || 60; im.style.width = Math.max(10, Math.min(100, w + (c === 'bigger' ? 10 : -10))) + '%'; }
+    else if (c === 'del') { (box && box.classList.contains('eimg') ? box : im).remove(); E.img = null; toast('इमेज हटा दी (↶ वापस से लौटा सकते हैं)'); }
+    else box.style.textAlign = { justifyLeft: 'left', justifyCenter: 'center', justifyRight: 'right' }[c];
+    mark(); check();
+  }
+  function selImg(im) { wrap().querySelectorAll('img.imgsel').forEach(x => x.classList.remove('imgsel')); E.img = im; if (im) im.classList.add('imgsel'); }
+  wrap().addEventListener('click', e => { if (!E.on) return; selImg(e.target.tagName === 'IMG' && e.target.closest('.eimg') ? e.target : null); });
+  $('#edImg').addEventListener('change', e => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    const sl = sel(); const r = sl && sl.getRangeAt(0); const b = r && blockOf(r.startContainer);
+    const col = r && (r.startContainer.nodeType === 1 ? r.startContainer : r.startContainer.parentNode).closest('.bcol, .pc');
+    if (!b && !col) return toast('पहले बुक में उस जगह क्लिक करें जहाँ इमेज लगानी है');
+    const fr = new FileReader();
+    fr.onload = () => {
+      const im0 = new Image();
+      im0.onload = () => {
+        let src = fr.result;
+        if (im0.width > 1400) { const cv = document.createElement('canvas'), k = 1400 / im0.width; cv.width = 1400; cv.height = Math.round(im0.height * k); cv.getContext('2d').drawImage(im0, 0, 0, cv.width, cv.height); src = cv.toDataURL('image/jpeg', 0.88); }
+        push();
+        const d = document.createElement('div'); d.className = 'eimg'; d.style.cssText = 'text-align:center;margin:.3em 0;line-height:0';
+        const im = document.createElement('img'); im.src = src; im.style.cssText = 'width:60%;max-width:100%;height:auto;display:inline-block'; d.appendChild(im);
+        if (b) b.parentNode.insertBefore(d, b.nextSibling); else col.appendChild(d);
+        mark(); check(); selImg(im); toast('इमेज जुड़ गई। A−/A+ से छोटी-बड़ी करें');
+      };
+      im0.src = fr.result;
+    };
+    fr.readAsDataURL(f);
+  });
+  // symbols before lines
+  function lineBlocks(r) {
+    const leaf = el => { let x = el.nodeType === 1 ? el : el.parentNode; while (x && wrap().contains(x) && !(['DIV', 'P', 'H1', 'H2', 'LI'].includes(x.tagName))) x = x.parentNode; return x && wrap().contains(x) && !x.matches('.bcol, .pc, .ht, .hb') ? x : null; };
+    if (r.collapsed) { const x = leaf(r.startContainer); return x ? [x] : []; }
+    const root = r.commonAncestorContainer.nodeType === 1 ? r.commonAncestorContainer : r.commonAncestorContainer.parentNode;
+    const all = [...root.querySelectorAll('div, p, h1, h2, li')].filter(x => r.intersectsNode(x) && !x.querySelector('div, p, h1, h2, li') && x.textContent.trim() && !x.matches('.bcol, .pc, .ht, .hb, .eimg'));
+    if (all.length) return all;
+    const x = leaf(r.startContainer); return x ? [x] : [];
+  }
+  $('#edSym').addEventListener('change', e => {
+    const v = e.target.value; e.target.value = ''; if (!v) return;
+    const sl = sel(); if (!sl) return toast('पहले उस लाइन पर क्लिक करें');
+    const ls = lineBlocks(sl.getRangeAt(0)); if (!ls.length) return toast('पहले उस लाइन पर क्लिक करें');
+    push();
+    ls.forEach(l => {
+      const old = l.querySelector(':scope > .esym, :scope > b > .esym'); if (old) old.remove();
+      if (v === 'x') return;
+      const sp = document.createElement('span'); sp.className = 'esym'; sp.textContent = v + ' '; sp.style.cssText = `color:${$('#edColor').value || S.bookHead};font-weight:700;font-family:'Segoe UI Symbol','Noto Sans Symbols 2','DejaVu Sans',sans-serif`;
+      const lab = l.matches('.bq') ? l.querySelector('.qb') || l : l;
+      lab.insertBefore(sp, lab.firstChild);
+    });
+    mark(); check();
+  });
+  const FONTS = { Martel: BOOKFAM.Martel, Tiro: BOOKFAM.Tiro, Noto: BOOKFAM.Noto, Hind: BOOKFAM.Hind, Kokila: BOOKFAM.Kokila, Arial: 'Arial,sans-serif', Times: "'Times New Roman',serif" };
+  $('#edtools').addEventListener('mousedown', e => { if (e.target.closest('button')) e.preventDefault(); });
+  $('#edtools').addEventListener('click', e => {
+    const b = e.target.closest('button[data-ed]'); if (!b) return;
+    const c = b.dataset.ed;
+    if (E.img && wrap().contains(E.img) && ['bigger', 'smaller', 'justifyLeft', 'justifyCenter', 'justifyRight', 'del'].includes(c)) return imgAct(c);
+    if (c === 'undo') { if (!E.undo.length) return toast('और पीछे नहीं जा सकते'); E.redo.push(snap()); restore(E.undo.pop()); mark(); return; }
+    if (c === 'redo') { if (!E.redo.length) return; E.undo.push(snap()); restore(E.redo.pop()); mark(); return; }
+    if (c === 'bigger') return fontStep(1.12);
+    if (c === 'smaller') return fontStep(1 / 1.12);
+    if (c === 'heading') return heading();
+    if (c === 'up') return move(-1);
+    if (c === 'down') return move(1);
+    if (c === 'del') return del();
+    if (c === 'clear') return clearFmt();
+    if (/^justify/.test(c)) { const sl = sel(); if (!sl) return toast('पहले लाइन पर क्लिक करें'); const bl = blockOf(sl.getRangeAt(0).startContainer); push(); if (bl && sl.getRangeAt(0).collapsed) { bl.style.textAlign = { justifyLeft: 'left', justifyCenter: 'center', justifyRight: 'right' }[c]; bl.querySelectorAll('.bqt,.st,div,p').forEach(x => x.style.textAlign = ''); mark(); return; } E.undo.pop(); return exec(c); }
+    exec(c);
+  });
+  $('#edFont').addEventListener('change', e => { const f = FONTS[e.target.value]; e.target.value = ''; if (f) wrapSel({ fontFamily: f }); });
+  $('#edColor').addEventListener('change', e => wrapSel({ color: e.target.value }));
+  $('#edBg').addEventListener('change', e => wrapSel({ backgroundColor: e.target.value }));
+  $('#edToggle').onclick = () => { if (!wrap().querySelector('.pc')) return toast('पहले बुक बनाएँ'); setOn(!E.on); };
+  $('#edReset').onclick = () => { if (confirm('आपके सारे हाथ के बदलाव हट जाएँगे और बुक दोबारा बनेगी। ठीक है?')) { E.edited = false; applyBook(true); } };
+  // typing inside the book
+  let typT = 0;
+  wrap().addEventListener('beforeinput', e => { if (!E.on) return; const now = Date.now(); if (now - typT > 1200) push(); typT = now; });
+  wrap().addEventListener('input', () => { if (E.on) { mark(); check(); } });
+  wrap().addEventListener('keydown', e => {
+    if (!E.on) return;
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z') { e.preventDefault(); $('[data-ed="undo"]').click(); }
+    else if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 'y' || (e.shiftKey && e.key.toLowerCase() === 'z'))) { e.preventDefault(); $('[data-ed="redo"]').click(); }
+    else if ((e.ctrlKey || e.metaKey) && ['b', 'i', 'u'].includes(e.key.toLowerCase())) { e.preventDefault(); exec({ b: 'bold', i: 'italic', u: 'underline' }[e.key.toLowerCase()]); }
+  });
+  wrap().addEventListener('paste', e => { if (!E.on) return; e.preventDefault(); const t = (e.clipboardData || window.clipboardData).getData('text/plain'); push(); document.execCommand('insertText', false, t); mark(); });
+  // drag a block with the ⠿ handle
+  const hd = document.createElement('div'); hd.className = 'edhandle'; hd.textContent = '⠿'; hd.title = 'पकड़कर खींचें'; document.body.appendChild(hd);
+  const line = document.createElement('div'); line.className = 'edline'; document.body.appendChild(line);
+  let drag = null, drop = null;
+  wrap().addEventListener('mousemove', e => {
+    if (!E.on || drag) return;
+    const b = e.target.closest && e.target.closest(BLK + ', .bcol > *');
+    if (!b || !wrap().contains(b) || b.matches('.bcol')) return;
+    const r = b.getBoundingClientRect();
+    hd.style.left = Math.max(2, r.left - 24) + 'px'; hd.style.top = (r.top + 1) + 'px'; hd.style.display = 'block'; hd._b = b;
+  });
+  window.addEventListener('scroll', () => { if (!drag) hd.style.display = 'none'; }, { passive: true });
+  hd.addEventListener('pointerdown', e => {
+    if (!hd._b || !wrap().contains(hd._b)) return; e.preventDefault();
+    drag = hd._b; drag.classList.add('eddrag'); hd.setPointerCapture(e.pointerId); hd.style.cursor = 'grabbing';
+  });
+  hd.addEventListener('pointermove', e => {
+    if (!drag) return;
+    hd.style.left = (e.clientX - 11) + 'px'; hd.style.top = (e.clientY - 13) + 'px';
+    hd.style.visibility = 'hidden'; const el = document.elementFromPoint(e.clientX, e.clientY); hd.style.visibility = '';
+    drop = null; line.style.display = 'none';
+    if (!el || !wrap().contains(el)) return;
+    let t = el.closest(BLK + ', .bcol > *');
+    if (t && (t === drag || drag.contains(t))) return;
+    if (t && t.parentElement && !t.matches('.bcol')) {
+      const r = t.getBoundingClientRect(), before = e.clientY < r.top + r.height / 2;
+      drop = { t, before }; Object.assign(line.style, { display: 'block', left: r.left + 'px', width: r.width + 'px', top: (before ? r.top - 2 : r.bottom) + 'px' });
+      return;
+    }
+    const c = el.closest('.bcol');
+    if (c) { const last = c.lastElementChild, r = c.getBoundingClientRect(), y = last ? last.getBoundingClientRect().bottom : r.top; drop = { col: c }; Object.assign(line.style, { display: 'block', left: r.left + 'px', width: r.width + 'px', top: y + 'px' }); }
+  });
+  const endDrag = () => {
+    if (!drag) return;
+    if (drop) { push(); if (drop.col) drop.col.appendChild(drag); else drop.t.parentNode.insertBefore(drag, drop.before ? drop.t : drop.t.nextSibling); mark(); check(); }
+    drag.classList.remove('eddrag'); drag = null; drop = null; line.style.display = 'none'; hd.style.display = 'none'; hd.style.cursor = '';
+  };
+  hd.addEventListener('pointerup', endDrag); hd.addEventListener('pointercancel', endDrag);
+  // lifecycle
+  E.reset = R => { E.edited = false; E.undo = []; E.redo = []; E.range = null; E.R = { PW: R.PW, PH: R.PH, wmm: R.wmm, hmm: R.hmm }; hd.style.display = 'none'; };
+  E.after = () => { setOn(E.on); };
+  E.rescale = () => {
+    if (!E.R) return; const s = Math.min(1, (wrap().clientWidth - 4) / E.R.PW);
+    wrap().querySelectorAll('.pgbox').forEach(box => { box.style.width = E.R.PW * s + 'px'; box.style.height = E.R.PH * s + 'px'; box.firstElementChild.style.transform = `scale(${s})`; });
+  };
+  E.pagesForPDF = () => {
+    const host = document.createElement('div'); host.style.cssText = 'position:fixed;left:-99999px;top:0;'; document.body.appendChild(host);
+    const out = pages().map(pg => {
+      const c = pg.cloneNode(true);
+      c.style.position = 'relative'; c.style.transform = 'none'; c.style.left = ''; c.style.top = '';
+      c.querySelectorAll('[contenteditable]').forEach(x => x.removeAttribute('contenteditable'));
+      c.querySelectorAll('.over, .eddrag, .imgsel').forEach(x => x.classList.remove('over', 'eddrag', 'imgsel'));
+      host.appendChild(c); return c;
+    });
+    return { pages: out, host, ...E.R };
+  };
+  return E;
+})();
+
 function drawBook() {
   const wrap = $('#bwrap'); if (!wrap.offsetParent) return;
   const R = buildBookPages();
   const s = Math.min(1, (wrap.clientWidth - 4) / R.PW);
-  wrap.innerHTML = '';
+  wrap.innerHTML = ''; ED.reset(R);
   R.pages.forEach((pg, i) => {
     const box = document.createElement('div');
     box.className = 'pgbox';
@@ -22930,6 +23247,7 @@ function drawBook() {
     wrap.appendChild(lab); wrap.appendChild(box);
   });
   R.host.remove();
+  ED.after();
 }
 function cssStr(t) { return '"' + String(t || '').replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, ' ') + '"'; }
 async function makePDF() {
@@ -22992,7 +23310,7 @@ function buildBookPages() {
     const row = document.createElement('div');
     row.style.cssText = `position:absolute;left:0;right:0;top:${marginTop}px;height:${avail}px;display:flex;gap:${gap}px`;
     const cs = [];
-    for (let i = 0; i < cols; i++) { const c = document.createElement('div'); c.style.cssText = `width:${cw}px;height:${avail}px;overflow:hidden;` + (i && S.colRule ? 'border-left:.6pt solid #888;padding-left:0;margin-left:-' + (gap / 2) + 'px;padding-left:' + (gap / 2) + 'px' : ''); row.appendChild(c); cs.push(c); }
+    for (let i = 0; i < cols; i++) { const c = document.createElement('div'); c.className = 'bcol'; c.style.cssText = `width:${cw}px;height:${avail}px;overflow:hidden;` + (i && S.colRule ? 'border-left:.6pt solid #888;padding-left:0;margin-left:-' + (gap / 2) + 'px;padding-left:' + (gap / 2) + 'px' : ''); row.appendChild(c); cs.push(c); }
     area.appendChild(row); return cs;
   };
   let cs = mkCols(), ci = 0;
@@ -23064,7 +23382,7 @@ function buildBookPages() {
 }
 async function makePDFImg() {
   await document.fonts.ready;
-  const { pages, host, PW, PH, wmm, hmm } = buildBookPages();
+  const { pages, host, PW, PH, wmm, hmm } = ED.edited ? ED.pagesForPDF() : buildBookPages();
   const pdf = new jspdf.jsPDF({ unit: 'mm', format: [wmm, hmm], orientation: hmm > wmm ? 'portrait' : 'landscape' });
   const SC = 2, per = 4;
   for (let g = 0; g < pages.length; g += per) {
@@ -23399,16 +23717,17 @@ function goTab(t) { $(`#tabs button[data-t="${t}"]`).click(); }
 let rT;
 function changed(full) { save(); if (full) renderQs(); clearTimeout(rT); rT = setTimeout(redraw, 120); }
 let bookStale = false;
-function applyBook() { bookStale = false; $('#applybar').classList.remove('on'); loadBookFont().then(drawBook); }
-function redraw(fromTab) { if (tab === 'ppt') drawPreview(); if (tab === 'book') { if (fromTab === true || !$('#bwrap').children.length) applyBook(); else { bookStale = true; $('#applybar').classList.add('on'); } } if (tab === 'list' && $('#qs').dataset.stale) { $('#qs').dataset.stale = ''; renderQs(); } dockFor(); }
+function applyBook(force) { if (ED.edited && force !== true && !confirm('बुक में आपने हाथ से जो बदलाव किए हैं वो हट जाएँगे और बुक नई सेटिंग से दोबारा बनेगी। ठीक है?')) return; bookStale = false; $('#applybar').classList.remove('on'); loadBookFont().then(drawBook); }
+function redraw(fromTab) { if (tab === 'ppt') drawPreview(); if (tab === 'book') { if (!$('#bwrap').children.length) applyBook(true); else if (fromTab === true) { if (!ED.edited) applyBook(true); } else { bookStale = true; $('#applybar').classList.add('on'); } } if (tab === 'list' && $('#qs').dataset.stale) { $('#qs').dataset.stale = ''; renderQs(); } dockFor(); }
 function dockFor() { const show = { paste: ['dlPPT', 'dlDOC', 'dlPDF'], list: ['dlPPT', 'dlDOC', 'dlPDF'], set: ['dlPPT', 'dlDOC', 'dlPDF'], ppt: ['dlPPT', 'dlSPDF'], book: ['dlDOC', 'dlPDF'] }[tab]; ['dlPPT', 'dlSPDF', 'dlDOC', 'dlPDF'].forEach(id => $('#' + id).style.display = show.includes(id) ? '' : 'none'); }
-window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { if (tab === 'book') applyBook(); else redraw(); }, 150); });
+window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { if (tab === 'book') { if (ED.edited) ED.rescale(); else applyBook(true); } else redraw(); }, 150); });
 $('#applyBook').onclick = () => { applyBook(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
 $('#pp').onclick = () => { pv--; drawPreview(); };
 $('#pn').onclick = () => { pv++; drawPreview(); };
 function msg(t, err) { const m = $('#pmsg'); m.textContent = t; m.className = 'msg' + (err ? ' err' : ''); m.style.display = 'block'; }
 let lastRaw = '';
 function doParse(append, auto) {
+  ED.edited = false;
   const raw = $('#raw').value; if (!raw.trim()) { if (!auto) msg('पहले बॉक्स में सवाल या मैटर पेस्ट करें।', true); return; }
   clearTimeout(rawT);
   if (auto === 'quiet' && raw === lastRaw && Q.length) return;
