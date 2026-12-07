@@ -80,7 +80,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #
 </head>
 <body>
 <header class="top">
-  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v6.4</span></div>
+  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v6.5</span></div>
   <nav class="tabs" id="tabs">
     <button data-t="paste" class="on">1. पेस्ट</button>
     <button data-t="list">2. सवाल <i id="qcount">0</i></button>
@@ -383,7 +383,9 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #
 .edtools .clr{display:inline-flex;align-items:center;gap:4px;border:1px solid #cfd8d3;border-radius:8px;padding:2px 6px;height:38px;font-size:13px;background:#f7faf8}
 .edtools .clr input{width:30px;height:28px;border:0;padding:0;background:none}
 .edtools .btnimg{position:relative;overflow:hidden;display:inline-flex;align-items:center;height:38px;border:1px solid #cfd8d3;background:#eef5ff;border-radius:8px;padding:0 10px;font-size:14px;cursor:pointer}.edtools .btnimg input{position:absolute;inset:0;opacity:0;cursor:pointer}
-.edon .eimg img{cursor:pointer}.edon img.imgsel{outline:3px solid #e8590c}
+.edon .eimg img{cursor:pointer}
+.edibar{position:fixed;z-index:62;display:none;gap:3px;align-items:center;background:#0f3d2e;border-radius:10px;padding:4px;box-shadow:0 4px 14px #0005}.edibar button{height:32px;min-width:32px;border:0;border-radius:7px;background:#fff;color:#123;font-size:13px;cursor:pointer;padding:0 7px}.edibar button:hover{background:#ffe8cc}.edibar button.d{background:#fdecea}.edibar span{width:1px;height:22px;background:#ffffff55;margin:0 2px}
+.edgrip{position:fixed;z-index:62;display:none;width:18px;height:18px;border-radius:4px;background:#e8590c;border:2px solid #fff;box-shadow:0 1px 4px #0006;cursor:nwse-resize;touch-action:none}.edon img.imgsel{outline:3px solid #e8590c}
 .edtools .sep{width:1px;height:28px;background:#dde5e0;margin:0 3px}
 .edhint{font-size:12.5px;color:#556;margin:6px 2px 0;display:none}
 .edon-bar .edhint{display:block}
@@ -428,7 +430,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #
         <button data-ed="undo" title="पिछला बदलाव वापस">↶ वापस</button>
         <button data-ed="redo" title="दोबारा करें">↷</button>
       </div>
-      <p class="edhint">माउस से टेक्स्ट चुनें और बटन दबाएँ। <b>चिह्न</b>: जिस लाइन पर क्लिक करेंगे उसके आगे लगेगा (कई लाइनें चुनें तो हर लाइन के आगे)। <b>इमेज</b>: जहाँ क्लिक किया है उसके नीचे जुड़ेगी; इमेज पर क्लिक करके A−/A+ से छोटी-बड़ी, ⇤ ↔ ⇥ से खिसका सकते हैं। सीधे टाइप करके भी लिख या मिटा सकते हैं। किसी सवाल के बाईं ओर <b>⠿</b> पकड़कर उसे कहीं भी खींचकर रख सकते हैं। लाल किनारे वाला कॉलम भर गया है, उसका बाकी हिस्सा PDF में कट जाएगा। जो दिख रहा है वही PDF में आएगा (Word फ़ाइल में ये एडिट नहीं जाते)।</p>
+      <p class="edhint">माउस से टेक्स्ट चुनें और बटन दबाएँ। <b>चिह्न</b>: जिस लाइन पर क्लिक करेंगे उसके आगे लगेगा (कई लाइनें चुनें तो हर लाइन के आगे)। <b>इमेज</b>: जहाँ क्लिक किया है उसके नीचे जुड़ेगी (बटन से, Ctrl+V से पेस्ट करके, या फ़ाइल खींचकर छोड़ें)। इमेज पर क्लिक करें तो छोटी पट्टी आएगी: ◧/◨ से लिखावट इमेज के बगल में, ▣ से ऊपर-नीचे, ⬆⬇ से इमेज लिखावट के ऊपर-नीचे; नारंगी कोना खींचकर छोटी-बड़ी। सीधे टाइप करके भी लिख या मिटा सकते हैं। किसी सवाल के बाईं ओर <b>⠿</b> पकड़कर उसे कहीं भी खींचकर रख सकते हैं। लाल किनारे वाला कॉलम भर गया है, उसका बाकी हिस्सा PDF में कट जाएगा। जो दिख रहा है वही PDF में आएगा (Word फ़ाइल में ये एडिट नहीं जाते)।</p>
     </div>
     <div class="bwrap" id="bwrap"></div>
     <p class="hint">प्रीव्यू में पेज ठीक वैसे ही दिखते हैं जैसे PDF में आएँगे: हर पेज अलग, अपने बॉर्डर, हेडर-फ़ुटर और पेज नंबर के साथ। (Word अपने हिसाब से पेज बाँटता है, इसलिए उसमें पेज थोड़ा आगे-पीछे हो सकते हैं।)</p>
@@ -22978,7 +22980,7 @@ const ED = (() => {
   const hosts = () => [...wrap().querySelectorAll('.pc, .ht, .hb')];
   const pages = () => [...wrap().querySelectorAll('.pgbox > div')];
   const snap = () => hosts().map(h => h.innerHTML);
-  const restore = a => { hosts().forEach((h, i) => { if (a[i] != null) h.innerHTML = a[i]; }); E.img = null; check(); };
+  const restore = a => { hosts().forEach((h, i) => { if (a[i] != null) h.innerHTML = a[i]; }); E.img = null; check(); place(); };
   const push = () => { E.undo.push(snap()); if (E.undo.length > 60) E.undo.shift(); E.redo = []; };
   const mark = () => { if (!E.edited) { E.edited = true; } status(); };
   function status() {
@@ -22996,8 +22998,8 @@ const ED = (() => {
     $('#edbar').classList.toggle('edon-bar', v); wrap().classList.toggle('edon', v);
     hosts().forEach(h => { if (v) { h.setAttribute('contenteditable', 'true'); h.spellcheck = false; } else h.removeAttribute('contenteditable'); });
     $('#edToggle').textContent = v ? '✔ एडिट बंद करें' : '✏️ बुक में एडिट करें';
-    if (!v) { hd.style.display = 'none'; }
-    status(); check();
+    if (!v) { hd.style.display = 'none'; E.img = null; }
+    status(); check(); if (typeof place === 'function') place();
   }
   // selection helpers
   const inBook = n => n && wrap().contains(n.nodeType === 1 ? n : n.parentNode);
@@ -23053,8 +23055,8 @@ const ED = (() => {
     mark(); check();
   }
   const cols = () => [...wrap().querySelectorAll('.bcol')];
-  function move(dir) {
-    const sl = sel(); const b = sl && blockOf(sl.getRangeAt(0).startContainer);
+  function move(dir, blk) {
+    const sl = blk ? null : sel(); const b = blk || (sl && blockOf(sl.getRangeAt(0).startContainer));
     if (!b) return toast('पहले उस सवाल/पैराग्राफ़ पर क्लिक करें');
     push();
     if (dir < 0) {
@@ -23067,6 +23069,7 @@ const ED = (() => {
       else { const cs = cols(), i = cs.indexOf(b.parentNode); if (i >= 0 && i < cs.length - 1) cs[i + 1].insertBefore(b, cs[i + 1].firstChild); else { E.undo.pop(); return; } }
     }
     b.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    if (blk) { mark(); check(); return; }
     const nr = document.createRange(); nr.selectNodeContents(b); nr.collapse(true); getSelection().removeAllRanges(); getSelection().addRange(nr); E.range = nr.cloneRange();
     mark(); check();
   }
@@ -23086,35 +23089,83 @@ const ED = (() => {
     mark(); check();
   }
   // images
-  function imgAct(c) {
-    const im = E.img, box = im.closest('.eimg') || im.parentElement; push();
-    if (c === 'bigger' || c === 'smaller') { const w = parseFloat(im.style.width) || 60; im.style.width = Math.max(10, Math.min(100, w + (c === 'bigger' ? 10 : -10))) + '%'; }
-    else if (c === 'del') { (box && box.classList.contains('eimg') ? box : im).remove(); E.img = null; toast('इमेज हटा दी (↶ वापस से लौटा सकते हैं)'); }
-    else box.style.textAlign = { justifyLeft: 'left', justifyCenter: 'center', justifyRight: 'right' }[c];
-    mark(); check();
+  // ---- images: insert (button / Ctrl+V / drop), select, resize by corner, wrap text, move ----
+  const ibar = document.createElement('div'); ibar.className = 'edibar';
+  ibar.innerHTML = `<button data-i="left" title="इमेज बाएँ, लिखावट दाईं ओर बगल में">◧ बाएँ</button><button data-i="center" title="इमेज बीच में, लिखावट ऊपर-नीचे">▣ बीच</button><button data-i="right" title="इमेज दाएँ, लिखावट बाईं ओर बगल में">◨ दाएँ</button><span></span><button data-i="smaller" title="छोटी">−</button><button data-i="bigger" title="बड़ी">+</button><span></span><button data-i="up" title="इमेज को लिखावट से ऊपर ले जाएँ">⬆</button><button data-i="down" title="इमेज को लिखावट से नीचे ले जाएँ">⬇</button><button data-i="del" title="इमेज हटाएँ" class="d">🗑</button>`;
+  document.body.appendChild(ibar);
+  const grip = document.createElement('div'); grip.className = 'edgrip'; grip.title = 'कोना पकड़कर खींचें: छोटी-बड़ी'; document.body.appendChild(grip);
+  const boxOf = im => im && (im.closest('.eimg') || im.parentElement);
+  function norm(im) { const d = boxOf(im); if (!d || d.dataset.w) return d; const w = parseFloat(im.style.width) || 60; d.dataset.w = w; d.style.width = w + '%'; d.style.textAlign = ''; im.style.width = '100%'; im.style.display = 'block'; if (!d.dataset.al) setAl(d, 'center'); return d; }
+  function setAl(d, al) {
+    d.dataset.al = al;
+    if (al === 'left') Object.assign(d.style, { float: 'left', margin: '.15em .7em .3em 0' });
+    else if (al === 'right') Object.assign(d.style, { float: 'right', margin: '.15em 0 .3em .7em' });
+    else Object.assign(d.style, { float: 'none', margin: '.35em auto' });
   }
-  function selImg(im) { wrap().querySelectorAll('img.imgsel').forEach(x => x.classList.remove('imgsel')); E.img = im; if (im) im.classList.add('imgsel'); }
+  function setW(d, w) { w = Math.max(10, Math.min(100, Math.round(w))); d.dataset.w = w; d.style.width = w + '%'; }
+  function place() {
+    const im = E.img;
+    if (!E.on || !im || !wrap().contains(im)) { ibar.style.display = 'none'; grip.style.display = 'none'; return; }
+    const r = im.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) { ibar.style.display = 'none'; grip.style.display = 'none'; return; }
+    ibar.style.display = 'flex';
+    const bw = ibar.offsetWidth, bh = ibar.offsetHeight;
+    let top = r.top - bh - 6; if (top < 120) top = r.bottom + 6;
+    ibar.style.left = Math.max(4, Math.min(innerWidth - bw - 4, r.left + r.width / 2 - bw / 2)) + 'px'; ibar.style.top = top + 'px';
+    grip.style.display = 'block'; grip.style.left = (r.right - 9) + 'px'; grip.style.top = (r.bottom - 9) + 'px';
+  }
+  function selImg(im) { wrap().querySelectorAll('img.imgsel').forEach(x => x.classList.remove('imgsel')); E.img = im; if (im) { im.classList.add('imgsel'); norm(im); } place(); }
+  function imgAct(c) {
+    const im = E.img, d = norm(im); if (!d) return;
+    if (c === 'up' || c === 'down') return move(c === 'up' ? -1 : 1, d), place();
+    push();
+    if (c === 'bigger' || c === 'smaller') setW(d, (+d.dataset.w || 60) + (c === 'bigger' ? 10 : -10));
+    else if (c === 'del') { d.remove(); E.img = null; toast('इमेज हटा दी (↶ वापस से लौटा सकते हैं)'); }
+    else setAl(d, { justifyLeft: 'left', justifyCenter: 'center', justifyRight: 'right', left: 'left', center: 'center', right: 'right' }[c]);
+    mark(); check(); place();
+  }
+  ibar.addEventListener('mousedown', e => e.preventDefault());
+  ibar.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b && E.img) imgAct(b.dataset.i); });
+  window.addEventListener('scroll', place, { passive: true }); window.addEventListener('resize', () => setTimeout(place, 200));
   wrap().addEventListener('click', e => { if (!E.on) return; selImg(e.target.tagName === 'IMG' && e.target.closest('.eimg') ? e.target : null); });
+  let rz = null;
+  grip.addEventListener('pointerdown', e => { if (!E.img) return; e.preventDefault(); const d = norm(E.img); push(); rz = { d, pw: d.parentElement.getBoundingClientRect().width, x0: e.clientX, w0: E.img.getBoundingClientRect().width, al: d.dataset.al }; grip.setPointerCapture(e.pointerId); });
+  grip.addEventListener('pointermove', e => { if (!rz) return; const dx = (e.clientX - rz.x0) * (rz.al === 'center' ? 2 : rz.al === 'right' ? -1 : 1); setW(rz.d, (rz.w0 + dx) / rz.pw * 100); check(); place(); });
+  const rzEnd = () => { if (rz) { rz = null; mark(); check(); place(); } };
+  grip.addEventListener('pointerup', rzEnd); grip.addEventListener('pointercancel', rzEnd);
+  function readImg(f, done) {
+    const fr = new FileReader();
+    fr.onload = () => { const im0 = new Image(); im0.onload = () => { let src = fr.result; if (im0.width > 1400 || f.size > 900000) { const k = Math.min(1, 1400 / im0.width), cv = document.createElement('canvas'); cv.width = Math.round(im0.width * k); cv.height = Math.round(im0.height * k); const x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height); x.drawImage(im0, 0, 0, cv.width, cv.height); src = cv.toDataURL('image/jpeg', 0.88); } done(src); }; im0.onerror = () => toast('यह इमेज नहीं खुल पाई'); im0.src = fr.result; };
+    fr.readAsDataURL(f);
+  }
+  function where(r) {
+    const b = r && blockOf(r.startContainer);
+    const col = r && (r.startContainer.nodeType === 1 ? r.startContainer : r.startContainer.parentNode).closest('.bcol, .pc');
+    return b || col ? { b, col } : null;
+  }
+  function insertImg(src, at) {
+    push();
+    const d = document.createElement('div'); d.className = 'eimg'; d.style.lineHeight = '0';
+    const im = document.createElement('img'); im.src = src; im.style.cssText = 'width:100%;height:auto;display:block'; d.appendChild(im);
+    setW(d, 50); setAl(d, 'center');
+    if (at.b) at.b.parentNode.insertBefore(d, at.b.nextSibling); else at.col.appendChild(d);
+    mark(); check();
+    im.onload = () => { check(); selImg(im); };
+    selImg(im);
+    toast('इमेज जुड़ गई। कोना खींचकर या −/+ से छोटी-बड़ी करें; ◧ ◨ से लिखावट बगल में');
+  }
   $('#edImg').addEventListener('change', e => {
     const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-    const sl = sel(); const r = sl && sl.getRangeAt(0); const b = r && blockOf(r.startContainer);
-    const col = r && (r.startContainer.nodeType === 1 ? r.startContainer : r.startContainer.parentNode).closest('.bcol, .pc');
-    if (!b && !col) return toast('पहले बुक में उस जगह क्लिक करें जहाँ इमेज लगानी है');
-    const fr = new FileReader();
-    fr.onload = () => {
-      const im0 = new Image();
-      im0.onload = () => {
-        let src = fr.result;
-        if (im0.width > 1400) { const cv = document.createElement('canvas'), k = 1400 / im0.width; cv.width = 1400; cv.height = Math.round(im0.height * k); cv.getContext('2d').drawImage(im0, 0, 0, cv.width, cv.height); src = cv.toDataURL('image/jpeg', 0.88); }
-        push();
-        const d = document.createElement('div'); d.className = 'eimg'; d.style.cssText = 'text-align:center;margin:.3em 0;line-height:0';
-        const im = document.createElement('img'); im.src = src; im.style.cssText = 'width:60%;max-width:100%;height:auto;display:inline-block'; d.appendChild(im);
-        if (b) b.parentNode.insertBefore(d, b.nextSibling); else col.appendChild(d);
-        mark(); check(); selImg(im); toast('इमेज जुड़ गई। A−/A+ से छोटी-बड़ी करें');
-      };
-      im0.src = fr.result;
-    };
-    fr.readAsDataURL(f);
+    const sl = sel(), at = where(sl && sl.getRangeAt(0));
+    if (!at) return toast('पहले बुक में उस जगह क्लिक करें जहाँ इमेज लगानी है');
+    readImg(f, src => insertImg(src, at));
+  });
+  wrap().addEventListener('dragover', e => { if (E.on && [...(e.dataTransfer.items || [])].some(i => i.kind === 'file')) e.preventDefault(); });
+  wrap().addEventListener('drop', e => {
+    if (!E.on) return; const f = [...(e.dataTransfer.files || [])].find(x => /^image\//.test(x.type)); if (!f) return; e.preventDefault();
+    let r = null; if (document.caretRangeFromPoint) r = document.caretRangeFromPoint(e.clientX, e.clientY);
+    const at = where(r); if (!at) return toast('इमेज को किसी कॉलम के अंदर छोड़ें');
+    readImg(f, src => insertImg(src, at));
   });
   // symbols before lines
   function lineBlocks(r) {
@@ -23172,7 +23223,7 @@ const ED = (() => {
     else if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 'y' || (e.shiftKey && e.key.toLowerCase() === 'z'))) { e.preventDefault(); $('[data-ed="redo"]').click(); }
     else if ((e.ctrlKey || e.metaKey) && ['b', 'i', 'u'].includes(e.key.toLowerCase())) { e.preventDefault(); exec({ b: 'bold', i: 'italic', u: 'underline' }[e.key.toLowerCase()]); }
   });
-  wrap().addEventListener('paste', e => { if (!E.on) return; e.preventDefault(); const t = (e.clipboardData || window.clipboardData).getData('text/plain'); push(); document.execCommand('insertText', false, t); mark(); });
+  wrap().addEventListener('paste', e => { if (!E.on) return; e.preventDefault(); const cd = e.clipboardData || window.clipboardData; const fi = [...(cd.items || [])].find(i => i.kind === 'file' && /^image\//.test(i.type)); if (fi) { const sl = sel(), at = where(sl && sl.getRangeAt(0)); if (!at) return toast('पहले बुक में उस जगह क्लिक करें जहाँ इमेज लगानी है'); return readImg(fi.getAsFile(), src => insertImg(src, at)); } const t = cd.getData('text/plain'); push(); document.execCommand('insertText', false, t); mark(); });
   // drag a block with the ⠿ handle
   const hd = document.createElement('div'); hd.className = 'edhandle'; hd.textContent = '⠿'; hd.title = 'पकड़कर खींचें'; document.body.appendChild(hd);
   const line = document.createElement('div'); line.className = 'edline'; document.body.appendChild(line);
