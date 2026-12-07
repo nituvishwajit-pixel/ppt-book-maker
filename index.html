@@ -80,7 +80,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #
 </head>
 <body>
 <header class="top">
-  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v6.6</span></div>
+  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v6.7</span></div>
   <nav class="tabs" id="tabs">
     <button data-t="paste" class="on">1. पेस्ट</button>
     <button data-t="list">2. सवाल <i id="qcount">0</i></button>
@@ -407,8 +407,13 @@ body.edmode .edbar.help .edhint{display:block}
 .edtools .clr input{width:30px;height:28px;border:0;padding:0;background:none}
 .edtools .btnimg{position:relative;overflow:hidden;display:inline-flex;align-items:center;height:38px;border:1px solid #cfd8d3;background:#eef5ff;border-radius:8px;padding:0 10px;font-size:14px;cursor:pointer}.edtools .btnimg input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .edon .eimg img{cursor:pointer}
-.edibar{position:fixed;z-index:62;display:none;gap:3px;align-items:center;background:#0f3d2e;border-radius:10px;padding:4px;box-shadow:0 4px 14px #0005}.edibar button{height:32px;min-width:32px;border:0;border-radius:7px;background:#fff;color:#123;font-size:13px;cursor:pointer;padding:0 7px}.edibar button:hover{background:#ffe8cc}.edibar button.d{background:#fdecea}.edibar span{width:1px;height:22px;background:#ffffff55;margin:0 2px}
-.edgrip{position:fixed;z-index:62;display:none;width:18px;height:18px;border-radius:4px;background:#e8590c;border:2px solid #fff;box-shadow:0 1px 4px #0006;cursor:nwse-resize;touch-action:none}.edon img.imgsel{outline:3px solid #e8590c}
+.edframe{position:fixed;z-index:62;display:none;pointer-events:none;outline:1.5px solid #1971c2}
+.edframe i{position:absolute;width:11px;height:11px;background:#fff;border:1.5px solid #1971c2;border-radius:2px;pointer-events:auto;touch-action:none;margin:-6px 0 0 -6px}
+.edframe i[data-h=nw]{left:0;top:0;cursor:nwse-resize}.edframe i[data-h=n]{left:50%;top:0;cursor:ns-resize}.edframe i[data-h=ne]{left:100%;top:0;cursor:nesw-resize}.edframe i[data-h=e]{left:100%;top:50%;cursor:ew-resize}.edframe i[data-h=se]{left:100%;top:100%;cursor:nwse-resize}.edframe i[data-h=s]{left:50%;top:100%;cursor:ns-resize}.edframe i[data-h=sw]{left:0;top:100%;cursor:nesw-resize}.edframe i[data-h=w]{left:0;top:50%;cursor:ew-resize}
+.edframe b{position:absolute;right:-11px;top:-30px;width:24px;height:24px;border-radius:50%;background:#e03131;color:#fff;font-size:13px;line-height:24px;text-align:center;cursor:pointer;pointer-events:auto;box-shadow:0 1px 4px #0005}
+.edghost{position:fixed;z-index:63;display:none;pointer-events:none;opacity:.8;box-shadow:0 6px 18px #0004;border-radius:2px}
+.edph{box-sizing:border-box;border:2px dashed #1971c2;background:#e7f1ff;border-radius:4px;transition:height .15s ease;overflow:hidden}
+.edon .eimg img{cursor:move}
 .edtools .sep{width:1px;height:28px;background:#dde5e0;margin:0 3px}
 .edhint{font-size:12.5px;color:#556;margin:6px 2px 0;display:none}
 .edon-bar .edhint{display:block}
@@ -454,7 +459,7 @@ body.edmode .edbar.help .edhint{display:block}
         <button data-ed="undo" title="पिछला बदलाव वापस">↶ वापस</button>
         <button data-ed="redo" title="दोबारा करें">↷</button>
       </div>
-      <p class="edhint">माउस से टेक्स्ट चुनें और बटन दबाएँ। <b>चिह्न</b>: जिस लाइन पर क्लिक करेंगे उसके आगे लगेगा (कई लाइनें चुनें तो हर लाइन के आगे)। <b>इमेज</b>: जहाँ क्लिक किया है उसके नीचे जुड़ेगी (बटन से, Ctrl+V से पेस्ट करके, या फ़ाइल खींचकर छोड़ें)। इमेज पर क्लिक करें तो छोटी पट्टी आएगी: ◧/◨ से लिखावट इमेज के बगल में, ▣ से ऊपर-नीचे, ⬆⬇ से इमेज लिखावट के ऊपर-नीचे; नारंगी कोना खींचकर छोटी-बड़ी। सीधे टाइप करके भी लिख या मिटा सकते हैं। किसी सवाल के बाईं ओर <b>⠿</b> पकड़कर उसे कहीं भी खींचकर रख सकते हैं। लाल किनारे वाला कॉलम भर गया है, उसका बाकी हिस्सा PDF में कट जाएगा। जो दिख रहा है वही PDF में आएगा (Word फ़ाइल में ये एडिट नहीं जाते)।</p>
+      <p class="edhint">माउस से टेक्स्ट चुनें और बटन दबाएँ। <b>चिह्न</b>: जिस लाइन पर क्लिक करेंगे उसके आगे लगेगा (कई लाइनें चुनें तो हर लाइन के आगे)। <b>इमेज</b>: जहाँ क्लिक किया है उसके नीचे जुड़ेगी (बटन से, Ctrl+V से पेस्ट करके, या फ़ाइल खींचकर छोड़ें)। इमेज पर क्लिक करें: किनारे के छोटे चौकोर खींचकर छोटी-बड़ी, ✕ या Delete से हटाएँ, इमेज को पकड़कर कहीं भी ले जाएँ (नीली जगह दिखाती है कहाँ जाएगी), गलती हो तो Ctrl+Z। सीधे टाइप करके भी लिख या मिटा सकते हैं। किसी सवाल के बाईं ओर <b>⠿</b> पकड़कर उसे कहीं भी खींचकर रख सकते हैं। लाल किनारे वाला कॉलम भर गया है, उसका बाकी हिस्सा PDF में कट जाएगा। जो दिख रहा है वही PDF में आएगा (Word फ़ाइल में ये एडिट नहीं जाते)।</p>
     </div>
     <div class="bwrap" id="bwrap"></div>
     <p class="hint">प्रीव्यू में पेज ठीक वैसे ही दिखते हैं जैसे PDF में आएँगे: हर पेज अलग, अपने बॉर्डर, हेडर-फ़ुटर और पेज नंबर के साथ। (Word अपने हिसाब से पेज बाँटता है, इसलिए उसमें पेज थोड़ा आगे-पीछे हो सकते हैं।)</p>
@@ -23116,11 +23121,10 @@ const ED = (() => {
     mark(); check();
   }
   // images
-  // ---- images: insert (button / Ctrl+V / drop), select, resize by corner, wrap text, move ----
-  const ibar = document.createElement('div'); ibar.className = 'edibar';
-  ibar.innerHTML = `<button data-i="left" title="इमेज बाएँ, लिखावट दाईं ओर बगल में">◧ बाएँ</button><button data-i="center" title="इमेज बीच में, लिखावट ऊपर-नीचे">▣ बीच</button><button data-i="right" title="इमेज दाएँ, लिखावट बाईं ओर बगल में">◨ दाएँ</button><span></span><button data-i="smaller" title="छोटी">−</button><button data-i="bigger" title="बड़ी">+</button><span></span><button data-i="up" title="इमेज को लिखावट से ऊपर ले जाएँ">⬆</button><button data-i="down" title="इमेज को लिखावट से नीचे ले जाएँ">⬇</button><button data-i="del" title="इमेज हटाएँ" class="d">🗑</button>`;
-  document.body.appendChild(ibar);
-  const grip = document.createElement('div'); grip.className = 'edgrip'; grip.title = 'कोना पकड़कर खींचें: छोटी-बड़ी'; document.body.appendChild(grip);
+  // ---- images, Word-style: click = frame with 8 resize handles + ✕ ; press & move = carry it; Delete key; Ctrl+Z ----
+  const frame = document.createElement('div'); frame.className = 'edframe';
+  frame.innerHTML = ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'].map(k => `<i data-h="${k}"></i>`).join('') + '<b title="इमेज हटाएँ (Delete)">✕</b>';
+  document.body.appendChild(frame);
   const boxOf = im => im && (im.closest('.eimg') || im.parentElement);
   function norm(im) { const d = boxOf(im); if (!d || d.dataset.w) return d; const w = parseFloat(im.style.width) || 60; d.dataset.w = w; d.style.width = w + '%'; d.style.textAlign = ''; im.style.width = '100%'; im.style.display = 'block'; if (!d.dataset.al) setAl(d, 'center'); return d; }
   function setAl(d, al) {
@@ -23129,37 +23133,113 @@ const ED = (() => {
     else if (al === 'right') Object.assign(d.style, { float: 'right', margin: '.15em 0 .3em .7em' });
     else Object.assign(d.style, { float: 'none', margin: '.35em auto' });
   }
-  function setW(d, w) { w = Math.max(10, Math.min(100, Math.round(w))); d.dataset.w = w; d.style.width = w + '%'; }
+  function setW(d, w) { w = Math.max(8, Math.min(100, Math.round(w * 10) / 10)); d.dataset.w = w; d.style.width = w + '%'; }
   function place() {
     const im = E.img;
-    if (!E.on || !im || !wrap().contains(im)) { ibar.style.display = 'none'; grip.style.display = 'none'; return; }
+    if (!E.on || !im || !wrap().contains(im) || mv) { frame.style.display = 'none'; return; }
     const r = im.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > innerHeight) { ibar.style.display = 'none'; grip.style.display = 'none'; return; }
-    ibar.style.display = 'flex';
-    const bw = ibar.offsetWidth, bh = ibar.offsetHeight;
-    let top = r.top - bh - 6; if (top < 120) top = r.bottom + 6;
-    ibar.style.left = Math.max(4, Math.min(innerWidth - bw - 4, r.left + r.width / 2 - bw / 2)) + 'px'; ibar.style.top = top + 'px';
-    grip.style.display = 'block'; grip.style.left = (r.right - 9) + 'px'; grip.style.top = (r.bottom - 9) + 'px';
+    if (r.bottom < 0 || r.top > innerHeight || !r.width) { frame.style.display = 'none'; return; }
+    Object.assign(frame.style, { display: 'block', left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
   }
   function selImg(im) { wrap().querySelectorAll('img.imgsel').forEach(x => x.classList.remove('imgsel')); E.img = im; if (im) { im.classList.add('imgsel'); norm(im); } place(); }
   function imgAct(c) {
     const im = E.img, d = norm(im); if (!d) return;
-    if (c === 'up' || c === 'down') return move(c === 'up' ? -1 : 1, d), place();
+    if (c === 'up' || c === 'down') { move(c === 'up' ? -1 : 1, d); return place(); }
     push();
     if (c === 'bigger' || c === 'smaller') setW(d, (+d.dataset.w || 60) + (c === 'bigger' ? 10 : -10));
-    else if (c === 'del') { d.remove(); E.img = null; toast('इमेज हटा दी (↶ वापस से लौटा सकते हैं)'); }
-    else setAl(d, { justifyLeft: 'left', justifyCenter: 'center', justifyRight: 'right', left: 'left', center: 'center', right: 'right' }[c]);
+    else if (c === 'del') { d.remove(); E.img = null; toast('इमेज हटा दी (Ctrl+Z से वापस)'); }
+    else setAl(d, { justifyLeft: 'left', justifyCenter: 'center', justifyRight: 'right' }[c] || 'center');
     mark(); check(); place();
   }
-  ibar.addEventListener('mousedown', e => e.preventDefault());
-  ibar.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b && E.img) imgAct(b.dataset.i); });
+  frame.querySelector('b').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); if (E.img) imgAct('del'); });
   window.addEventListener('scroll', place, { passive: true }); window.addEventListener('resize', () => setTimeout(place, 200));
-  wrap().addEventListener('click', e => { if (!E.on) return; selImg(e.target.tagName === 'IMG' && e.target.closest('.eimg') ? e.target : null); });
+  wrap().addEventListener('click', e => { if (!E.on || mv) return; selImg(e.target.tagName === 'IMG' && e.target.closest('.eimg') ? e.target : null); });
+  // resize from any side / corner (keeps shape)
   let rz = null;
-  grip.addEventListener('pointerdown', e => { if (!E.img) return; e.preventDefault(); const d = norm(E.img); push(); rz = { d, pw: d.parentElement.getBoundingClientRect().width, x0: e.clientX, w0: E.img.getBoundingClientRect().width, al: d.dataset.al }; grip.setPointerCapture(e.pointerId); });
-  grip.addEventListener('pointermove', e => { if (!rz) return; const dx = (e.clientX - rz.x0) * (rz.al === 'center' ? 2 : rz.al === 'right' ? -1 : 1); setW(rz.d, (rz.w0 + dx) / rz.pw * 100); check(); place(); });
-  const rzEnd = () => { if (rz) { rz = null; mark(); check(); place(); } };
-  grip.addEventListener('pointerup', rzEnd); grip.addEventListener('pointercancel', rzEnd);
+  frame.addEventListener('pointerdown', e => {
+    const h = e.target.closest('i[data-h]'); if (!h || !E.img) return; e.preventDefault();
+    const d = norm(E.img), r = E.img.getBoundingClientRect();
+    rz = { d, k: h.dataset.h, pw: d.parentElement.getBoundingClientRect().width, w0: r.width, h0: r.height || 1, x0: e.clientX, y0: e.clientY, snap: snap() };
+    h.setPointerCapture(e.pointerId);
+  });
+  frame.addEventListener('pointermove', e => {
+    if (!rz) return;
+    const dx = e.clientX - rz.x0, dy = e.clientY - rz.y0, k = rz.k, ar = rz.w0 / rz.h0;
+    const ox = k.includes('e') ? dx : k.includes('w') ? -dx : 0, oy = (k.includes('s') ? dy : k.includes('n') ? -dy : 0) * ar;
+    let dw = k.length === 2 ? (Math.abs(ox) > Math.abs(oy) ? ox : oy) : (ox || oy);
+    if (rz.d.dataset.al === 'center' && (k.includes('e') || k.includes('w'))) dw *= 2;
+    setW(rz.d, (rz.w0 + dw) / rz.pw * 100); place();
+  });
+  const rzEnd = () => { if (!rz) return; if (rz.d.style.width !== '' ) { E.undo.push(rz.snap); E.redo = []; } rz = null; mark(); check(); place(); };
+  frame.addEventListener('pointerup', rzEnd); frame.addEventListener('pointercancel', rzEnd);
+  // carry the image: a dashed gap of its size follows the mouse between lines/questions; drop = it lands there
+  let mv = null;
+  const ghost = document.createElement('img'); ghost.className = 'edghost'; document.body.appendChild(ghost);
+  wrap().addEventListener('dragstart', e => { if (E.on && (e.target.tagName === 'IMG' || (e.target.querySelector && e.target.querySelector('img')))) e.preventDefault(); });
+  wrap().addEventListener('mousedown', e => {
+    if (!E.on || e.button !== 0 || e.target.tagName !== 'IMG' || !e.target.closest('.eimg')) return;
+    e.preventDefault(); const d = norm(e.target); const r = e.target.getBoundingClientRect();
+    mv = { d, im: e.target, x: e.clientX, y: e.clientY, on: false, ox: e.clientX - r.left, oy: e.clientY - r.top, w: r.width, h: r.height };
+  });
+  function startMove() {
+    const d = mv.d; mv.on = true; mv.snap = snap();
+    const ph = document.createElement('div'); ph.className = 'edph';
+    ph.style.cssText = `width:${d.style.width};height:${d.offsetHeight}px;float:${d.style.float || 'none'};margin:${d.style.margin}`;
+    mv.H = d.offsetHeight; mv.ph = ph; mv.home = d.nextSibling; mv.homeP = d.parentNode;
+    d.parentNode.insertBefore(ph, d); d.style.display = 'none';
+    ghost.src = mv.im.src; Object.assign(ghost.style, { display: 'block', width: mv.w + 'px', height: mv.h + 'px' });
+    frame.style.display = 'none'; document.body.style.cursor = 'grabbing';
+  }
+  const blocksIn = c => [...c.children].filter(x => x !== mv.ph && x !== mv.d);
+  function putPh(parent, before) {
+    const ph = mv.ph; if (ph.parentNode === parent && ph.nextSibling === before) return;
+    if (before === mv.d && ph.nextSibling === mv.d && ph.parentNode === parent) return;
+    parent.insertBefore(ph, before); ph.style.height = '0px'; void ph.offsetHeight; ph.style.height = mv.H + 'px'; check();
+  }
+  let raf = 0, lastE = null;
+  function moveTick() {
+    raf = 0; const e = lastE; if (!mv || !mv.on) return;
+    ghost.style.left = (e.clientX - mv.ox) + 'px'; ghost.style.top = (e.clientY - mv.oy) + 'px';
+    const el = document.elementFromPoint(e.clientX, e.clientY);
+    if (!el || !wrap().contains(el) || mv.ph.contains(el)) return;
+    const col = el.closest('.bcol'); if (!col) return;
+    let t = el; while (t && t.parentElement !== col) t = t.parentElement;
+    if (!t || t === col) { // empty space in a column → after the block just above the pointer
+      const bs = blocksIn(col); let after = null;
+      for (const b of bs) if (b.getBoundingClientRect().bottom <= e.clientY) after = b;
+      return putPh(col, after ? after.nextSibling : bs[0] || null);
+    }
+    if (t === mv.ph || t === mv.d) return;
+    const r = t.getBoundingClientRect(), before = e.clientY < r.top + r.height / 2;
+    putPh(col, before ? t : t.nextSibling);
+  }
+  document.addEventListener('mousemove', e => {
+    if (!mv) return;
+    if (!mv.on) { if (Math.abs(e.clientX - mv.x) + Math.abs(e.clientY - mv.y) < 5) return; startMove(); }
+    lastE = e; if (!raf) raf = requestAnimationFrame(moveTick);
+  });
+  function finishMove(cancel) {
+    const m = mv; mv = null; document.body.style.cursor = ''; ghost.style.display = 'none';
+    if (!m || !m.on) return;
+    const moved = !cancel && !(m.ph.parentNode === m.homeP && (m.ph.nextSibling === m.d));
+    if (cancel || !moved) m.ph.remove(); else m.ph.replaceWith(m.d);
+    m.d.style.display = '';
+    if (moved) { E.undo.push(m.snap); if (E.undo.length > 60) E.undo.shift(); E.redo = []; mark(); }
+    check(); selImg(m.im);
+  }
+  document.addEventListener('mouseup', () => { if (mv) finishMove(false); });
+  document.addEventListener('keydown', e => {
+    if (!E.on) return;
+    if (e.key === 'Escape') { if (mv) finishMove(true); else selImg(null); return; }
+    const tg = e.target.tagName; if (tg === 'INPUT' || tg === 'SELECT' || tg === 'TEXTAREA') return;
+    if (E.img && (e.key === 'Delete' || e.key === 'Backspace') && !wrap().contains(document.activeElement)) { e.preventDefault(); imgAct('del'); return; }
+    if (E.img && (e.key === 'Delete' || e.key === 'Backspace')) { const sl = getSelection(); if (!sl.rangeCount || sl.getRangeAt(0).collapsed) { e.preventDefault(); imgAct('del'); return; } }
+    if (!wrap().contains(document.activeElement) && (e.ctrlKey || e.metaKey)) {
+      const k = e.key.toLowerCase();
+      if (k === 'z' && !e.shiftKey) { e.preventDefault(); $('[data-ed="undo"]').click(); }
+      else if (k === 'y' || (k === 'z' && e.shiftKey)) { e.preventDefault(); $('[data-ed="redo"]').click(); }
+    }
+  });
   function readImg(f, done) {
     const fr = new FileReader();
     fr.onload = () => { const im0 = new Image(); im0.onload = () => { let src = fr.result; if (im0.width > 1400 || f.size > 900000) { const k = Math.min(1, 1400 / im0.width), cv = document.createElement('canvas'); cv.width = Math.round(im0.width * k); cv.height = Math.round(im0.height * k); const x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height); x.drawImage(im0, 0, 0, cv.width, cv.height); src = cv.toDataURL('image/jpeg', 0.88); } done(src); }; im0.onerror = () => toast('यह इमेज नहीं खुल पाई'); im0.src = fr.result; };
@@ -23179,7 +23259,7 @@ const ED = (() => {
     mark(); check();
     im.onload = () => { check(); selImg(im); };
     selImg(im);
-    toast('इमेज जुड़ गई। कोना खींचकर या −/+ से छोटी-बड़ी करें; ◧ ◨ से लिखावट बगल में');
+    toast('इमेज जुड़ गई। किनारे के चौकोर खींचकर छोटी-बड़ी करें, पकड़कर कहीं भी ले जाएँ');
   }
   $('#edImg').addEventListener('change', e => {
     const f = e.target.files[0]; e.target.value = ''; if (!f) return;
@@ -23261,6 +23341,7 @@ const ED = (() => {
     if (!E.on || drag) return;
     const b = e.target.closest && e.target.closest(BLK + ', .bcol > *');
     if (!b || !wrap().contains(b) || b.matches('.bcol')) return;
+    if (b.matches('.eimg')) { hd.style.display = 'none'; return; }
     const r = b.getBoundingClientRect();
     hd.style.left = Math.max(2, r.left - 24) + 'px'; hd.style.top = (r.top + 1) + 'px'; hd.style.display = 'block'; hd._b = b;
   });
@@ -23290,22 +23371,6 @@ const ED = (() => {
     drag.classList.remove('eddrag'); drag = null; drop = null; line.style.display = 'none'; hd.style.display = 'none'; hd.style.cursor = '';
   };
   hd.addEventListener('pointerup', endDrag); hd.addEventListener('pointercancel', endDrag);
-  // images: no browser copy-drag; press on an image and move the mouse to carry it
-  wrap().addEventListener('dragstart', e => { if (E.on && (e.target.tagName === 'IMG' || (e.target.querySelector && e.target.querySelector('img')))) e.preventDefault(); });
-  let pend = null;
-  wrap().addEventListener('mousedown', e => {
-    if (!E.on || e.button !== 0 || e.target.tagName !== 'IMG' || !e.target.closest('.eimg')) return;
-    e.preventDefault(); pend = { d: e.target.closest('.eimg'), x: e.clientX, y: e.clientY, on: false };
-  });
-  document.addEventListener('mousemove', e => {
-    if (!pend) return;
-    if (!pend.on) { if (Math.abs(e.clientX - pend.x) + Math.abs(e.clientY - pend.y) < 6) return; pend.on = true; drag = pend.d; drag.classList.add('eddrag'); ibar.style.display = 'none'; grip.style.display = 'none'; document.body.style.cursor = 'grabbing'; }
-    dragMove(e);
-  });
-  document.addEventListener('mouseup', () => {
-    if (!pend) return; const p0 = pend; pend = null; document.body.style.cursor = '';
-    if (p0.on) { endDrag(); const im = p0.d.querySelector('img'); setTimeout(() => selImg(im), 0); }
-  });
   // lifecycle
   E.reset = R => { E.edited = false; E.undo = []; E.redo = []; E.range = null; E.R = { PW: R.PW, PH: R.PH, wmm: R.wmm, hmm: R.hmm }; hd.style.display = 'none'; };
   E.after = () => { setOn(E.on); };
@@ -23320,7 +23385,7 @@ const ED = (() => {
       const c = pg.cloneNode(true);
       c.style.position = 'relative'; c.style.transform = 'none'; c.style.left = ''; c.style.top = '';
       c.querySelectorAll('[contenteditable]').forEach(x => x.removeAttribute('contenteditable'));
-      c.querySelectorAll('.over, .eddrag, .imgsel').forEach(x => x.classList.remove('over', 'eddrag', 'imgsel'));
+      c.querySelectorAll('.over, .eddrag, .imgsel').forEach(x => x.classList.remove('over', 'eddrag', 'imgsel')); c.querySelectorAll('.edph').forEach(x => x.remove()); c.querySelectorAll('.eimg').forEach(x => { if (x.style.display === 'none') x.style.display = ''; });
       host.appendChild(c); return c;
     });
     return { pages: out, host, ...E.R };
