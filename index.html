@@ -80,7 +80,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #
 </head>
 <body>
 <header class="top">
-  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v6.8</span></div>
+  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v6.9</span></div>
   <nav class="tabs" id="tabs">
     <button data-t="paste" class="on">1. पेस्ट</button>
     <button data-t="list">2. सवाल <i id="qcount">0</i></button>
@@ -429,6 +429,10 @@ body.edmode .edbar.help .edhint{display:block}
 .edon .eblank{outline:1.5px dashed #2f9e44;border-radius:3px;min-height:1.4em}
 .edon .eblank .st:empty::before,.edon .eblank .st:has(> br:only-child)::before{content:'यहाँ लिखें या पेस्ट करें (Ctrl+V)';color:#9aa;font-style:italic;pointer-events:none}
 .edon .epaste{background:#fff3bf;transition:background 1s}
+.edfix{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:70;display:none;align-items:center;gap:10px;background:#0f3d2e;color:#fff;padding:10px 12px 10px 16px;border-radius:12px;box-shadow:0 6px 22px #0005;font-size:14px}
+.edfix .go{background:#ffd43b;color:#222;border:0;border-radius:8px;padding:8px 14px;font-weight:700;font-size:14px;cursor:pointer;animation:edpulse 1.4s infinite}
+.edfix .no{background:transparent;color:#fff;border:0;font-size:16px;cursor:pointer;padding:4px 6px}
+@keyframes edpulse{50%{box-shadow:0 0 0 6px #ffd43b55}}
 </style>
 <section class="panel" id="book">
   <div class="applybar" id="applybar"><button class="btn" id="applyBook">✔ बदलाव लागू करें (प्रीव्यू देखें)</button></div>
@@ -457,13 +461,14 @@ body.edmode .edbar.help .edhint{display:block}
         <button data-ed="heading" class="hd" title="चुनी लाइन को हेडिंग जैसा हाइलाइट करें (दोबारा दबाएँ तो हट जाएगा)">★ हेडिंग</button>
         <button data-ed="up" title="सवाल/पैराग्राफ़ ऊपर खिसकाएँ">⬆ ऊपर</button>
         <button data-ed="down" title="सवाल/पैराग्राफ़ नीचे खिसकाएँ">⬇ नीचे</button>
+        <button data-ed="reflow" class="hd" title="कुछ हटाने/जोड़ने के बाद पूरी बुक दोबारा जमाएँ: खाली जगह भर जाएगी, भरा कॉलम आगे खिसकेगा">⇅ जमाएँ</button>
         <button data-ed="clear" title="चुने टेक्स्ट की सजावट हटाएँ">✕ सादा</button>
         <button data-ed="del" class="del" title="चुना टेक्स्ट हटाएँ; कुछ न चुना हो तो पूरा सवाल/पैराग्राफ़">🗑 हटाएँ</button>
         <span class="sep"></span>
         <button data-ed="undo" title="पिछला बदलाव वापस">↶ वापस</button>
         <button data-ed="redo" title="दोबारा करें">↷</button>
       </div>
-      <p class="edhint">माउस से टेक्स्ट चुनें और बटन दबाएँ। <b>चिह्न</b>: जिस लाइन पर क्लिक करेंगे उसके आगे लगेगा (कई लाइनें चुनें तो हर लाइन के आगे)। <b>इमेज</b>: जहाँ क्लिक किया है उसके नीचे जुड़ेगी (बटन से, Ctrl+V से पेस्ट करके, या फ़ाइल खींचकर छोड़ें)। इमेज पर क्लिक करें: किनारे के छोटे चौकोर खींचकर छोटी-बड़ी, ✕ या Delete से हटाएँ, इमेज को पकड़कर कहीं भी ले जाएँ (नीली जगह दिखाती है कहाँ जाएगी), गलती हो तो Ctrl+Z। सीधे टाइप करके भी लिख या मिटा सकते हैं। <b>पेस्ट</b>: कॉलम की खाली जगह पर क्लिक करें (हरी डैश वाली लाइन बनेगी) और Ctrl+V दबाएँ, टेक्स्ट वहीं और वैसे ही (लाइनें, बोल्ड) आएगा; पैराग्राफ़ के बीच क्लिक करके पेस्ट करें तो वहीं जुड़ेगा। पेस्ट के बाद वो टेक्स्ट चुना रहता है, <b>↔ बीच</b> दबाकर सेंटर करें। किसी सवाल के बाईं ओर <b>⠿</b> पकड़कर उसे कहीं भी खींचकर रख सकते हैं। लाल किनारे वाला कॉलम भर गया है, उसका बाकी हिस्सा PDF में कट जाएगा। जो दिख रहा है वही PDF में आएगा (Word फ़ाइल में ये एडिट नहीं जाते)।</p>
+      <p class="edhint">माउस से टेक्स्ट चुनें और बटन दबाएँ। <b>चिह्न</b>: जिस लाइन पर क्लिक करेंगे उसके आगे लगेगा (कई लाइनें चुनें तो हर लाइन के आगे)। <b>इमेज</b>: जहाँ क्लिक किया है उसके नीचे जुड़ेगी (बटन से, Ctrl+V से पेस्ट करके, या फ़ाइल खींचकर छोड़ें)। इमेज पर क्लिक करें: किनारे के छोटे चौकोर खींचकर छोटी-बड़ी, ✕ या Delete से हटाएँ, इमेज को पकड़कर कहीं भी ले जाएँ (नीली जगह दिखाती है कहाँ जाएगी), गलती हो तो Ctrl+Z। सीधे टाइप करके भी लिख या मिटा सकते हैं। <b>पेस्ट</b>: कॉलम की खाली जगह पर क्लिक करें (हरी डैश वाली लाइन बनेगी) और Ctrl+V दबाएँ, टेक्स्ट वहीं और वैसे ही (लाइनें, बोल्ड) आएगा; पैराग्राफ़ के बीच क्लिक करके पेस्ट करें तो वहीं जुड़ेगा। पेस्ट के बाद वो टेक्स्ट चुना रहता है, <b>↔ बीच</b> दबाकर सेंटर करें। <b>⇅ जमाएँ</b>: कुछ हटाने या जोड़ने से कहीं खाली जगह बचे या कॉलम भर जाए, तो नीचे पीली पट्टी आएगी; उसे (या ⇅ जमाएँ) दबाएँ, आगे का टेक्स्ट ऊपर खिसककर जगह भर देगा। किसी सवाल के बाईं ओर <b>⠿</b> पकड़कर उसे कहीं भी खींचकर रख सकते हैं। लाल किनारे वाला कॉलम भर गया है, उसका बाकी हिस्सा PDF में कट जाएगा। जो दिख रहा है वही PDF में आएगा (Word फ़ाइल में ये एडिट नहीं जाते)।</p>
     </div>
     <div class="bwrap" id="bwrap"></div>
     <p class="hint">प्रीव्यू में पेज ठीक वैसे ही दिखते हैं जैसे PDF में आएँगे: हर पेज अलग, अपने बॉर्डर, हेडर-फ़ुटर और पेज नंबर के साथ। (Word अपने हिसाब से पेज बाँटता है, इसलिए उसमें पेज थोड़ा आगे-पीछे हो सकते हैं।)</p>
@@ -23013,9 +23018,14 @@ const ED = (() => {
   const hosts = () => [...wrap().querySelectorAll('.pc, .ht, .hb')];
   const pages = () => [...wrap().querySelectorAll('.pgbox > div')];
   const snap = () => hosts().map(h => h.innerHTML);
-  const restore = a => { hosts().forEach((h, i) => { if (a[i] != null) h.innerHTML = a[i]; }); E.img = null; check(); place(); };
+  const fullSnap = () => ({ full: wrap().innerHTML, R: Object.assign({}, E.R) });
+  const restore = a => {
+    if (a.full) { wrap().innerHTML = a.full; E.R = a.R; E.img = null; setOn(E.on); E.rescale(); check(); place(); return; }
+    hosts().forEach((h, i) => { if (a[i] != null) h.innerHTML = a[i]; }); E.img = null; check(); place();
+  };
   const push = () => { E.undo.push(snap()); if (E.undo.length > 60) E.undo.shift(); E.redo = []; };
-  const mark = () => { if (!E.edited) { E.edited = true; } status(); };
+  let sugT = 0;
+  const mark = () => { if (!E.edited) { E.edited = true; } status(); clearTimeout(sugT); sugT = setTimeout(() => suggest(), 500); };
   function status() {
     $('#edSt').textContent = E.edited ? '✔ आपके बदलाव PDF में आएँगे' : (E.on ? 'टेक्स्ट चुनें और बटन दबाएँ' : '');
     $('#edReset').style.display = E.edited ? '' : 'none';
@@ -23034,7 +23044,7 @@ const ED = (() => {
     const hdr = document.querySelector('header'); if (hdr) document.documentElement.style.setProperty('--hdh', hdr.offsetHeight + 'px');
     const was = document.body.classList.contains('edmode'); document.body.classList.toggle('edmode', v);
     if (was !== v) setTimeout(() => { E.rescale(); if (typeof place === 'function') place(); }, 30);
-    if (!v) { hd.style.display = 'none'; E.img = null; if (typeof cleanBlank === 'function') cleanBlank(); }
+    if (!v) { hd.style.display = 'none'; E.img = null; if (typeof cleanBlank === 'function') cleanBlank(); fix.style.display = 'none'; }
     status(); check(); if (typeof place === 'function') place();
   }
   // selection helpers
@@ -23307,8 +23317,9 @@ const ED = (() => {
     const b = e.target.closest('button[data-ed]'); if (!b) return;
     const c = b.dataset.ed;
     if (E.img && wrap().contains(E.img) && ['bigger', 'smaller', 'justifyLeft', 'justifyCenter', 'justifyRight', 'del'].includes(c)) return imgAct(c);
-    if (c === 'undo') { if (!E.undo.length) return toast('और पीछे नहीं जा सकते'); E.redo.push(snap()); restore(E.undo.pop()); mark(); return; }
-    if (c === 'redo') { if (!E.redo.length) return; E.undo.push(snap()); restore(E.redo.pop()); mark(); return; }
+    if (c === 'undo') { if (!E.undo.length) return toast('और पीछे नहीं जा सकते'); const t = E.undo.pop(); E.redo.push(t.full ? fullSnap() : snap()); restore(t); mark(); return; }
+    if (c === 'redo') { if (!E.redo.length) return; const t = E.redo.pop(); E.undo.push(t.full ? fullSnap() : snap()); restore(t); mark(); return; }
+    if (c === 'reflow') return reflow();
     if (c === 'bigger') return fontStep(1.12);
     if (c === 'smaller') return fontStep(1 / 1.12);
     if (c === 'heading') return heading();
@@ -23482,8 +23493,79 @@ const ED = (() => {
     drag.classList.remove('eddrag'); drag = null; drop = null; line.style.display = 'none'; hd.style.display = 'none'; hd.style.cursor = '';
   };
   hd.addEventListener('pointerup', endDrag); hd.addEventListener('pointercancel', endDrag);
+  // ---- ⇅ re-adjust: after deleting/adding, let the text flow again so no column has an empty gap or spills over ----
+  const fix = document.createElement('div'); fix.className = 'edfix';
+  fix.innerHTML = '<span>📐 कहीं खाली जगह बची है या कॉलम भर गया है</span><button class="go">⇅ अपने-आप जमाएँ</button><button class="no" title="अभी नहीं">✕</button>';
+  document.body.appendChild(fix);
+  let fixOff = false;
+  fix.querySelector('.go').onclick = () => reflow();
+  fix.querySelector('.no').onclick = () => { fixOff = true; fix.style.display = 'none'; };
+  function needsAdjust() {
+    const cs = cols();
+    for (let i = 0; i < cs.length; i++) {
+      const c = cs[i];
+      if (c.scrollHeight > c.clientHeight + 2) return true;
+      let j = i + 1; while (j < cs.length && !cs[j].children.length) j++;
+      if (j >= cs.length) break;
+      const nx = cs[j].firstElementChild, cr = c.getBoundingClientRect(), last = c.lastElementChild;
+      const free = cr.bottom - (last ? last.getBoundingClientRect().bottom : cr.top), nh = nx.getBoundingClientRect().height;
+      const line = (parseFloat(getComputedStyle(nx).fontSize) || 14) * 1.6 * (cr.height / c.clientHeight || 1);
+      if (free > line * 2.5 && (nh + 6 <= free || (nx.matches('.split') && free > line * 3.5))) return true;
+    }
+    return false;
+  }
+  function suggest() { const need = E.on && !fixOff && needsAdjust(); fix.style.display = need ? 'flex' : 'none'; }
+  function reflow() {
+    if (!E.R) return;
+    fix.style.display = 'none'; fixOff = false;
+    cleanBlank(); selImg(null);
+    const before = fullSnap();
+    let title = null; const blocks = [], hts = [];
+    pages().forEach(pg => {
+      const ht = pg.querySelector('.ht'); hts.push(ht ? ht.innerHTML : null);
+      const pc = pg.querySelector('.pc'); if (!pc) return;
+      [...pc.children].sort((a, b) => a.offsetTop - b.offsetTop).forEach(el => {
+        if (el.matches('.bk-title')) { if (!title) title = el; return; }
+        const cs = [...el.querySelectorAll(':scope > .bcol')];
+        const items = cs.length ? cs.flatMap(c => [...c.children]) : [el];
+        items.forEach(b => {
+          b.classList.remove('over', 'eddrag', 'imgsel', 'epaste', 'eblank');
+          if (!cs.length) ['position', 'left', 'right', 'margin', 'top'].forEach(k => b.style[k] = '');
+          const prev = blocks[blocks.length - 1];
+          if (b.classList.contains('cont') && prev) {
+            const tb = b.querySelector('tbody'), ptb = prev.querySelector('tbody');
+            if (tb && ptb) { [...tb.rows].forEach(r => ptb.appendChild(r)); return; }
+            const st = b.querySelector('.st'), pst = prev.querySelector('.st');
+            if (st && pst) { pst.style.textAlignLast = ''; pst.appendChild(document.createTextNode(' ')); while (st.firstChild) pst.appendChild(st.firstChild); const im = b.querySelector('.qb > img'), pqb = prev.querySelector('.qb'); if (im && pqb) pqb.appendChild(im); return; }
+          }
+          b.classList.remove('cont');
+          if (!b.textContent.trim() && !b.querySelector('img, table')) return;
+          blocks.push(b);
+        });
+      });
+    });
+    if (!blocks.length) return;
+    const y = scrollY;
+    const R = buildBookPages({ title, blocks });
+    const s = Math.min(1, (wrap().clientWidth - 4) / R.PW);
+    wrap().innerHTML = '';
+    R.pages.forEach((pg, i) => {
+      const ht = pg.querySelector('.ht'), old = hts[i] != null ? hts[i] : hts[0]; if (ht && old != null) ht.innerHTML = old;
+      const box = document.createElement('div'); box.className = 'pgbox'; box.style.cssText = `width:${R.PW * s}px;height:${R.PH * s}px`;
+      pg.style.position = 'absolute'; pg.style.left = '0'; pg.style.top = '0'; pg.style.transform = `scale(${s})`; pg.style.transformOrigin = '0 0';
+      box.appendChild(pg);
+      const lab = document.createElement('div'); lab.className = 'pglab'; lab.textContent = (S.lang === 'en' ? 'Page ' : 'पेज ') + (i + 1) + ' / ' + R.pages.length;
+      wrap().appendChild(lab); wrap().appendChild(box);
+    });
+    R.host.remove();
+    E.R = { PW: R.PW, PH: R.PH, wmm: R.wmm, hmm: R.hmm };
+    E.undo.push(before); if (E.undo.length > 60) E.undo.shift(); E.redo = [];
+    setOn(E.on); scrollTo(0, y);
+    E.edited = true; status(); check();
+    toast('बुक दोबारा जमा दी: खाली जगह भर गई (पसंद न आए तो ↶ वापस)');
+  }
   // lifecycle
-  E.reset = R => { E.edited = false; E.undo = []; E.redo = []; E.range = null; E.R = { PW: R.PW, PH: R.PH, wmm: R.wmm, hmm: R.hmm }; hd.style.display = 'none'; };
+  E.reset = R => { fix.style.display = 'none'; fixOff = false; E.edited = false; E.undo = []; E.redo = []; E.range = null; E.R = { PW: R.PW, PH: R.PH, wmm: R.wmm, hmm: R.hmm }; hd.style.display = 'none'; };
   E.after = () => { setOn(E.on); };
   E.off = () => { if (E.on) setOn(false); };
   E.rescale = () => {
@@ -23496,7 +23578,7 @@ const ED = (() => {
       const c = pg.cloneNode(true);
       c.style.position = 'relative'; c.style.transform = 'none'; c.style.left = ''; c.style.top = '';
       c.querySelectorAll('[contenteditable]').forEach(x => x.removeAttribute('contenteditable'));
-      c.querySelectorAll('.over, .eddrag, .imgsel').forEach(x => x.classList.remove('over', 'eddrag', 'imgsel')); c.querySelectorAll('.edph').forEach(x => x.remove()); c.querySelectorAll('.eimg').forEach(x => { if (x.style.display === 'none') x.style.display = ''; });
+      c.querySelectorAll('.eblank').forEach(x => { if (!x.textContent.trim()) x.remove(); }); c.querySelectorAll('.over, .eddrag, .imgsel, .epaste, .eblank').forEach(x => x.classList.remove('over', 'eddrag', 'imgsel', 'epaste', 'eblank')); c.querySelectorAll('.edph').forEach(x => x.remove()); c.querySelectorAll('.eimg').forEach(x => { if (x.style.display === 'none') x.style.display = ''; });
       host.appendChild(c); return c;
     });
     return { pages: out, host, ...E.R };
@@ -23543,7 +23625,7 @@ async function makePDF() {
 
 
 /* ---------- PDF without print (pages drawn as images) ---------- */
-function buildBookPages() {
+function buildBookPages(ov) {
   const [wmm, hmm] = PAPER[S.paper] || PAPER.A4, mm = 3.7795;
   const PW = wmm * mm, PH = hmm * mm;
   const b = bookHTML(), bd = borderPNG(wmm, hmm);
@@ -23551,7 +23633,7 @@ function buildBookPages() {
   host.style.cssText = 'position:fixed;left:-99999px;top:0;';
   document.body.appendChild(host);
   const src = document.createElement('div'); src.innerHTML = b.html;
-  const titleEl = src.querySelector('.bk-title'), blocks = [...src.querySelectorAll('.bq')];
+  const titleEl = ov ? ov.title : src.querySelector('.bk-title'), blocks = ov ? ov.blocks : [...src.querySelectorAll('.bq')];
   const cols = +S.cols || 2, gap = BM.gap * mm, cw = (PW - 2 * LR() * mm - gap * (cols - 1)) / cols;
   const strip = (a, c, z) => `<span>${esc(a)}</span><span style="font-weight:700">${esc(c)}</span><span>${esc(z)}</span>`;
   const pages = [];
@@ -23586,8 +23668,25 @@ function buildBookPages() {
     area.appendChild(row); return cs;
   };
   let cs = mkCols(), ci = 0;
+  const splitRich = (col, bl, st) => {
+    const html = st.innerHTML, texts = () => { const tw = document.createTreeWalker(st, NodeFilter.SHOW_TEXT), a = []; let n; while ((n = tw.nextNode())) a.push(n); return a; };
+    const bnd = []; texts().forEach((n, ni) => { const re = /\s+/g; let m; while ((m = re.exec(n.data))) bnd.push([ni, m.index]); });
+    if (bnd.length < 4) return null;
+    const cut = k => { st.innerHTML = html; const [ni, o] = bnd[k], r = document.createRange(); r.setStart(texts()[ni], o); r.setEnd(st, st.childNodes.length); return r; };
+    let lo = -1, hi = bnd.length - 1;
+    while (lo < hi) { const mid = Math.ceil((lo + hi) / 2); cut(mid).deleteContents(); if (col.scrollHeight <= avail + 1) lo = mid; else hi = mid - 1; }
+    if (lo < 3) { st.innerHTML = html; return null; }
+    const tail = cut(lo).extractContents();
+    if (st.style.textAlign === 'justify') st.style.textAlignLast = 'justify';
+    const rest = bl.cloneNode(true); rest.classList.add('cont');
+    const rs = rest.querySelector('.st'); rs.innerHTML = ''; rs.appendChild(tail); rs.style.textAlignLast = '';
+    const tw = document.createTreeWalker(rs, NodeFilter.SHOW_TEXT); const f = tw.nextNode(); if (f) f.data = f.data.replace(/^\s+/, '');
+    const img = bl.querySelector('.qb > img'); if (img) img.remove();
+    return rest;
+  };
   const splitBlock = (col, bl) => {
     const st = bl.querySelector('.st'); if (!st) return null;
+    if (st.firstElementChild) return splitRich(col, bl, st);
     const words = st.textContent.split(/(\s+)/), full = st.textContent;
     let lo = 0, hi = words.length;
     while (lo < hi) { const mid = Math.ceil((lo + hi) / 2); st.textContent = words.slice(0, mid).join(''); if (col.scrollHeight <= avail + 1) lo = mid; else hi = mid - 1; }
@@ -23613,7 +23712,7 @@ function buildBookPages() {
       row.style.height = H + 'px'; cs.forEach(c => c.style.height = H + 'px');
       top = rowTop + H + 3 * mm;
     } else row.remove();
-    const restOf = (src, rowsArr) => { const rest = src.cloneNode(true); rest.style.top = '0px'; const rb = rest.querySelector('tbody'); rb.innerHTML = ''; rowsArr.forEach(r => rb.appendChild(r)); return rest; };
+    const restOf = (src, rowsArr) => { const rest = src.cloneNode(true); rest.classList.add('cont'); rest.style.top = '0px'; const rb = rest.querySelector('tbody'); rb.innerHTML = ''; rowsArr.forEach(r => rb.appendChild(r)); return rest; };
     bl.style.position = 'absolute'; bl.style.left = '0'; bl.style.right = '0'; bl.style.margin = '0'; bl.style.top = top + 'px';
     area.appendChild(bl);
     let room = area.clientHeight - top;
