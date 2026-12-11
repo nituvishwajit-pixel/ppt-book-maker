@@ -80,7 +80,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #
 </head>
 <body>
 <header class="top">
-  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v6.7</span></div>
+  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v6.8</span></div>
   <nav class="tabs" id="tabs">
     <button data-t="paste" class="on">1. पेस्ट</button>
     <button data-t="list">2. सवाल <i id="qcount">0</i></button>
@@ -425,6 +425,10 @@ body.edmode .edbar.help .edhint{display:block}
 .edon .eimg img{-webkit-user-drag:none;user-select:none}
 .edhandle{position:fixed;z-index:60;display:none;width:22px;height:26px;border-radius:6px;background:#0f3d2e;color:#fff;font-size:16px;line-height:26px;text-align:center;cursor:grab;touch-action:none;user-select:none;box-shadow:0 2px 6px #0004}
 .edline{position:fixed;z-index:61;display:none;height:3px;background:#e8590c;border-radius:2px;pointer-events:none}
+.edon .bcol{cursor:text}
+.edon .eblank{outline:1.5px dashed #2f9e44;border-radius:3px;min-height:1.4em}
+.edon .eblank .st:empty::before,.edon .eblank .st:has(> br:only-child)::before{content:'यहाँ लिखें या पेस्ट करें (Ctrl+V)';color:#9aa;font-style:italic;pointer-events:none}
+.edon .epaste{background:#fff3bf;transition:background 1s}
 </style>
 <section class="panel" id="book">
   <div class="applybar" id="applybar"><button class="btn" id="applyBook">✔ बदलाव लागू करें (प्रीव्यू देखें)</button></div>
@@ -443,9 +447,9 @@ body.edmode .edbar.help .edhint{display:block}
         <label class="clr" title="अक्षर का रंग">अक्षर <input type="color" id="edColor" value="#b3261e"></label>
         <label class="clr" title="पीछे का रंग (हाइलाइट)">पीछे <input type="color" id="edBg" value="#fff3bf"></label>
         <span class="sep"></span>
-        <button data-ed="justifyLeft" title="बाएँ">⇤</button>
-        <button data-ed="justifyCenter" title="बीच में">↔</button>
-        <button data-ed="justifyRight" title="दाएँ">⇥</button>
+        <button data-ed="justifyLeft" title="लाइन/पैराग्राफ़ बाएँ करें">⇤ बाएँ</button>
+        <button data-ed="justifyCenter" title="लाइन/पैराग्राफ़ बीच में (सेंटर) करें">↔ बीच</button>
+        <button data-ed="justifyRight" title="लाइन/पैराग्राफ़ दाएँ करें">⇥ दाएँ</button>
         <span class="sep"></span>
         <select id="edSym" title="लाइन के आगे चिह्न लगाएँ"><option value="">★ चिह्न…</option><option>★</option><option>☆</option><option>➤</option><option>→</option><option>⇒</option><option>▶</option><option>►</option><option>✔</option><option>✓</option><option>✘</option><option>●</option><option>○</option><option>◆</option><option>◇</option><option>■</option><option>□</option><option>❖</option><option>✦</option><option>☞</option><option>✿</option><option>♦</option><option>•</option><option>–</option><option value="x">✕ चिह्न हटाएँ</option></select>
         <label class="btnimg" title="इमेज जोड़ें">🖼 इमेज<input type="file" id="edImg" accept="image/*"></label>
@@ -459,7 +463,7 @@ body.edmode .edbar.help .edhint{display:block}
         <button data-ed="undo" title="पिछला बदलाव वापस">↶ वापस</button>
         <button data-ed="redo" title="दोबारा करें">↷</button>
       </div>
-      <p class="edhint">माउस से टेक्स्ट चुनें और बटन दबाएँ। <b>चिह्न</b>: जिस लाइन पर क्लिक करेंगे उसके आगे लगेगा (कई लाइनें चुनें तो हर लाइन के आगे)। <b>इमेज</b>: जहाँ क्लिक किया है उसके नीचे जुड़ेगी (बटन से, Ctrl+V से पेस्ट करके, या फ़ाइल खींचकर छोड़ें)। इमेज पर क्लिक करें: किनारे के छोटे चौकोर खींचकर छोटी-बड़ी, ✕ या Delete से हटाएँ, इमेज को पकड़कर कहीं भी ले जाएँ (नीली जगह दिखाती है कहाँ जाएगी), गलती हो तो Ctrl+Z। सीधे टाइप करके भी लिख या मिटा सकते हैं। किसी सवाल के बाईं ओर <b>⠿</b> पकड़कर उसे कहीं भी खींचकर रख सकते हैं। लाल किनारे वाला कॉलम भर गया है, उसका बाकी हिस्सा PDF में कट जाएगा। जो दिख रहा है वही PDF में आएगा (Word फ़ाइल में ये एडिट नहीं जाते)।</p>
+      <p class="edhint">माउस से टेक्स्ट चुनें और बटन दबाएँ। <b>चिह्न</b>: जिस लाइन पर क्लिक करेंगे उसके आगे लगेगा (कई लाइनें चुनें तो हर लाइन के आगे)। <b>इमेज</b>: जहाँ क्लिक किया है उसके नीचे जुड़ेगी (बटन से, Ctrl+V से पेस्ट करके, या फ़ाइल खींचकर छोड़ें)। इमेज पर क्लिक करें: किनारे के छोटे चौकोर खींचकर छोटी-बड़ी, ✕ या Delete से हटाएँ, इमेज को पकड़कर कहीं भी ले जाएँ (नीली जगह दिखाती है कहाँ जाएगी), गलती हो तो Ctrl+Z। सीधे टाइप करके भी लिख या मिटा सकते हैं। <b>पेस्ट</b>: कॉलम की खाली जगह पर क्लिक करें (हरी डैश वाली लाइन बनेगी) और Ctrl+V दबाएँ, टेक्स्ट वहीं और वैसे ही (लाइनें, बोल्ड) आएगा; पैराग्राफ़ के बीच क्लिक करके पेस्ट करें तो वहीं जुड़ेगा। पेस्ट के बाद वो टेक्स्ट चुना रहता है, <b>↔ बीच</b> दबाकर सेंटर करें। किसी सवाल के बाईं ओर <b>⠿</b> पकड़कर उसे कहीं भी खींचकर रख सकते हैं। लाल किनारे वाला कॉलम भर गया है, उसका बाकी हिस्सा PDF में कट जाएगा। जो दिख रहा है वही PDF में आएगा (Word फ़ाइल में ये एडिट नहीं जाते)।</p>
     </div>
     <div class="bwrap" id="bwrap"></div>
     <p class="hint">प्रीव्यू में पेज ठीक वैसे ही दिखते हैं जैसे PDF में आएँगे: हर पेज अलग, अपने बॉर्डर, हेडर-फ़ुटर और पेज नंबर के साथ। (Word अपने हिसाब से पेज बाँटता है, इसलिए उसमें पेज थोड़ा आगे-पीछे हो सकते हैं।)</p>
@@ -23030,7 +23034,7 @@ const ED = (() => {
     const hdr = document.querySelector('header'); if (hdr) document.documentElement.style.setProperty('--hdh', hdr.offsetHeight + 'px');
     const was = document.body.classList.contains('edmode'); document.body.classList.toggle('edmode', v);
     if (was !== v) setTimeout(() => { E.rescale(); if (typeof place === 'function') place(); }, 30);
-    if (!v) { hd.style.display = 'none'; E.img = null; }
+    if (!v) { hd.style.display = 'none'; E.img = null; if (typeof cleanBlank === 'function') cleanBlank(); }
     status(); check(); if (typeof place === 'function') place();
   }
   // selection helpers
@@ -23312,7 +23316,15 @@ const ED = (() => {
     if (c === 'down') return move(1);
     if (c === 'del') return del();
     if (c === 'clear') return clearFmt();
-    if (/^justify/.test(c)) { const sl = sel(); if (!sl) return toast('पहले लाइन पर क्लिक करें'); const bl = blockOf(sl.getRangeAt(0).startContainer); push(); if (bl && sl.getRangeAt(0).collapsed) { bl.style.textAlign = { justifyLeft: 'left', justifyCenter: 'center', justifyRight: 'right' }[c]; bl.querySelectorAll('.bqt,.st,div,p').forEach(x => x.style.textAlign = ''); mark(); return; } E.undo.pop(); return exec(c); }
+    if (/^justify/.test(c)) {
+      const sl = sel(); if (!sl) return toast('पहले लाइन पर क्लिक करें या टेक्स्ट चुनें');
+      const r = sl.getRangeAt(0), al = { justifyLeft: 'left', justifyCenter: 'center', justifyRight: 'right' }[c];
+      let bls = r.collapsed ? [blockOf(r.startContainer)] : [...wrap().querySelectorAll(BLK + ', .bcol > *')].filter(x => !x.matches('.eimg, .bcol') && blockOf(x) === x && r.intersectsNode(x));
+      if (!r.collapsed && !bls.length) bls = [blockOf(r.startContainer)];
+      bls = bls.filter(Boolean); if (!bls.length) return toast('पहले लाइन पर क्लिक करें या टेक्स्ट चुनें');
+      push(); bls.forEach(bl => { bl.style.textAlign = al; if (bl.matches('.bq')) bl.style.justifyContent = al === 'center' ? 'center' : al === 'right' ? 'flex-end' : ''; bl.querySelectorAll('.bqt,.st,div,p').forEach(x => { x.style.textAlign = ''; x.style.textAlignLast = ''; }); });
+      mark(); check(); return;
+    }
     exec(c);
   });
   $('#edFont').addEventListener('change', e => { const f = FONTS[e.target.value]; e.target.value = ''; if (f) wrapSel({ fontFamily: f }); });
@@ -23332,7 +23344,106 @@ const ED = (() => {
     else if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 'y' || (e.shiftKey && e.key.toLowerCase() === 'z'))) { e.preventDefault(); $('[data-ed="redo"]').click(); }
     else if ((e.ctrlKey || e.metaKey) && ['b', 'i', 'u'].includes(e.key.toLowerCase())) { e.preventDefault(); exec({ b: 'bold', i: 'italic', u: 'underline' }[e.key.toLowerCase()]); }
   });
-  wrap().addEventListener('paste', e => { if (!E.on) return; e.preventDefault(); const cd = e.clipboardData || window.clipboardData; const fi = [...(cd.items || [])].find(i => i.kind === 'file' && /^image\//.test(i.type)); if (fi) { const sl = sel(), at = where(sl && sl.getRangeAt(0)); if (!at) return toast('पहले बुक में उस जगह क्लिक करें जहाँ इमेज लगानी है'); return readImg(fi.getAsFile(), src => insertImg(src, at)); } const t = cd.getData('text/plain'); push(); document.execCommand('insertText', false, t); mark(); });
+  // ---- paste text like Word: keep lines/paragraphs (and bold/italic/underline), at the exact place clicked ----
+  const NEWP = () => { const d = document.createElement('div'); d.className = 'bq np split epaste'; const qb = document.createElement('div'); qb.className = 'qb'; const st = document.createElement('div'); st.className = 'st bqt'; if (S.bookJustify) st.style.textAlign = 'justify'; qb.appendChild(st); d.appendChild(qb); return d; };
+  function clipLines(cd) {
+    const html = cd.getData('text/html'), txt = (cd.getData('text/plain') || '').replace(/\r\n?/g, '\n');
+    const plain = () => txt.split(/\n/).map(l => esc(l.replace(/\t/g, '    ')));
+    if (!html) return plain();
+    let doc; try { doc = new DOMParser().parseFromString(html, 'text/html'); } catch (e) { return plain(); }
+    const lines = []; let cur = '';
+    const br = () => { lines.push(cur); cur = ''; };
+    const BL = /^(P|DIV|H[1-6]|LI|TR|BLOCKQUOTE|PRE|UL|OL|TABLE|SECTION|ARTICLE|HEADER|FOOTER|DL|DT|DD|HR)$/;
+    const walk = (n, f, ol) => {
+      if (n.nodeType === 3) { let t = n.textContent.replace(/[\r\n\t]+/g, ' '); if (!f.pre && !cur) t = t.replace(/^\s+/, ''); if (t) cur += f.wrap(esc(t)); return; }
+      if (n.nodeType !== 1) return;
+      const tg = n.tagName; if (/^(SCRIPT|STYLE|META|LINK|TITLE|BUTTON|SVG|IMG)$/.test(tg)) return;
+      if (tg === 'BR') return br();
+      const cs = n.getAttribute('style') || '';
+      const isB = /^(B|STRONG|H[1-6]|TH)$/.test(tg) || /font-weight\s*:\s*(bold|[6-9]00)/i.test(cs);
+      const isI = /^(I|EM)$/.test(tg) || /font-style\s*:\s*italic/i.test(cs);
+      const isU = tg === 'U' || /text-decoration[^;]*underline/i.test(cs);
+      const w0 = f.wrap, nf = { pre: f.pre || tg === 'PRE', wrap: x => { let y = x; if (isU) y = '<u>' + y + '</u>'; if (isI) y = '<i>' + y + '</i>'; if (isB) y = '<b>' + y + '</b>'; return w0(y); } };
+      const blk = BL.test(tg);
+      if (blk && cur.replace(/<[^>]+>/g, '').trim()) br();
+      if (tg === 'LI') { const par = n.parentElement, k = par && par.tagName === 'OL' ? [...par.children].filter(x => x.tagName === 'LI').indexOf(n) + (+par.getAttribute('start') || 1) : 0; cur += f.wrap(k ? k + '. ' : '• '); }
+      if (tg === 'TD' || tg === 'TH') { if (cur) cur += ' | '; }
+      [...n.childNodes].forEach(c => walk(c, nf, ol));
+      if (blk && cur.replace(/<[^>]+>/g, '').trim()) br();
+    };
+    walk(doc.body, { pre: false, wrap: x => x });
+    if (cur) br();
+    const out = lines.map(l => l.replace(/<\/(b|i|u)><\1>/g, '').replace(/\s+$/, ''));
+    while (out.length && !out[0].replace(/<[^>]+>/g, '').trim()) out.shift();
+    while (out.length && !out[out.length - 1].replace(/<[^>]+>/g, '').trim()) out.pop();
+    return out.length ? out : plain();
+  }
+  function pasteText(cd) {
+    const sl = sel(); if (!sl) return toast('पहले बुक में उस जगह क्लिक करें जहाँ पेस्ट करना है');
+    let lines = clipLines(cd); if (!lines.length) return;
+    // drop empty lines between paragraphs (gap comes from paragraph spacing)
+    lines = lines.filter(l => l.replace(/<[^>]+>/g, '').trim());
+    const r = sl.getRangeAt(0); push();
+    if (!r.collapsed) r.deleteContents();
+    const b = blockOf(r.startContainer), stEl = (r.startContainer.nodeType === 1 ? r.startContainer : r.startContainer.parentNode).closest('.st, .bqt');
+    const emptyB = b && !b.textContent.trim() && !b.querySelector('img');
+    // one short line typed into the middle of existing text: just put it there
+    if (lines.length === 1 && b && !emptyB && stEl && wrap().contains(stEl)) {
+      const t = document.createElement('span'); t.innerHTML = lines[0]; const frag = document.createDocumentFragment(); const last = t.lastChild; while (t.firstChild) frag.appendChild(t.firstChild);
+      r.insertNode(frag); if (last) { const nr = document.createRange(); nr.setStartAfter(last); nr.collapse(true); sl.removeAllRanges(); sl.addRange(nr); E.range = nr.cloneRange(); }
+      mark(); check(); return;
+    }
+    const made = lines.map(l => { const d = NEWP(); d.querySelector('.st').innerHTML = l; return d; });
+    let anchor = null, parent = null;
+    if (emptyB) { parent = b.parentNode; anchor = b.nextSibling; b.remove(); }
+    else if (b) {
+      parent = b.parentNode; anchor = b.nextSibling;
+      // caret in the middle of a paragraph: split it there (like Word)
+      if (stEl && b.contains(stEl) && b.matches('.np, .nli')) {
+        const tail = document.createRange(); tail.setStart(r.startContainer, r.startOffset); tail.setEnd(stEl, stEl.childNodes.length);
+        if (tail.toString().trim()) { const rest = b.cloneNode(true); rest.classList.remove('cont'); const ql = rest.querySelector('.ql'); if (ql) ql.remove(); const rst = rest.querySelector('.st, .bqt'); rst.innerHTML = ''; rst.appendChild(tail.extractContents()); rest.querySelectorAll('.qb > img').forEach(x => x.remove()); made.push(rest); }
+      }
+    } else {
+      const col = (r.startContainer.nodeType === 1 ? r.startContainer : r.startContainer.parentNode).closest('.bcol');
+      if (!col || !wrap().contains(col)) { E.undo.pop(); return toast('पहले किसी कॉलम के अंदर क्लिक करें'); }
+      parent = col; anchor = null;
+    }
+    made.forEach(d => parent.insertBefore(d, anchor));
+    // select what was pasted, so ↔ बीच / B / रंग etc. work on it right away
+    const nr = document.createRange(); nr.setStartBefore(made[0]); nr.setEndAfter(made[lines.length - 1]); sl.removeAllRanges(); sl.addRange(nr); E.range = nr.cloneRange();
+    setTimeout(() => made.forEach(d => d.classList.remove('epaste')), 1500);
+    mark(); check();
+    toast(lines.length > 1 ? lines.length + ' पैराग्राफ़ पेस्ट हुए (चुने हुए हैं: अभी ↔ बीच, B, रंग आदि लगा सकते हैं)' : 'पेस्ट हो गया');
+  }
+  wrap().addEventListener('paste', e => { if (!E.on) return; e.preventDefault(); const cd = e.clipboardData || window.clipboardData; const fi = [...(cd.items || [])].find(i => i.kind === 'file' && /^image\//.test(i.type)); if (fi && !(cd.getData('text/plain') || '').trim()) { const sl = sel(), at = where(sl && sl.getRangeAt(0)); if (!at) return toast('पहले बुक में उस जगह क्लिक करें जहाँ इमेज लगानी है'); return readImg(fi.getAsFile(), src => insertImg(src, at)); } pasteText(cd); });
+  // click on empty space of a column = a new empty line right there (to type or paste into)
+  function cleanBlank(keep) { wrap().querySelectorAll('.eblank').forEach(d => { if (d === keep) return; if (!d.textContent.trim() && !d.querySelector('img')) d.remove(); else d.classList.remove('eblank'); }); }
+  // which column an empty-space click belongs to (empty part of a column, gap between columns, space below a short column)
+  function colAt(e) {
+    const t = e.target; if (!t || !t.matches || !wrap().contains(t)) return null;
+    if (t.matches('.bcol')) return t;
+    let cs = null;
+    if (t.querySelector(':scope > .bcol')) cs = [...t.querySelectorAll(':scope > .bcol')];
+    else if (t.matches('.pc')) { const rows = [...t.querySelectorAll(':scope > div')].filter(r => r.querySelector(':scope > .bcol')); const row = rows.filter(r => r.getBoundingClientRect().top <= e.clientY).pop(); if (row && e.clientY <= row.getBoundingClientRect().bottom + 400) cs = [...row.querySelectorAll(':scope > .bcol')]; }
+    if (!cs || !cs.length) return null;
+    let best = null, bd = 1e9; cs.forEach(c => { const r = c.getBoundingClientRect(), d = e.clientX < r.left ? r.left - e.clientX : e.clientX > r.right ? e.clientX - r.right : 0; if (d < bd) { bd = d; best = c; } });
+    return best;
+  }
+  wrap().addEventListener('mousedown', e => {
+    if (!E.on || e.button !== 0) return;
+    const inBl = e.target.closest && e.target.closest('.eblank');
+    cleanBlank(inBl);
+    const col = colAt(e);
+    if (!col) return;
+    e.preventDefault();
+    const kids = [...col.children]; let before = null;
+    for (const k of kids) { const kr = k.getBoundingClientRect(); if (e.clientY < kr.top + kr.height / 2) { before = k; break; } }
+    const d = NEWP(); d.classList.remove('epaste'); d.classList.add('eblank'); const st = d.querySelector('.st'); st.appendChild(document.createElement('br'));
+    col.insertBefore(d, before);
+    const nr = document.createRange(); nr.setStart(st, 0); nr.collapse(true); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(nr); E.range = nr.cloneRange();
+    check();
+  });
+  wrap().addEventListener('input', () => { if (!E.on) return; const sl = getSelection(); const n = sl.rangeCount && sl.anchorNode; const bl = n && (n.nodeType === 1 ? n : n.parentNode).closest('.eblank'); if (bl && bl.textContent.trim()) bl.classList.remove('eblank'); });
   // drag a block with the ⠿ handle
   const hd = document.createElement('div'); hd.className = 'edhandle'; hd.textContent = '⠿'; hd.title = 'पकड़कर खींचें'; document.body.appendChild(hd);
   const line = document.createElement('div'); line.className = 'edline'; document.body.appendChild(line);
