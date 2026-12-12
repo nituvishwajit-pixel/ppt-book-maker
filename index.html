@@ -87,7 +87,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #
 </head>
 <body>
 <header class="top">
-  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v7.1</span></div>
+  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v7.2</span></div>
   <nav class="tabs" id="tabs">
     <button data-t="paste" class="on">1. पेस्ट</button>
     <button data-t="list">2. सवाल <i id="qcount">0</i></button>
@@ -384,6 +384,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #
 .bo.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.bo.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .bo div{white-space:pre-wrap}
 .bx{white-space:pre-wrap;font-style:italic;margin:2px 0 0}
+.bxe{text-align:right;margin:1px 0 0;font-size:.86em;font-weight:600;letter-spacing:.2px}
 .pwm{display:none}
 body.edmode .dock{display:none}
 body.edmode #edPDF,body.edmode #edHelp{display:inline-flex!important}
@@ -22232,13 +22233,13 @@ const DEF = Object.assign({
   mode: 'q', numStyle: 'asis', optStyle: 'asis', showAns: true, bold: true, slash: 'remove', area: { x: 0, y: 0, w: 100, h: 100 }, qAlign: 'left', vAlign: 'top',
   size: '16:9', theme: 'board', bgImg: null, bgOp: 100, optLayout: 'auto', fontMode: 'auto', fontPt: 28, optBoxOn: '1',
   offHi: 'Nirmala UI', offEn: 'Arial', kruti: false, titleSlide: true, slideNo: true,
-  paper: 'A4', cols: '2', bookFont: 'Martel', bookPt: 11, bookOpt: 'auto', bookHead: '#b3261e', colRule: true, biOrder: 'asis', examFg: '', optAll: false, bookOptFg: '#1a3c8f', bookExamFg: '', bookQFg: '', cv: 2, wordHi: 'Nirmala UI', wordEn: 'Times New Roman'
+  paper: 'A4', cols: '2', bookFont: 'Martel', bookPt: 11, bookOpt: 'auto', bookHead: '#b3261e', colRule: true, biOrder: 'asis', examFg: '', optAll: false, bookOptFg: '#1a3c8f', bookExamFg: '#00796b', bookQFg: '', cv: 3, wordHi: 'Nirmala UI', wordEn: 'Times New Roman'
 }, THEMES.board);
 delete DEF.n;
 let S = Object.assign({}, DEF), Q = [], pv = 0, uid = 1;
 try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d) { S = Object.assign({}, DEF, d.S || {}); Q = d.Q || []; } } catch (e) {}
 Q.forEach(q => { q.id = uid++; });
-if (S.cv !== 2) { if (!S.bookOptFg) S.bookOptFg = '#1a3c8f'; S.cv = 2; }
+if ((S.cv || 0) < 3) { if (!S.bookOptFg) S.bookOptFg = '#1a3c8f'; if (!S.bookExamFg) S.bookExamFg = '#00796b'; S.cv = 3; }
 let saveT;
 function save() { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify({ S, Q })); } catch (e) { try { localStorage.setItem(KEY, JSON.stringify({ S: Object.assign({}, S, { bgImg: null }), Q: Q.map(q => Object.assign({}, q, { img: null })) })); toast && toast('फ़ोटो बहुत बड़ी हैं — ब्राउज़र में सेव नहीं हो पाईं (डाउनलोड पर कोई असर नहीं)'); } catch (e2) {} } }, 400); }
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -22322,7 +22323,11 @@ function parse(raw) {
     pre.length = 0;
   }
   qs.forEach(q => delete q.numOpt);
-  // merge "प्रश्न 1 … / Question 1 …" written twice into one bilingual question
+  tidyQs(qs);
+  return { qs, pre };
+}
+function tidyQs(qs) {
+  // "Q1 …" + "प्रश्न 1 …" (same question in two languages) -> one question
   qs.filter(q => q._to).forEach(q => {
     const t = q._to;
     if (q.text) t.text = (t.text ? t.text + '\n' : '') + q.text;
@@ -22332,7 +22337,15 @@ function parse(raw) {
     if (!t.img) t.img = q.img;
   });
   for (let k = qs.length - 1; k >= 0; k--) if (qs[k]._to) qs.splice(k, 1);
-  return { qs, pre };
+  // "(d) 240 cm²   [SSC CGL 05/10/26 Shift 1]" -> exam tag goes below the options
+  qs.forEach(q => {
+    if (q.kind || !q.opts || !q.opts.length) return;
+    q.opts.forEach(o => {
+      const m = String(o.text || '').match(/^(.*?)\s*([\(\[][^()\[\]\n]{3,100}[\)\]])\s*$/);
+      if (m && isEx(m[2])) { o.text = m[1]; if (!q.extra.some(x => x.t.trim() === m[2])) q.extra.unshift({ t: m[2], ans: false }); }
+    });
+  });
+  return qs;
 }
 
 function stripMd(t) { return t.replace(/\*\*(.+?)\*\*/g, '$1').replace(/__(.+?)__/g, '$1').replace(/`/g, '').replace(/\*\*/g, '').replace(/^\*(.+)\*$/, '$1').trim(); }
@@ -22364,12 +22377,21 @@ function parseNotes(raw) {
     const toQ = it => { delete it.kind; return it; };
     const addOpts = (q, txt) => { const sp = splitInline(txt); if (sp && !sp.head) { sp.opts.forEach(o => q.opts.push(o)); return true; } const om = txt.match(oBr) || txt.match(oBare); if (om) { const sp2 = om[2] ? splitInline(om[2]) : null; q.opts.push({ label: om[1].replace(/\s+/g, ''), text: sp2 ? sp2.head : (om[2] || '') }); if (sp2) sp2.opts.forEach(o => q.opts.push(o)); return true; } return false; };
     // answer line right after a question
+    { const sL = stripMd(L); if (sL !== L && /^(Q|प्र)/i.test(sL) && qRe1.test(sL)) L = sL; }
     if (ansRe.test(L) && !para.length && isQ(last)) { last.extra.push({ t: L, ans: true }); continue; }
+    // exam / shift / year line right after a question -> belongs to that question
+    if (!para.length && isQ(last) && isExLine(stripMd(L))) { last.extra.push({ t: stripMd(L), ans: false }); continue; }
+    // same question again in the other language ("Q1. …" then "प्रश्न 1. …")
+    if (isQ(last) && !para.length && /^(Q|प्र)/i.test(stripMd(L)) && (m = stripMd(L).match(qRe1)) && DIG(m[1]) === last._n && hasDeva(m[2]) !== hasDeva((last._to || last).text)) {
+      const q = { id: uid++, prefix: '', text: '', opts: [], extra: [], img: null, _to: last._to || last }; const sp = splitInline(m[2]); if (sp) { q.text = sp.head; sp.opts.forEach(o => q.opts.push(o)); } else q.text = m[2]; out.push(q); continue;
+    }
+    // question text continued in the other language (English line, then Hindi line) -> same question, not a heading
+    if (isQ(last) && !para.length && !last.opts.length && !/^#/.test(L) && !(L.match(oBr) || L.match(oBare)) && !/^(Q|प्र)/i.test(stripMd(L)) && stripMd(L) && hasDeva(stripMd(L)) !== hasDeva((last._to || last).text || '')) { last.text = (last.text ? last.text + '\n' : '') + stripMd(L); continue; }
     // Q1. / प्रश्न 1 style question
-    if (/^(Q|प्र)/i.test(L) && (m = L.match(qRe1))) { flush(); const q = { id: uid++, prefix: L.slice(0, L.length - m[2].length).trim(), text: '', opts: [], extra: [], img: null }; const sp = splitInline(m[2]); if (sp) { q.text = sp.head; sp.opts.forEach(o => q.opts.push(o)); } else q.text = m[2]; out.push(q); continue; }
+    if (/^(Q|प्र)/i.test(L) && (m = L.match(qRe1))) { flush(); const q = { id: uid++, prefix: L.slice(0, L.length - m[2].length).trim(), text: '', opts: [], extra: [], img: null, _n: DIG(m[1]) }; const sp = splitInline(m[2]); if (sp) { q.text = sp.head; sp.opts.forEach(o => q.opts.push(o)); } else q.text = m[2]; out.push(q); continue; }
     // option lines: (A) / A) / (क) ...
     const om = L.match(oBr) || L.match(oBare);
-    if (om && !/^[\(\[]?\s*[0-9०-९]/.test(om[1]) || (om && isQ(last) && last.opts.length)) {
+    if (om && !/^[\(\[]?\s*[0-9०-९]/.test(om[1]) || (om && isQ(last) && (last.opts.length || (!para.length && /^[\(\[]\s*[1१]\s*[\)\]]/.test(om[1]))))) {
       const lab = om[1].replace(/[()\[\].:\s]/g, '');
       if (isQ(last) && !para.length) { addOpts(last, L); continue; }
       if (/^[Aa1१क]$/.test(lab)) {
@@ -22386,6 +22408,7 @@ function parseNotes(raw) {
   }
   flush();
   out.forEach(it => { if (it.kind === 'table') { const n = Math.max(...it.rows.map(r => r.length)); it.rows = it.rows.map(r => r.concat(Array(n - r.length).fill(''))); } });
+  tidyQs(out); out.forEach(q => delete q._n);
   return { qs: out, pre: [] };
 }
 /* ---------- labels ---------- *//* ---------- labels ---------- */
@@ -22450,7 +22473,7 @@ const EXKW = /SSC|CGL|CHSL|MTS|CPO|Steno|RRB|NTPC|ALP|Group[\s-]*[CD]\b|RPF|IBPS
 const EXYR = /(?:^|[^0-9])(?:19|20)[0-9]{2}(?![0-9])|[१२][९०][०-९]{2}|Shift|शिफ्ट|शिफ़्ट|पाली|पारी/i;
 const EXST = /^[\s\-–—•*:>|\[\(📌✍🔹👉]*(?:Source|Asked\s*in|Exam|PYQ|स्रोत|परीक्षा|पूछा\s*गया|SSC|RRB|IBPS|SBI|RBI|UPSC|CDS|NDA|AFCAT|CTET|BPSC|UPPSC|UPSSSC|MPPSC|MPESB|RPSC|RSMSSB|HSSC|DSSSB|BSSC|JSSC|KVS|NVS|RPF|NTPC|CGL|CHSL|MTS|Railway|Bank|Delhi\s*Police|रेलवे|बैंक|एसएससी|आरआरबी)/i;
 const isEx = s => { s = String(s).trim(); return s.length >= 4 && s.length <= 110 && !/[?？]\s*$/.test(s) && EXKW.test(s) && EXYR.test(s); };
-const isExLine = L => isEx(L) && (EXST.test(L) || /^\s*[\(\[].*[\)\]]\s*[.।]?\s*$/.test(L));
+const isExLine = L => isEx(L) && (EXST.test(L) || /^\s*(?:\[[^\[\]]*\]|\([^()]*\))\s*[.।]?\s*$/.test(L));
 function examSegs(t) {
   const out = [], push = (s, ex) => { if (!s) return; const l = out[out.length - 1]; if (l && l.ex === ex) l.t += s; else out.push({ t: s, ex }); };
   String(t).split(/(\n)/).forEach(L => {
@@ -23073,7 +23096,7 @@ function bookHTML() {
     return `<div class="bq qq">${lab ? `<b class="ql" style="color:${S.bookHead}">${esc(lab)}</b>` : ''}<div class="qb"><div class="bqt"${just}${S.bookQFg ? ` style="color:${S.bookQFg}"` : ''}>${S.bold ? '<b>' : ''}${exHTML(qText(q), q.ec || S.bookExamFg)}${S.bold ? '</b>' : ''}</div>`
       + (q.img ? `<img src="${q.img.d}" alt="">` : '')
       + (opts.length ? `<div class="bo c${c}"${q.oc || S.bookOptFg ? ` style="color:${q.oc || S.bookOptFg}"` : ''}>${opts.map((o, j) => `<div><b>${esc(oLabel(o, j))}</b> ${esc(oText(o))}</div>`).join('')}</div>` : '')
-      + (ex ? `<div class="bx" style="color:#555">${exHTML(ex, q.ec || S.bookExamFg)}</div>` : '') + '</div></div>';
+      + (ex ? exBlock(ex, q.ec || S.bookExamFg) : '') + '</div></div>';
   }).join('');
   const kl = keyList(), KC = kl.length ? (kl.every(x => tw(x.n + '. ' + (x.a || '_______'), pt, false, fam) < (colWmm() / 25.4 * 72) / 4 - 10) ? 4 : kl.every(x => tw(x.n + '. ' + (x.a || '_______'), pt, false, fam) < (colWmm() / 25.4 * 72) / 2 - 10) ? 2 : 1) : 0;
   let akey = '';
@@ -23084,6 +23107,10 @@ function bookHTML() {
   const k = keyEntries();
   const key = akey + (k.length ? `<div class="bq bkey" style="color:${S.bookHead}">${esc(keyTitle())}</div>` + k.map(t => `<div class="bq bkk">${esc(t)}</div>`).join('') : '');
   return { html: head + `<div class="bk-cols${S.colRule && S.cols == 2 ? ' rule' : ''}" style="column-count:${S.cols}">${(items + key) || '<div class="empty">पहले सवाल पेस्ट करें</div>'}</div>`, fam, pt, wt: +S.bookWeight || 400 };
+}
+function exBlock(ex, exC) {
+  const L = ex.split('\n'), tags = L.filter(x => isExLine(x)), rest = L.filter(x => !isExLine(x));
+  return (rest.length ? `<div class="bx" style="color:#555">${exHTML(rest.join('\n'), exC)}</div>` : '') + tags.map(t => `<div class="bxe"><span class="bex"${exC ? ` style="color:${exC}"` : ''}>${esc(t)}</span></div>`).join('');
 }
 function noteHTML(q, just) {
   const c = S.bookHead, t = esc(fmt(q.text)), im = q.img ? `<img src="${q.img.d}" alt="">` : '';
@@ -24271,7 +24298,7 @@ function doParse(append, auto) {
 }
 /* ---------- bilingual: translate with Claude ---------- */
 const hasLat = t => (String(t).match(/[A-Za-z]{2,}/g) || []).length;
-function needsTr(q) { if (q.kind === 'table') return false; const t = q.text || ''; const d = hasDeva(t), l = hasLat(t) >= 2; return !q.bi && t.trim() && !(d && l); }
+function needsTr(q) { if (q.kind === 'table') return false; const t = q.text || ''; const d = hasDeva(t), l = hasLat(t) >= 2; if (q.bi || !t.trim() || (d && l)) return false; if (q.kind) { const i = Q.indexOf(q), nb = [Q[i - 1], Q[i + 1]].filter(x => x && x.kind && x.text); if (nb.some(x => hasDeva(x.text) !== d)) return false; } return true; }
 const optNeedsTr = t => /[\u0900-\u097F]{2,}|[A-Za-z]{3,}/.test(t || '');
 let trBusy = false, trAgain = false;
 /* translation engines: 1) Chrome's built-in Translator (free, on this computer)  2) Claude (claude.ai link)  3) MyMemory free web service */
