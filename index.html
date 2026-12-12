@@ -97,7 +97,7 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
 </head>
 <body>
 <header class="top">
-  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v7.3</span></div>
+  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v7.4</span></div>
   <nav class="tabs" id="tabs">
     <button data-t="paste" class="on">1. पेस्ट</button>
     <button data-t="list">2. सवाल <i id="qcount">0</i></button>
@@ -22293,9 +22293,9 @@ function parse(raw) {
   const addText = t => {
     if (!t) return;
     const sp = splitInline(t);
-    if (sp && cur.opts.length === 0) { if (sp.head) cur.text += (cur.text ? '\n' : '') + sp.head; sp.opts.forEach(o => cur.opts.push(o)); return; }
+    if (sp && (cur.opts.length === 0 || (!sp.head && sp.opts.length >= 2))) { if (sp.head) cur.text += (cur.text ? '\n' : '') + sp.head; sp.opts.forEach(o => cur.opts.push(o)); return; }
     if (cur.opts.length === 0) cur.text += (cur.text ? '\n' : '') + t;
-    else cur.extra.push({ t, ans: false });
+    else cur.extra.push({ t, ans: false, pos: cur.opts.length });
   };
   const addOpt = (label, text) => {
     const all = splitInline(label + ' ' + (text || ''));
@@ -22348,6 +22348,18 @@ function tidyQs(qs) {
     if (!t.img) t.img = q.img;
   });
   for (let k = qs.length - 1; k >= 0; k--) if (qs[k]._to) qs.splice(k, 1);
+  // options written twice (a b c d, then a b c d again in the other language) -> one set
+  const LN = l => { l = String(l || '').replace(/[\s()\[\].:]/g, '').toLowerCase(); const i = 'कखगघङच'.indexOf(l); if (i >= 0) return 'abcdef'[i]; if (/^[1-6१-६]$/.test(l)) return 'abcdef'[DIG(l) - 1]; return l; };
+  qs.forEach(q => {
+    if (q.kind || !q.opts || q.opts.length < 4 || q.opts.length % 2) return;
+    const n = q.opts.length / 2, A = q.opts.slice(0, n), B = q.opts.slice(n);
+    if (!A.every((o, j) => LN(o.label) === LN(B[j].label))) return;
+    if (!q.extra.some(x => x.pos === n && !x.ans)) return;
+    A.forEach((o, j) => { const b = (B[j].text || '').trim(); if (b && b !== (o.text || '').trim()) o.text = (o.text || '') + ' / ' + b; });
+    q.opts = A;
+    q.extra = q.extra.filter(x => { if (x.pos === n && !x.ans && !isExLine(x.t)) { if (x.t.trim() !== (q.text || '').trim() && !(q.text || '').includes(x.t.trim())) q.text = (q.text ? q.text + '\n' : '') + x.t; return false; } return true; });
+  });
+  qs.forEach(q => (q.extra || []).forEach(x => delete x.pos));
   // "(d) 240 cm²   [SSC CGL 05/10/26 Shift 1]" -> exam tag goes below the options
   qs.forEach(q => {
     if (q.kind || !q.opts || !q.opts.length) return;
@@ -22365,7 +22377,10 @@ function parseNotes(raw) {
   const out = [], mk = (kind, text, prefix) => ({ id: uid++, kind, prefix: prefix || '', text, opts: [], extra: [], img: null });
   let para = [], lastTbl = null;
   const flush = () => { if (para.length) { out.push(mk('p', para.join('\n'))); para = []; } };
-  for (let L of lines) {
+  const OPTL = x => { x = stripMd(String(x || '').trim()).replace(/^[•*\-–]\s+/, ''); return !!(x.match(oBr) || x.match(oBare)); };
+  for (let li = 0; li < lines.length; li++) {
+    let L = lines[li];
+    const nextL = () => { for (let k = li + 1; k < lines.length; k++) if (lines[k].trim()) return lines[k]; return ''; };
     L = L.replace(/\\([\\`*_{}\[\]()#+\-.!|>~:\/"'=])/g, '$1').replace(/[ \t]*\\[ \t]*$/, '').replace(/^>\s?/, '').trim();
     if (!L) { flush(); lastTbl = null; continue; }
     if (/^\|.*\|/.test(L) || (L.startsWith('|') && L.split('|').length >= 3)) {
@@ -22396,6 +22411,8 @@ function parseNotes(raw) {
     if (isQ(last) && !para.length && /^(Q|प्र)/i.test(stripMd(L)) && (m = stripMd(L).match(qRe1)) && DIG(m[1]) === last._n && hasDeva(m[2]) !== hasDeva((last._to || last).text)) {
       const q = { id: uid++, prefix: '', text: '', opts: [], extra: [], img: null, _to: last._to || last }; const sp = splitInline(m[2]); if (sp) { q.text = sp.head; sp.opts.forEach(o => q.opts.push(o)); } else q.text = m[2]; out.push(q); continue;
     }
+    // same question again in the other language AFTER its options (English Q + options, then Hindi Q + options)
+    if (isQ(last) && !para.length && last.opts.length && !/^#/.test(L) && !OPTL(L) && stripMd(L) && !/^(?:Q|प्र)|^[0-9०-९]{1,3}\s*[.)]/i.test(stripMd(L)) && !ansRe.test(L) && hasDeva(stripMd(L)) !== hasDeva((last._to || last).text || '') && OPTL(nextL())) { last.extra.push({ t: stripMd(L), ans: false, pos: last.opts.length }); continue; }
     // question text continued in the other language (English line, then Hindi line) -> same question, not a heading
     if (isQ(last) && !para.length && !last.opts.length && !/^#/.test(L) && !(L.match(oBr) || L.match(oBare)) && !/^(Q|प्र)/i.test(stripMd(L)) && stripMd(L) && hasDeva(stripMd(L)) !== hasDeva((last._to || last).text || '')) { last.text = (last.text ? last.text + '\n' : '') + stripMd(L); continue; }
     // Q1. / प्रश्न 1 style question
@@ -24489,7 +24506,7 @@ $('#raw').addEventListener('input', () => { saveRaw(); if (Date.now() - pastedAt
 $('#raw').addEventListener('paste', () => { pastedAt = Date.now(); clearTimeout(rawT); rawT = setTimeout(() => { saveRaw(); doParse(false, 'paste'); }, 150); });
 $('#doClear').onclick = () => { $('#raw').value = ''; saveRaw(); $('#raw').focus(); };
 try { const r0 = localStorage.getItem(KEY + '_raw'); if (r0) $('#raw').value = r0; } catch (e) {}
-if (S.pv !== 3) { S.pv = 3; if ($('#raw').value.trim() && Q.length) setTimeout(() => { doParse(false, 'quiet'); toast('नए सुधार के साथ सवाल दोबारा बनाए गए'); }, 300); save(); }
+if (S.pv !== 4) { S.pv = 4; if ($('#raw').value.trim() && Q.length) setTimeout(() => { doParse(false, 'quiet'); toast('नए सुधार के साथ सवाल दोबारा बनाए गए'); }, 300); save(); }
 $('#doAppend').onclick = () => doParse(true);
 $('#doSample').onclick = () => {
   $('#raw').value = `सामान्य ज्ञान अभ्यास – 1
