@@ -73,6 +73,16 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #
 .swrow .sw.on{border-color:#0f3d2e;box-shadow:inset 0 0 0 2px #fff,0 0 0 2px #0f3d2e}
 .swrow .swp{display:flex;align-items:center;gap:4px;font-size:13px;border:1px solid #cfd8d3;border-radius:18px;padding:2px 8px 2px 4px;cursor:pointer}
 .swrow .swp input{width:28px;height:26px;border:0;padding:0;background:none}
+.pickbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
+#pickOn.on{background:#b3261e!important;color:#fff!important}
+body.clrpick #bwrap *{cursor:crosshair!important}
+body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
+.pkpop{position:fixed;z-index:9999;background:#fff;border:1px solid #cfd8d3;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.25);padding:10px 12px;width:290px;font-size:13px}
+.pkpop .pkt{font-weight:700;margin-bottom:6px}
+.pkpop .pkrow{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.pkpop .sw{width:30px;height:30px;border-radius:50%;border:2px solid #cfd8d3;cursor:pointer;padding:0;box-shadow:inset 0 0 0 2px #fff}
+.pkpop label.r{display:flex;align-items:center;gap:6px;margin:3px 0;cursor:pointer}
+.pkpop .pkx{float:right;border:0;background:none;font-size:18px;cursor:pointer;line-height:1}
 .swrow .swr{font-size:13px;border:1px solid #cfd8d3;background:#fff;border-radius:18px;padding:6px 10px;cursor:pointer}
 .imgpick{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .imgpick img{height:44px;max-width:120px;object-fit:contain;border:1px solid var(--line);border-radius:6px;background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0 0/12px 12px}
@@ -87,7 +97,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #
 </head>
 <body>
 <header class="top">
-  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v7.2</span></div>
+  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v7.3</span></div>
   <nav class="tabs" id="tabs">
     <button data-t="paste" class="on">1. पेस्ट</button>
     <button data-t="list">2. सवाल <i id="qcount">0</i></button>
@@ -454,6 +464,7 @@ body.edmode .edbar.help .edhint{display:block}
   <div class="applybar" id="applybar"><button class="btn" id="applyBook">✔ बदलाव लागू करें (प्रीव्यू देखें)</button></div>
   <div class="card">
     <h2>🎨 एक क्लिक में रंग</h2>
+    <div class="pickbar"><button class="btn sm" id="pickOn" style="background:#0f3d2e">👆 बुक में क्लिक करके रंग बदलें</button><span class="hint" style="margin:0">चालू करके बुक में किसी भी चीज़ (ऑप्शन, सवाल, एग्ज़ाम लाइन, नंबर, हेडिंग) पर क्लिक करें → रंग चुनें → "सिर्फ़ यह" या "ऐसे सारे"</span></div>
     <div class="swrow" data-sw="bookQFg"></div>
     <div class="swrow" data-sw="bookOptFg"></div>
     <div class="swrow" data-sw="bookHead"></div>
@@ -23713,6 +23724,7 @@ const ED = (() => {
   // lifecycle
   E.reset = R => { fix.style.display = 'none'; fixOff = false; E.edited = false; E.undo = []; E.redo = []; E.range = null; E.R = { PW: R.PW, PH: R.PH, wmm: R.wmm, hmm: R.hmm }; hd.style.display = 'none'; };
   E.after = () => { setOn(E.on); };
+  E.push = push; E.mark = mark;
   E.off = () => { if (E.on) setOn(false); };
   E.rescale = () => {
     if (!E.R) return; const s = Math.min(1, (wrap().clientWidth - 4) / E.R.PW);
@@ -24255,6 +24267,71 @@ function setSw(k, c) {
 document.addEventListener('click', e => { const b = e.target.closest('[data-swc]'); if (!b) return; const r = b.closest('[data-sw]'); if (r) setSw(r.dataset.sw, b.dataset.swc); });
 document.addEventListener('change', e => { if (!e.target.matches('[data-swp]')) return; const r = e.target.closest('[data-sw]'); if (r) setSw(r.dataset.sw, e.target.value); });
 renderSw();
+
+/* ---------- click anything in the book to colour it (just this one / all of this kind) ---------- */
+(() => {
+  const OPT = /^\s*[\(\[]?\s*(?:[A-Ha-h]|[कखगघङच]|[1-8]|[१-८])\s*[\)\].]\s*\S/;
+  let on = false, pop = null, cur = null;
+  const book = () => $('#bwrap');
+  const leafs = () => [...book().querySelectorAll('.pc div, .pc p, .pc h1, .pc li, .pc span.bex')].filter(x => x.textContent.trim() && !x.querySelector('div, p, h1, li'));
+  function pick(t) {
+    if (!t || !book().contains(t)) return null;
+    const known = t.closest('.bex, .bxe, .bo > div, .ql, .bqt, .bx, .nh1, .nh2, .nh3, .nhd, .bk-title h1, .bk-title p, .bkey, .bkrow > div, .bstrip > span');
+    if (known && book().contains(known)) return known.classList.contains('bxe') ? known.querySelector('.bex') || known : known;
+    let x = t.nodeType === 1 ? t : t.parentNode;
+    while (x && book().contains(x) && !/^(DIV|P|H1|H2|LI)$/.test(x.tagName)) x = x.parentNode;
+    return x && book().contains(x) && !x.matches('.pc, .bcol, .ht, .hb, .pgbox, .pgbox > div, #bwrap') ? x : null;
+  }
+  function kindOf(el) {
+    const tx = el.textContent.trim();
+    if (el.matches('.bex') || (tx.length <= 110 && isEx(tx) && !OPT.test(tx))) return { k: 'exam', n: 'एग्ज़ाम / शिफ्ट / साल वाली सारी लाइनें', s: 'bookExamFg', all: () => [...book().querySelectorAll('.bex')].concat(leafs().filter(x => !x.closest('.bex') && !x.querySelector('.bex') && x.textContent.trim().length <= 110 && isEx(x.textContent) && !OPT.test(x.textContent))) };
+    if (el.matches('.bo > div') || (OPT.test(tx) && !el.matches('.bqt, .ql'))) return { k: 'opt', n: 'सारे ऑप्शन', s: 'bookOptFg', all: () => [...book().querySelectorAll('.bo')].concat(leafs().filter(x => !x.closest('.bo') && OPT.test(x.textContent))) };
+    if (el.matches('.qq .bqt')) return { k: 'q', n: 'सारे सवाल', s: 'bookQFg', all: () => [...book().querySelectorAll('.qq .bqt')] };
+    if (el.matches('.ql')) return { k: 'num', n: 'सारे नंबर', all: () => [...book().querySelectorAll('.ql')] };
+    const cls = [...el.classList].find(c => /^(nh1|nh2|nh3|nhd|bx|bkey)$/.test(c));
+    if (cls) return { k: cls, n: { nh1: 'ऐसी सारी हेडिंग', nh2: 'ऐसी सारी हेडिंग', nh3: 'ऐसी सारी हेडिंग', nhd: 'ऐसी सारी हेडिंग', bx: 'सारी उत्तर / व्याख्या लाइनें', bkey: 'ऐसी सारी हेडिंग' }[cls], all: () => [...book().querySelectorAll('.' + cls)] };
+    if (el.closest('.np')) return { k: 'p', n: 'सारे पैराग्राफ़', all: () => [...book().querySelectorAll('.np .bqt')] };
+    if (el.closest('.nli')) return { k: 'li', n: 'सारे पॉइंट', all: () => [...book().querySelectorAll('.nli .bqt')] };
+    return { k: 'x', n: 'ऐसी सारी चीज़ें', all: () => el.className ? [...book().querySelectorAll('.' + [...el.classList].join('.'))] : [el] };
+  }
+  function paint(els, c) { els.forEach(x => { x.style.color = c || ''; x.querySelectorAll('b, span, div').forEach(y => { if (!y.classList.contains('esym') && !(y.classList.contains('bex') && !x.classList.contains('bex'))) y.style.color = ''; }); }); }
+  function close() { if (pop) pop.remove(); pop = null; if (cur) cur.classList.remove('pkhov'); cur = null; }
+  function open(el, ev) {
+    close(); cur = el; el.classList.add('pkhov');
+    const K = kindOf(el), n = K.k === 'opt' ? book().querySelectorAll('.bo > div').length + K.all().filter(x => !x.matches('.bo')).length : K.all().length;
+    pop = document.createElement('div'); pop.className = 'pkpop';
+    pop.innerHTML = `<button class="pkx" title="बंद">✕</button><div class="pkt">रंग चुनें</div>
+      <label class="r"><input type="radio" name="pkw" value="one"> सिर्फ़ यह (जिस पर क्लिक किया)</label>
+      <label class="r"><input type="radio" name="pkw" value="all" checked> ${K.n}${n > 1 ? ` (${n})` : ''}</label>
+      <div class="pkrow">${SWC.map(([c, nm]) => `<button class="sw" data-pc="${c}" title="${nm}" style="background:${c}"></button>`).join('')}</div>
+      <div class="pkrow"><label class="swp" style="display:flex;align-items:center;gap:4px;border:1px solid #cfd8d3;border-radius:18px;padding:2px 8px 2px 4px"><input type="color" data-pcp value="#c62828" style="width:28px;height:26px;border:0;padding:0;background:none">और रंग</label><button class="swr" data-pc="" style="font-size:13px;border:1px solid #cfd8d3;background:#fff;border-radius:18px;padding:6px 10px;cursor:pointer">↺ रंग हटाएँ</button></div>`;
+    document.body.appendChild(pop);
+    const r = pop.getBoundingClientRect();
+    pop.style.left = Math.max(8, Math.min(innerWidth - r.width - 8, ev.clientX + 12)) + 'px';
+    pop.style.top = Math.max(8, Math.min(innerHeight - r.height - 8, ev.clientY + 12)) + 'px';
+    const apply = c => {
+      const all = pop.querySelector('input[name=pkw]:checked').value === 'all';
+      ED.push && ED.push();
+      if (all) { paint(K.all(), c); if (K.s) { S[K.s] = c; if (K.s !== 'bookExamFg' && K.s !== 'bookOptFg' && K.s !== 'bookQFg') {} renderSw(); save(); } }
+      else paint([el], c);
+      ED.mark && ED.mark();
+      toast(all ? `${K.n}: रंग बदल गया` : 'सिर्फ़ इसका रंग बदला');
+      close();
+    };
+    pop.addEventListener('click', e => { if (e.target.closest('.pkx')) return close(); const b = e.target.closest('[data-pc]'); if (b) apply(b.dataset.pc); });
+    pop.addEventListener('change', e => { if (e.target.matches('[data-pcp]')) apply(e.target.value); });
+  }
+  function setOn(v) { on = v; document.body.classList.toggle('clrpick', v); const b = $('#pickOn'); b.classList.toggle('on', v); b.textContent = v ? '✔ रंग बदलना बंद करें' : '👆 बुक में क्लिक करके रंग बदलें'; if (!v) close(); else toast('अब बुक में जिस चीज़ का रंग बदलना है उस पर क्लिक करें'); }
+  $('#pickOn').onclick = () => setOn(!on);
+  document.addEventListener('click', e => {
+    if (!on || !book().contains(e.target)) { if (pop && !pop.contains(e.target) && e.target.id !== 'pickOn') close(); return; }
+    e.preventDefault(); e.stopPropagation();
+    const el = pick(e.target); if (el) open(el, e);
+  }, true);
+  ['mousedown', 'pointerdown'].forEach(t => document.addEventListener(t, e => { if (on && book().contains(e.target)) { e.stopPropagation(); } }, true));
+  book().addEventListener('mouseover', e => { if (!on || pop) return; book().querySelectorAll('.pkhov').forEach(x => x.classList.remove('pkhov')); const el = pick(e.target); if (el) el.classList.add('pkhov'); });
+  $('#tabs').addEventListener('click', () => { if (on) setOn(false); });
+})();
 document.addEventListener('input', e => { const k = e.target.dataset.c; if (k) { S[k] = e.target.value; S.theme = ''; $('#themes').querySelectorAll('button').forEach(b => b.classList.remove('on')); $$('[data-c="' + k + '"]').forEach(x => { if (x !== e.target) x.value = S[k]; }); changed(false); } });
 
 /* ---------- tabs, actions ---------- */
@@ -24412,6 +24489,7 @@ $('#raw').addEventListener('input', () => { saveRaw(); if (Date.now() - pastedAt
 $('#raw').addEventListener('paste', () => { pastedAt = Date.now(); clearTimeout(rawT); rawT = setTimeout(() => { saveRaw(); doParse(false, 'paste'); }, 150); });
 $('#doClear').onclick = () => { $('#raw').value = ''; saveRaw(); $('#raw').focus(); };
 try { const r0 = localStorage.getItem(KEY + '_raw'); if (r0) $('#raw').value = r0; } catch (e) {}
+if (S.pv !== 3) { S.pv = 3; if ($('#raw').value.trim() && Q.length) setTimeout(() => { doParse(false, 'quiet'); toast('नए सुधार के साथ सवाल दोबारा बनाए गए'); }, 300); save(); }
 $('#doAppend').onclick = () => doParse(true);
 $('#doSample').onclick = () => {
   $('#raw').value = `सामान्य ज्ञान अभ्यास – 1
