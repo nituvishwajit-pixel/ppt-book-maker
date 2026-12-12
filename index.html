@@ -97,7 +97,7 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
 </head>
 <body>
 <header class="top">
-  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v7.4</span></div>
+  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v7.5</span></div>
   <nav class="tabs" id="tabs">
     <button data-t="paste" class="on">1. पेस्ट</button>
     <button data-t="list">2. सवाल <i id="qcount">0</i></button>
@@ -115,6 +115,20 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
 .toast{position:fixed;left:50%;top:120px;transform:translateX(-50%);background:#0f3d2e;color:#fff;padding:12px 18px;border-radius:10px;z-index:60;font-weight:600;box-shadow:0 6px 20px #0004;max-width:92vw;display:none}
 </style>
 <section class="panel on" id="paste">
+  <div class="card" id="profCard" style="border:2px solid #0f3d2e">
+    <h2>🏫 इंस्टीट्यूट की सेटिंग</h2>
+    <div class="row" style="margin-top:0;align-items:center">
+      <select id="profSel" style="flex:1;min-width:180px"></select>
+      <button class="btn sm" id="profSave">💾 अभी की सेटिंग सेव करें</button>
+    </div>
+    <div class="row">
+      <button class="btn alt sm" id="profNew">+ नया इंस्टीट्यूट</button>
+      <button class="btn alt sm" id="profOut">⬇ फ़ाइल में निकालें</button>
+      <label class="btn alt sm file">⬆ फ़ाइल से लाएँ<input type="file" id="profIn" accept=".json,.ppbset,application/json"></label>
+      <button class="btn warn sm" id="profDel">🗑 हटाएँ</button>
+    </div>
+    <p class="hint" id="profHint" style="margin-bottom:0">एक बार हेडर-फ़ुटर, लोगो, वॉटरमार्क, रंग, PPT साइज़, बुक फ़ॉन्ट वगैरह सेट करके इंस्टीट्यूट के नाम से सेव करें। फिर ऊपर से वो नाम चुनें और सवाल पेस्ट करें: सब वैसा ही बनेगा। दूसरे कंप्यूटर/स्टाफ के लिए "फ़ाइल में निकालें" से फ़ाइल भेजें, वो "फ़ाइल से लाएँ" से लगा लें।</p>
+  </div>
   <div class="card">
     <h2>क्या बनाना है?</h2>
     <div class="chips big" data-chip="mode"><button data-v="q">प्रश्न-उत्तर<small>सवाल + ऑप्शन → PPT और बुक</small></button><button data-v="notes">बुक / नोट्स<small>मैटर जैसा लिखा, वैसा → सजी हुई बुक</small></button></div>
@@ -24549,6 +24563,44 @@ if (S.logo) { if (!S.hiL) S.hiL = S.logo; delete S.logo; }
 S.ansPos = 'with';
 if (S.kruti) { S.offHi = S.wordHi = 'Kruti Dev 010'; } delete S.kruti;
 syncInputs(); renderImgPickers(); renderQs(); dockFor();
+/* ---------- institute profiles: save all look settings under a name ---------- */
+(() => {
+  const PK = KEY + '_profiles', SKIP = ['title', 'subtitle', 'titleAuto', 'pv', 'cv', 'scope', 'prof'];
+  const load = () => { try { return JSON.parse(localStorage.getItem(PK) || '{}') || {}; } catch (e) { return {}; } };
+  const store = P => { try { localStorage.setItem(PK, JSON.stringify(P)); return true; } catch (e) { toast('सेव नहीं हो पाया: लोगो/फ़ोटो बहुत बड़ी हैं। छोटी फ़ोटो लगाकर फिर से सेव करें।'); return false; } };
+  const pick = () => { const o = {}; Object.keys(S).forEach(k => { if (!SKIP.includes(k)) o[k] = S[k]; }); return JSON.parse(JSON.stringify(o)); };
+  function fill() {
+    const P = load(), names = Object.keys(P).sort();
+    $('#profSel').innerHTML = `<option value="">— इंस्टीट्यूट चुनें —</option>` + names.map(n => `<option${n === S.prof ? ' selected' : ''}>${esc(n)}</option>`).join('');
+    $('#profDel').style.display = $('#profOut').style.display = S.prof && P[S.prof] ? '' : 'none';
+    $('#profSave').textContent = S.prof && P[S.prof] ? `💾 "${S.prof}" में अभी की सेटिंग सेव करें` : '💾 अभी की सेटिंग सेव करें';
+  }
+  function use(name) {
+    const P = load(), pr = P[name]; if (!pr) return;
+    Object.keys(pr).forEach(k => { if (!SKIP.includes(k)) S[k] = pr[k]; });
+    S.prof = name; save(); syncInputs(); renderImgPickers(); try { renderSw(); } catch (e) {}
+    fill(); changed(false);
+    if (tab === 'book') applyBook();
+    toast(`"${name}" की सेटिंग लग गई`);
+  }
+  function saveAs(name) {
+    name = String(name || '').trim(); if (!name) return;
+    const P = load(); P[name] = pick();
+    if (store(P)) { S.prof = name; save(); fill(); toast(`"${name}" सेव हो गया — अब हर बार यही चुनें`); }
+  }
+  $('#profSel').onchange = e => { const n = e.target.value; if (n) use(n); else { S.prof = ''; save(); fill(); } };
+  $('#profSave').onclick = () => { const P = load(); if (S.prof && P[S.prof]) saveAs(S.prof); else saveAs(prompt('इंस्टीट्यूट / सेटिंग का नाम लिखें (जैसे: Buxar Coaching):', '')); };
+  $('#profNew').onclick = () => saveAs(prompt('नए इंस्टीट्यूट का नाम लिखें। अभी जो सेटिंग लगी है वो इस नाम से सेव होगी:', ''));
+  $('#profDel').onclick = () => { const P = load(); if (!S.prof || !P[S.prof]) return; if (!confirm(`"${S.prof}" की सेव सेटिंग हटा दें? (अभी लगी सेटिंग नहीं बदलेगी)`)) return; delete P[S.prof]; store(P); S.prof = ''; save(); fill(); };
+  $('#profOut').onclick = () => { const P = load(); if (!S.prof || !P[S.prof]) return; const blob = new Blob([JSON.stringify({ app: 'ppt-book-maker', name: S.prof, settings: P[S.prof] })], { type: 'application/json' }); saveBlob(blob, S.prof.replace(/[^\wऀ-ॿ -]+/g, '').trim() + ' सेटिंग.json'); };
+  $('#profIn').onchange = async e => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    try { const d = JSON.parse(await f.text()); if (!d || !d.settings) throw 0; const name = d.name || f.name.replace(/\.[^.]+$/, ''); const P = load(); P[name] = d.settings; if (store(P)) use(name); }
+    catch (err) { toast('यह सेटिंग वाली फ़ाइल नहीं है'); }
+  };
+  fill();
+})();
+
 document.fonts.load('400 20px "Noto Sans Devanagari"', 'कख').then(() => document.fonts.load('700 20px "Noto Sans Devanagari"', 'कख')).then(redraw);
 window.__app = { translateAll: () => translateAll(), needsTr: q => needsTr(q), parse, slideEls, allSlides, get Q() { return Q; }, get S() { return S; }, makePPT, makeDOCX, makePDF, doParse };
 }
