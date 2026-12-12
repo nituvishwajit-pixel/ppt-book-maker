@@ -87,7 +87,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #
 </head>
 <body>
 <header class="top">
-  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v7.0</span></div>
+  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v7.1</span></div>
   <nav class="tabs" id="tabs">
     <button data-t="paste" class="on">1. पेस्ट</button>
     <button data-t="list">2. सवाल <i id="qcount">0</i></button>
@@ -453,9 +453,11 @@ body.edmode .edbar.help .edhint{display:block}
   <div class="applybar" id="applybar"><button class="btn" id="applyBook">✔ बदलाव लागू करें (प्रीव्यू देखें)</button></div>
   <div class="card">
     <h2>🎨 एक क्लिक में रंग</h2>
+    <div class="swrow" data-sw="bookQFg"></div>
     <div class="swrow" data-sw="bookOptFg"></div>
+    <div class="swrow" data-sw="bookHead"></div>
     <div class="swrow" data-sw="bookExamFg"></div>
-    <p class="hint" style="margin-top:0">रंग तुरंत पूरी बुक पर लग जाता है, हाथ से किए बदलाव नहीं हटते। सिर्फ़ एक जगह का रंग बदलना हो: ✏️ एडिट चालू करके वह टेक्स्ट चुनें और "अक्षर" वाले रंग से बदलें।</p>
+    <p class="hint" style="margin-top:0">रंग तुरंत पूरी बुक पर लग जाता है, हाथ से किए बदलाव नहीं हटते। <b>सिर्फ़ एक चीज़ का रंग</b> (एक सवाल, एक ऑप्शन, एक लाइन): ✏️ एडिट चालू करें, उस लाइन पर क्लिक करें (या शब्द चुनें) और ऊपर "अक्षर" वाले रंग से बदलें।</p>
     <label class="f">दोनों भाषा वाले सवाल में कौन ऊपर</label>
     <div class="chips" data-chip="biOrder"><button data-v="asis">जैसा पेस्ट किया</button><button data-v="hi">हिंदी ऊपर, English नीचे</button><button data-v="en">English ऊपर, हिंदी नीचे</button></div>
   </div>
@@ -22230,12 +22232,13 @@ const DEF = Object.assign({
   mode: 'q', numStyle: 'asis', optStyle: 'asis', showAns: true, bold: true, slash: 'remove', area: { x: 0, y: 0, w: 100, h: 100 }, qAlign: 'left', vAlign: 'top',
   size: '16:9', theme: 'board', bgImg: null, bgOp: 100, optLayout: 'auto', fontMode: 'auto', fontPt: 28, optBoxOn: '1',
   offHi: 'Nirmala UI', offEn: 'Arial', kruti: false, titleSlide: true, slideNo: true,
-  paper: 'A4', cols: '2', bookFont: 'Martel', bookPt: 11, bookOpt: 'auto', bookHead: '#b3261e', colRule: true, biOrder: 'asis', examFg: '', optAll: false, bookOptFg: '', bookExamFg: '', wordHi: 'Nirmala UI', wordEn: 'Times New Roman'
+  paper: 'A4', cols: '2', bookFont: 'Martel', bookPt: 11, bookOpt: 'auto', bookHead: '#b3261e', colRule: true, biOrder: 'asis', examFg: '', optAll: false, bookOptFg: '#1a3c8f', bookExamFg: '', bookQFg: '', cv: 2, wordHi: 'Nirmala UI', wordEn: 'Times New Roman'
 }, THEMES.board);
 delete DEF.n;
 let S = Object.assign({}, DEF), Q = [], pv = 0, uid = 1;
 try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d) { S = Object.assign({}, DEF, d.S || {}); Q = d.Q || []; } } catch (e) {}
 Q.forEach(q => { q.id = uid++; });
+if (S.cv !== 2) { if (!S.bookOptFg) S.bookOptFg = '#1a3c8f'; S.cv = 2; }
 let saveT;
 function save() { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify({ S, Q })); } catch (e) { try { localStorage.setItem(KEY, JSON.stringify({ S: Object.assign({}, S, { bgImg: null }), Q: Q.map(q => Object.assign({}, q, { img: null })) })); toast && toast('फ़ोटो बहुत बड़ी हैं — ब्राउज़र में सेव नहीं हो पाईं (डाउनलोड पर कोई असर नहीं)'); } catch (e2) {} } }, 400); }
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -22249,7 +22252,7 @@ const qRe2 = /^([0-9०-९]{1,4})\s*[.)\]:।\-–]\s*(.*)$/;
 const oBr = /^([\(\[]\s*(?:[A-Ha-h]|[कखगघङच]|[0-9०-९]|i{1,3}|iv|v|vi)\s*[\)\]])\s*(.*)$/;
 const oBare = /^((?:[A-Ha-h]|[कखगघङच])\s*[).:])(?:\s+(.*)|$)/;
 const ANSW = '(?:Ans(?:wer)?|Correct\\s*(?:Answer|Option)|Right\\s*Answer|Explanation|Solution|Sol|उत्तर|सही\\s*उत्तर|सही\\s*विकल्प|व्याख्या|हल|स्पष्टीकरण)';
-const ansRe = new RegExp('^[\\s(\\[✅✔☑👉➡►▶•*\\-–—\\uFE0F]*' + ANSW + '\\s*(?:[:\\-–.)=]|\\s(?=\\(?[A-Ha-hक-घ1-4]\\)?(?:\\s|$|[.)])))', 'i');
+const ansRe = new RegExp('^[\\s(\\[✅✔☑👉➡►▶•*\\-–—\\uFE0F]*' + ANSW + '(?:\\s*\\/\\s*' + ANSW + ')?\\s*(?:[:\\-–.)=]|\\s(?=\\(?[A-Ha-hक-घ1-4]\\)?(?:\\s|$|[.)])))', 'i');
 const inRe = /(^|\s)(\(\s*(?:[A-Ha-h]|[कखगघ]|[1-4]|[१-४])\s*\)|(?:[A-Da-d]|[कखगघ])\)|(?:[A-D]|[कखगघ])\.(?=\s))\s*/g;
 function splitInline(s) {
   const ms = [...s.matchAll(inRe)];
@@ -22261,7 +22264,7 @@ function splitInline(s) {
   return { head: s.slice(0, pos[0].st).trim(), opts };
 }
 function cleanText(raw) {
-  return mathFix(raw).replace(/\r/g, '').replace(/\\([\\`*_{}\[\]()#+\-.!|>~:\/"'=])/g, '$1').replace(/[ \t]*\\[ \t]*$/gm, '').replace(/ /g, ' ').replace(/\*\*(.+?)\*\*/g, '$1').replace(/__(.+?)__/g, '$1')
+  return mathFix(raw).replace(/\r/g, '').replace(/\\([\\`*_{}\[\]()#+\-.!|>~:\/"'=])/g, '$1').replace(/[ \t]*\\[ \t]*$/gm, '').replace(/ /g, ' ').replace(/\*\*(.+?)\*\*/g, '$1').replace(/__(.+?)__/g, '$1').replace(/(^|[\s(\[])\*([^*\s][^*\n]*?)\*(?=$|[\s).,;:\]।])/gm, '$1$2')
     .replace(/^[ \t]*#{1,6}[ \t]*/gm, '').replace(/^[ \t]*([-–—_*=][ \t]*){3,}$/gm, '').replace(/`/g, '').replace(/^[ \t]*>[ \t]?/gm, '').replace(/^([ \t]*)[*\-•][ \t]+/gm, '$1• ');
 }
 function parse(raw) {
@@ -22269,7 +22272,9 @@ function parse(raw) {
   const qs = [], pre = []; let cur = null, lastNum = 0;
   const newQ = (prefix, num, text) => {
     if (cur && !cur.text && !cur.opts.length && !cur.extra.length) qs.pop();
+    const root = cur && (cur._to || cur), twin = root && num === lastNum && root.text && text && hasDeva(root.text) !== hasDeva(text);
     cur = { id: uid++, prefix: prefix.trim(), text: '', opts: [], extra: [], img: null, numOpt: false };
+    if (twin) cur._to = root;
     qs.push(cur); lastNum = num;
     addText(text);
   };
@@ -22317,6 +22322,16 @@ function parse(raw) {
     pre.length = 0;
   }
   qs.forEach(q => delete q.numOpt);
+  // merge "प्रश्न 1 … / Question 1 …" written twice into one bilingual question
+  qs.filter(q => q._to).forEach(q => {
+    const t = q._to;
+    if (q.text) t.text = (t.text ? t.text + '\n' : '') + q.text;
+    if (!t.opts.length) t.opts = q.opts;
+    else q.opts.forEach((o, j) => { const a = t.opts[j]; if (!a) t.opts.push(o); else if (o.text && o.text.trim() !== (a.text || '').trim()) a.text = (a.text || '') + ' / ' + o.text; });
+    q.extra.forEach(x => { if (!t.extra.some(y => y.t.trim() === x.t.trim())) t.extra.push(x); });
+    if (!t.img) t.img = q.img;
+  });
+  for (let k = qs.length - 1; k >= 0; k--) if (qs[k]._to) qs.splice(k, 1);
   return { qs, pre };
 }
 
@@ -22402,13 +22417,15 @@ const SUBM = { '0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄', '5': 
 const toSup = s => s && [...s].every(c => SUPM[c]) ? [...s].map(c => SUPM[c]).join('') : null;
 const toSub = s => s && [...s].every(c => SUBM[c]) ? [...s].map(c => SUBM[c]).join('') : null;
 const MSYM = { times: '×', div: '÷', cdot: '·', pm: '±', mp: '∓', le: '≤', leq: '≤', ge: '≥', geq: '≥', ne: '≠', neq: '≠', approx: '≈', equiv: '≡', sim: '∼', infty: '∞', pi: 'π', theta: 'θ', alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', Delta: 'Δ', lambda: 'λ', mu: 'μ', sigma: 'σ', Sigma: 'Σ', phi: 'φ', omega: 'ω', Omega: 'Ω', rho: 'ρ', tau: 'τ', epsilon: 'ε', eta: 'η', angle: '∠', triangle: '△', degree: '°', circ: '°', therefore: '∴', because: '∵', Rightarrow: '⇒', rightarrow: '→', to: '→', Leftarrow: '⇐', leftarrow: '←', Leftrightarrow: '⇔', leftrightarrow: '↔', implies: '⇒', propto: '∝', parallel: '∥', perp: '⊥', cup: '∪', cap: '∩', in: '∈', notin: '∉', subset: '⊂', subseteq: '⊆', sum: 'Σ', int: '∫', partial: '∂', ldots: '…', cdots: '⋯', dots: '…', prime: '′', percent: '%', rupee: '₹', square: '□', cong: '≅', left: '', right: '', displaystyle: '', textstyle: '', limits: '', quad: ' ', qquad: '  ' };
-const mWrap = x => { x = String(x).trim(); return /^[A-Za-z0-9.π√⁰-⁹₀-₉¹²³]+$/.test(x) ? x : '(' + x + ')'; };
+const mWrap = x => { x = String(x).trim().replace(/\^\s*(-?[0-9]+|[a-z])(?![A-Za-z0-9])/g, (m, y) => toSup(y) || m); return /^[A-Za-z0-9.π√⁰-⁹₀-₉¹²³]+$/.test(x) ? x : '(' + x + ')'; };
 function mathFix(t) {
   t = String(t == null ? '' : t);
   if (!/\\[A-Za-z]|\$[^$]+\$|\^|_\{|sqrt/i.test(t)) return t;
-  const tex = /\\[A-Za-z]|\$[^$]+\$/.test(t);
-  t = t.replace(/\$\$([^$]+?)\$\$/g, '$1').replace(/\$([^$\n]+?)\$/g, '$1').replace(/\\\(|\\\)|\\\[|\\\]/g, '')
-    .replace(/\\[,;!:]/g, ' ').replace(/\^\s*\{\s*\\circ\s*\}|\^\s*\\circ(?![A-Za-z])|\\degree(?![A-Za-z])/g, '°').replace(/([0-9])\s*\^\s*\{?\s*(?:o|0)\s*\}?(?![A-Za-z0-9])/g, '$1°');
+  const tex = /\\(?![()\[\]])[A-Za-z]|\$[^$]+\$/.test(t);
+  const isM = x => /\\[A-Za-z]|[\^_=+×÷√]|[0-9]\s*[-\/*]\s*[0-9]/.test(x);
+  t = t.replace(/\$\$([^$]+?)\$\$/g, '$1').replace(/\$([^$\n]+?)\$/g, '$1')
+    .replace(/\\\(([^\n]*?)\\\)/g, (m, x) => isM(x) ? x.trim() : '(' + x + ')').replace(/\\\[([\s\S]*?)\\\]/g, (m, x) => isM(x) ? x.trim() : '[' + x + ']')
+    .replace(/\\[,;](?=\s|[A-Za-z0-9\\{}])/g, ' ').replace(/\^\s*\{\s*\\circ\s*\}|\^\s*\\circ(?![A-Za-z])|\\degree(?![A-Za-z])/g, '°').replace(/([0-9])\s*\^\s*\{?\s*(?:o|0)\s*\}?(?![A-Za-z0-9])/g, '$1°');
   for (let k = 0; k < 8; k++) {
     const b = t;
     t = t.replace(/\\(?:text|mathrm|mathbf|mathit|textbf|textit|rm|bf|operatorname|mbox|boxed|overline)\s*\{([^{}]*)\}/g, '$1')
@@ -22469,7 +22486,7 @@ function fmt(t, bi) {
   t = mathFix(String(t || ''));
   if (S.slash === 'keep') return bi ? biOrder(t) : t;
   const sep = S.slash === 'line' ? '\n' : ' ';
-  t = t.replace(/[ \t]*\\[ \t]*/g, ' ').replace(/([ऀ-ॿ।?)][^\S\n]*)\/+[^\S\n]*(?=[A-Za-z(])/g, '$1\u0001').replace(/([A-Za-z?)][^\S\n]*)\/+[^\S\n]*(?=[ऀ-ॿ(])/g, '$1\u0001').replace(/[ \t]+\/+[ \t]*$/gm, '').replace(/^[ \t]*\/+[ \t]+/gm, '');
+  t = t.replace(/[ \t]*\\[ \t]*/g, ' ').replace(/([ऀ-ॿ।?):][^\S\n]*)\/+[^\S\n]*(?=[A-Za-z(])/g, '$1\u0001').replace(/([A-Za-z?):][^\S\n]*)\/+[^\S\n]*(?=[ऀ-ॿ(])/g, '$1\u0001').replace(/[ \t]+\/+[ \t]*$/gm, '').replace(/^[ \t]*\/+[ \t]+/gm, '');
   if (bi) t = biOrder(t);
   t = t.replace(/\u0001/g, sep);
   return t.replace(/ {2,}/g, ' ').replace(/ *\n */g, '\n').trim();
@@ -22477,7 +22494,7 @@ function fmt(t, bi) {
 const qText = q => fmt(q.text, true);
 const oText = o => fmt(o.text, true);
 const qExtra = (q, inclAns = true) => q.extra.filter(x => !x.ans || (S.showAns && inclAns)).map(x => fmt(x.t, true)).join('\n');
-const keyRe = /^[\s(\[✅✔☑👉➡►▶•*\-–—️]*(?:Ans(?:wer)?|Correct\s*(?:Answer|Option)|Right\s*Answer|उत्तर|सही\s*उत्तर|सही\s*विकल्प)\s*[:\-–.)=]?\s*/i;
+const keyRe = /^[\s(\[✅✔☑👉➡►▶•*\-–—️]*(?:Ans(?:wer)?|Correct\s*(?:Answer|Option)|Right\s*Answer|उत्तर|सही\s*उत्तर|सही\s*विकल्प)(?:\s*\/\s*(?:Ans(?:wer)?|उत्तर|Correct\s*Answer))?\s*[:\-–.)=]?\s*/i;
 function keyEntries() {
   if (!S.showAns || S.ansPos === 'with') return [];
   return Q.map((q, i) => { const a = q.extra.filter(x => x.ans && keyRe.test(x.t)).map(x => fmt(x.t.replace(keyRe, ''))); return a.length ? (qLabel(q, i) || (i + 1) + '.') + ' ' + a.join(' ') : null; }).filter(Boolean);
@@ -23053,7 +23070,7 @@ function bookHTML() {
     const lab = qLabel(q, i), opts = qOpts(q), ex = qExtra(q, !S.ansKey);
     const otxt = opts.map((o, j) => oLabel(o, j) + ' ' + oText(o));
     const c = bookOptCols(otxt, fam, pt);
-    return `<div class="bq qq">${lab ? `<b class="ql" style="color:${S.bookHead}">${esc(lab)}</b>` : ''}<div class="qb"><div class="bqt"${just}>${S.bold ? '<b>' : ''}${exHTML(qText(q), q.ec || S.bookExamFg)}${S.bold ? '</b>' : ''}</div>`
+    return `<div class="bq qq">${lab ? `<b class="ql" style="color:${S.bookHead}">${esc(lab)}</b>` : ''}<div class="qb"><div class="bqt"${just}${S.bookQFg ? ` style="color:${S.bookQFg}"` : ''}>${S.bold ? '<b>' : ''}${exHTML(qText(q), q.ec || S.bookExamFg)}${S.bold ? '</b>' : ''}</div>`
       + (q.img ? `<img src="${q.img.d}" alt="">` : '')
       + (opts.length ? `<div class="bo c${c}"${q.oc || S.bookOptFg ? ` style="color:${q.oc || S.bookOptFg}"` : ''}>${opts.map((o, j) => `<div><b>${esc(oLabel(o, j))}</b> ${esc(oText(o))}</div>`).join('')}</div>` : '')
       + (ex ? `<div class="bx" style="color:#555">${exHTML(ex, q.ec || S.bookExamFg)}</div>` : '') + '</div></div>';
@@ -23158,7 +23175,7 @@ const ED = (() => {
   function wrapSel(css) {
     const sl = sel(); if (!sl) return toast('पहले बुक में टेक्स्ट चुनें');
     const r = sl.getRangeAt(0);
-    if (r.collapsed) { const b = blockOf(r.startContainer); if (!b) return; push(); Object.assign(b.style, css); mark(); return; }
+    if (r.collapsed) { const ln = (css.color || css.backgroundColor) ? lineBlocks(r)[0] : null, b = ln || blockOf(r.startContainer); if (!b) return; push(); Object.assign(b.style, css); if (css.color) b.querySelectorAll('.bex, b, span').forEach(x => { if (!x.classList.contains('esym')) x.style.color = ''; }); mark(); toast('इस लाइन का रंग बदला'); return; }
     push();
     const sp = document.createElement('span'); Object.assign(sp.style, css);
     sp.appendChild(r.extractContents());
@@ -23964,7 +23981,7 @@ async function makeDOCX() {
   const colPx = colTw / 15;
   const labW = Math.round(Math.max(0, ...Q.filter(q => !q.kind).map((q) => tw(qLabel(q, Q.indexOf(q)) + ' ', pt, true, fam))) * 20 + 40);
   const JUST = S.bookJustify ? D.AlignmentType.JUSTIFIED : D.AlignmentType.LEFT;
-  const qPara = (q, i, more, after) => { const lab = qLabel(q, i); return new D.Paragraph({ keepNext: !!more, keepLines: true, alignment: JUST, spacing: { after }, indent: lab ? { left: labW, hanging: labW } : undefined, tabStops: lab ? [{ type: D.TabStopType.LEFT, position: labW }] : undefined, children: [...(lab ? dRuns(lab, { size: sz, bold: true, color: S.bookHead }) : []), ...(lab ? [new D.TextRun('\t')] : []), ...dSeg(qText(q), { size: sz, bold: S.bold }, q.ec || S.bookExamFg)] }); };
+  const qPara = (q, i, more, after) => { const lab = qLabel(q, i); return new D.Paragraph({ keepNext: !!more, keepLines: true, alignment: JUST, spacing: { after }, indent: lab ? { left: labW, hanging: labW } : undefined, tabStops: lab ? [{ type: D.TabStopType.LEFT, position: labW }] : undefined, children: [...(lab ? dRuns(lab, { size: sz, bold: true, color: S.bookHead }) : []), ...(lab ? [new D.TextRun('\t')] : []), ...dSeg(qText(q), { size: sz, bold: S.bold, color: S.bookQFg || undefined }, q.ec || S.bookExamFg)] }); };
   Q.forEach((q, i) => {
     if (q.kind === 'table') { body.push({ __tbl: q }); return; }
     if (q.kind) {
@@ -24184,8 +24201,9 @@ $('#themes').onclick = e => { const b = e.target.closest('button'); if (!b) retu
 $('#colors').innerHTML = COLORS.map(([k, n]) => `<label><input type="color" data-c="${k}">${n}</label>`).join('');
 $('#quickc').innerHTML = [['qFg', 'सवाल'], ['optFg', 'ऑप्शन'], ['qNum', 'नंबर / लेबल'], ['optBox', 'ऑप्शन बॉक्स'], ['bg', 'बैकग्राउंड']].map(([k, n]) => `<label><input type="color" data-c="${k}">${n}</label>`).join('');
 const SWC = [['#c62828', 'लाल'], ['#1565c0', 'नीला'], ['#111111', 'काला'], ['#2e7d32', 'हरा'], ['#6a1b9a', 'बैंगनी'], ['#e8590c', 'नारंगी'], ['#ffd54a', 'पीला'], ['#ffffff', 'सफ़ेद']];
-const SWN = { optFg: 'सारे ऑप्शन का रंग', examFg: 'एग्ज़ाम / शिफ्ट / साल वाली लाइन का रंग (SSC, RRB, बैंक… 2024)', bookOptFg: 'सारे ऑप्शन का रंग', bookExamFg: 'एग्ज़ाम / शिफ्ट / साल वाली लाइन का रंग (SSC, RRB, बैंक… 2024)' };
-function swVal(k) { const q = !/^book/.test(k) && S.scope === 'one' ? curQ() : null, o = /pt/.test(k) ? 'oc' : 'ec'; if (q && q[o]) return q[o]; return k === 'optFg' ? (S.optAll ? S.optFg : '') : (S[k] || ''); }
+const SWN = { optFg: 'सारे ऑप्शन का रंग', examFg: 'एग्ज़ाम / शिफ्ट / साल वाली लाइन का रंग (SSC, RRB, बैंक… 2024)', bookOptFg: 'सारे ऑप्शन का रंग', bookQFg: 'सारे सवाल का रंग', bookHead: 'सवाल नंबर (Q1, 2.) और हेडिंग का रंग', bookExamFg: 'एग्ज़ाम / शिफ्ट / साल वाली लाइन का रंग (SSC, RRB, बैंक… 2024)' };
+const SWO = { optFg: 'oc', bookOptFg: 'oc', examFg: 'ec', bookExamFg: 'ec' }, SWDEF = { bookHead: '#b3261e', bookQFg: '', bookOptFg: '', bookExamFg: '', examFg: '' };
+function swVal(k) { const o = SWO[k], q = o && !/^book/.test(k) && S.scope === 'one' ? curQ() : null; if (q && q[o]) return q[o]; return k === 'optFg' ? (S.optAll ? S.optFg : '') : (S[k] || ''); }
 function renderSw() {
   $$('[data-sw]').forEach(el => {
     const k = el.dataset.sw, cur = String(swVal(k)).toLowerCase(), list = /^book/.test(k) ? SWC.slice(0, 6) : SWC;
@@ -24193,14 +24211,15 @@ function renderSw() {
       + `<label class="swp" title="कोई भी रंग चुनें"><input type="color" data-swp value="${cur || '#000000'}">और रंग</label><button class="swr" data-swc="">↺ पहले जैसा</button>`;
   });
 }
-function liveBook() { $$('#bwrap .bo').forEach(el => el.style.color = S.bookOptFg || ''); $$('#bwrap .bex').forEach(el => el.style.color = S.bookExamFg || ''); }
+function liveBook() { $$('#bwrap .bo').forEach(el => el.style.color = S.bookOptFg || ''); $$('#bwrap .bex').forEach(el => el.style.color = S.bookExamFg || ''); $$('#bwrap .qq .bqt').forEach(el => el.style.color = S.bookQFg || ''); $$('#bwrap .ql, #bwrap .bk-title, #bwrap .bkey').forEach(el => el.style.color = S.bookHead); }
 function setSw(k, c) {
-  const book = /^book/.test(k), o = /pt/.test(k) ? 'oc' : 'ec', one = !book && S.scope === 'one' ? curQ() : null;
+  const book = /^book/.test(k), o = SWO[k], one = o && !book && S.scope === 'one' ? curQ() : null;
   if (one) { if (c) one[o] = c; else delete one[o]; toast(c ? 'सिर्फ़ इस सवाल का रंग बदला' : 'इस सवाल का रंग पहले जैसा'); }
   else {
-    Q.forEach(q => delete q[o]);
+    if (o) Q.forEach(q => delete q[o]);
     if (k === 'optFg') { S.optAll = !!c; S.optFg = c || (THEMES[S.theme] || THEMES.board).optFg; $$('[data-c="optFg"]').forEach(x => x.value = S.optFg); }
-    else S[k] = c;
+    else S[k] = c || SWDEF[k] || '';
+    if (k === 'bookHead') syncInputs();
     if (c) toast(book ? 'पूरी बुक में रंग बदल गया' : 'सारी स्लाइड पर रंग बदल गया');
   }
   renderSw(); save();
