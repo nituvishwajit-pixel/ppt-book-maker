@@ -103,7 +103,7 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
 </head>
 <body>
 <header class="top">
-  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v8.7</span></div>
+  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v8.8</span></div>
   <nav class="tabs" id="tabs">
     <button data-t="paste" class="on">1. पेस्ट</button>
     <button data-t="list">2. सवाल <i id="qcount">0</i></button>
@@ -22370,6 +22370,7 @@ if ((S.cv || 0) < 5) { S.exPlace = 'afterQ'; S.exOff = null; }
 if ((S.cv || 0) < 3) { if (!S.bookOptFg) S.bookOptFg = '#1a3c8f'; if (!S.bookExamFg) S.bookExamFg = '#00796b'; }
 const migS = () => { if ((S.cv || 0) < 6) { if (!S.qAlign || S.qAlign === 'left') S.qAlign = 'justify'; } S.cv = 6; };
 migS();
+try { fixImgs(S, 'titleImgs'); } catch (e) {}
 let saveT;
 const IDB = (() => { let dbp; const open = () => dbp || (dbp = new Promise((res, rej) => { try { const r = indexedDB.open('pptbook', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } }));
   return { get: k => open().then(db => new Promise(res => { const t = db.transaction('kv').objectStore('kv').get(k); t.onsuccess = () => res(t.result); t.onerror = () => res(null); })).catch(() => null),
@@ -22923,10 +22924,12 @@ function simgHost(d) {
   if (d.t === 'table') return Q[d.i] ? { o: Q[d.i], k: 'simgs' + (d.from || 0) } : null;
   return null;
 }
-function stextList(d, make) { const h = simgHost(d); if (!h) return []; const k = h.k.replace('simgs', 'stexts'); if (make && !Array.isArray(h.o[k])) h.o[k] = []; return Array.isArray(h.o[k]) ? h.o[k] : []; }
-function simgList(d) { const h = simgHost(d); return h && Array.isArray(h.o[h.k]) ? h.o[h.k] : []; }
+function stextList(d, make) { const h = simgHost(d); if (!h) return []; const k = h.k === 'titleImgs' ? 'titleTexts' : h.k.replace('simgs', 'stexts'); if (make && !Array.isArray(h.o[k])) h.o[k] = []; return Array.isArray(h.o[k]) ? h.o[k] : []; }
+function simgList(d) { const h = simgHost(d); if (!h || !Array.isArray(h.o[h.k])) return []; fixImgs(h.o, h.k); return h.o[h.k]; }
+// v8.6 put title-slide texts into the title image list by mistake: move them back
+function fixImgs(o, k) { const A = o[k]; if (!Array.isArray(A) || A.every(x => x && x.d)) return; const tk = k === 'titleImgs' ? 'titleTexts' : k.replace('simgs', 'stexts'); const T = A.filter(x => x && !x.d && x.t != null); if (T.length) o[tk] = (Array.isArray(o[tk]) ? o[tk] : []).concat(T); o[k] = A.filter(x => x && x.d); }
 function renderSlide(d, sn) {
-  const E = slideBase(d, sn), L = simgList(d);
+  const E = slideBase(d, sn), L = simgList(d).filter(im => im && im.d && im.w && im.h);
   if (L.length) { const [W, H] = SIZES[S.size] || SIZES['16:9']; L.forEach((im, j) => { const w = W * im.ww / 100, h = w * im.h / im.w; E.push({ k: 'img', src: im.d, x: W * im.x / 100, y: H * im.y / 100, w, h, simg: j }); }); }
   const T = stextList(d);
   if (T.length) { const [W, H] = SIZES[S.size] || SIZES['16:9']; T.forEach((t, j) => { const w = W * t.ww / 100, n = Math.max(1, nLines(t.t, (w - 0.1) * 72, t.fs, !!t.b)), h = n * t.fs * (hasDeva(t.t) ? 1.45 : 1.25) / 72 + 0.12; E.push({ k: 'text', x: W * t.x / 100, y: H * t.y / 100, w, h, runs: [{ t: t.t, b: !!t.b, c: t.c || S.qFg }], pt: t.fs, al: 'left', va: 'top', fill: t.bg || null, stx: j }); }); }
@@ -23059,6 +23062,7 @@ function slideHTML(E, s) {
     if (e.rot) st += `transform:rotate(${e.rot}deg);`;
     if (e.k === 'rect') return `<div class="e" style="${st}background:${e.fill || 'transparent'};${e.line ? `border:${Math.max(1, (e.lw || 1.5) / 72 * s)}px solid ${e.line};box-sizing:border-box;` : ''}${e.oval ? 'border-radius:50%' : e.round ? `border-radius:${0.08 * s}px` : ''}"></div>`;
     if (e.k === 'table') return `<table class="e" style="${st}border-collapse:collapse;table-layout:fixed;font-family:'Noto Sans Devanagari',Arial,sans-serif;font-size:${e.pt / 72 * s}px;line-height:1.3">${e.rows.map((r, ri) => `<tr style="height:${e.rowH[ri] * s}px">${e.colW.map((cw, k) => `<td style="width:${cw * s}px;border:1px solid ${S.optFg}66;padding:${0.06 * s}px ${0.08 * s}px;vertical-align:middle;${ri === 0 ? `background:${S.qNum};color:${S.bg};font-weight:700` : `color:${S.qFg};${ri % 2 === 0 ? `background:${S.optBox}` : ''}`}">${esc(r[k] || '')}</td>`).join('')}</tr>`).join('')}</table>`;
+    if (e.k === 'img' && !e.src) return '';
     if (e.k === 'img') return `<img class="e" style="${st}${e.cover ? 'object-fit:cover;' : ''}${e.circle ? 'border-radius:50%;' : e.round ? `border-radius:${0.08 * s}px;` : ''}" src="${e.src}">`;
     st += `font-size:${e.pt / 72 * s}px;padding:${INSET * s}px;text-align:${e.al};justify-content:${e.va === 'middle' ? 'center' : 'flex-start'};`;
     if (e.line) st += `border:${Math.max(1, (e.lw || 1.25) / 72 * s)}px solid ${e.line};border-radius:${0.05 * s}px;`;
@@ -23312,6 +23316,7 @@ async function makePPT() {
         const trows = e.rows.map((r, ri) => e.colW.map((_, k) => { const t = r[k] || ''; return { text: t, options: { bold: ri === 0, color: hex(ri === 0 ? S.bg : S.qFg), fill: ri === 0 ? { color: hex(S.qNum) } : ri % 2 === 0 ? { color: hex(S.optBox) } : undefined, fontFace: hasDeva(t) ? (S.offHi === 'Kruti Dev 010' ? 'Nirmala UI' : S.offHi) : S.offEn, valign: 'middle' } }; }));
         sl.addTable(trows, { x: e.x, y: e.y, w: e.w, colW: e.colW, rowH: e.rowH, fontSize: e.pt, border: { type: 'solid', pt: 0.75, color: hex(S.optFg) }, margin: 0.06 });
       }
+      else if (e.k === 'img' && !e.src) {}
       else if (e.k === 'img' && e.cover) { const sc = Math.max(e.w / e.iw, e.h / e.ih); sl.addImage({ data: dataOnly(e.src), x: e.x, y: e.y, w: e.iw * sc, h: e.ih * sc, sizing: { type: 'cover', w: e.w, h: e.h }, ...(e.circle ? { rounding: true } : {}), ...(e.tr ? { transparency: e.tr } : {}) }); }
       else if (e.k === 'img') sl.addImage(Object.assign({ data: dataOnly(e.src), x: e.x, y: e.y, w: e.w, h: e.h }, e.tr ? { transparency: e.tr } : {}));
       else {
@@ -25013,8 +25018,7 @@ async function run(fn) {
   if (!Q.length && $('#raw').value.trim()) doParse(false, 'quiet');
   if (!Q.length) { goTab('paste'); msg('पहले सवाल पेस्ट करके "सवाल बनाएँ" दबाएँ।', true); return; }
   const bz = $('#busy'); bz.style.display = 'flex';
-  try { await document.fonts.ready; await fn(); } catch (err) { console.error(err); alertBox('फ़ाइल बनाने में दिक्कत: ' + (err && err.message || err)); }
-  bz.style.display = 'none';
+  try { await document.fonts.ready; await fn(); bz.style.display = 'none'; } catch (err) { console.error(err); bz.style.display = 'none'; alertBox('फ़ाइल नहीं बन पाई (' + (err && err.message || err) + ') — यह संदेश दबाकर बंद करें, फिर दोबारा कोशिश करें।'); }
 }
 function alertBox(t) { const b = $('#busy'); b.textContent = t; b.style.display = 'flex'; b.onclick = () => { b.style.display = 'none'; b.textContent = 'फ़ाइल बन रही है…'; b.onclick = null; }; }
 $('#dlPPT').onclick = () => run(makePPT);
@@ -25029,7 +25033,7 @@ if (S.kruti) { S.offHi = S.wordHi = 'Kruti Dev 010'; } delete S.kruti;
 syncInputs(); renderImgPickers(); renderQs(); dockFor();
 IDB.get(KEY).then(d => {
   if (!d || !d.S) return; let lts = 0; try { lts = (JSON.parse(localStorage.getItem(KEY) || '{}').ts) || 0; } catch (e) {}
-  if ((d.ts || 0) > lts) { S = Object.assign({}, DEF, d.S); migS(); Q = d.Q || []; syncInputs(); renderImgPickers(); renderQs(); try { renderSw(); } catch (e) {} changed(false); document.dispatchEvent(new Event('pb-restored')); }
+  if ((d.ts || 0) > lts) { S = Object.assign({}, DEF, d.S); migS(); try { fixImgs(S, 'titleImgs'); } catch (e) {} Q = d.Q || []; syncInputs(); renderImgPickers(); renderQs(); try { renderSw(); } catch (e) {} changed(false); document.dispatchEvent(new Event('pb-restored')); }
   saveSt(true, d.ts);
 });
 /* ---------- institute profiles: save all look settings under a name ---------- */
