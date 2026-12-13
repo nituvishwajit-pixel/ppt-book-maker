@@ -103,7 +103,7 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
 </head>
 <body>
 <header class="top">
-  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v9.2</span></div>
+  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v9.3</span></div>
   <nav class="tabs" id="tabs">
     <button data-t="paste" class="on">1. पेस्ट</button>
     <button data-t="list">2. सवाल <i id="qcount">0</i></button>
@@ -465,7 +465,7 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
 .bk-title{text-align:center;margin-bottom:6px;padding-bottom:3px;border-bottom:2px solid currentColor}
 .bk-title h1{margin:0;font-size:var(--tsz,1.75em);line-height:1.2}
 .bk-title p{margin:2px 0 0;font-size:1.1em}
-.bsub{margin-top:.3em}.ntag{margin:.55em 0 .2em}.ntg{display:inline-block;border:1.5px solid;border-radius:1.2mm;padding:.05em .7em;font-weight:700;font-size:.95em;background:#fff}.ntb{display:flex;width:100%;box-sizing:border-box;align-items:center;gap:2.4mm;color:#fff;border-radius:1.6mm;padding:1mm 2.6mm 1mm 1.2mm;font-weight:700;font-size:1.06em;line-height:1.35;box-shadow:0 .5mm 1mm rgba(0,0,0,.22);background-image:linear-gradient(90deg,rgba(0,0,0,.12),rgba(255,255,255,.12))!important}.ntn{background:#fff;border-radius:1mm;padding:.05em .55em;font-size:.86em;white-space:nowrap;letter-spacing:.3px}.ntt{flex:1}
+.bsub{margin-top:.3em}.ntag{margin:.55em 0 .2em}.ntg{display:inline-block;border:1.5px solid;border-radius:1.2mm;padding:.05em .7em;font-weight:700;font-size:.95em;background:#fff}.ntb{display:flex;flex-direction:column;width:100%;box-sizing:border-box;align-items:center;text-align:center;gap:.8mm;color:#fff;border-radius:1.6mm;padding:1.2mm 2.5mm 1.4mm;font-weight:700;font-size:1.06em;line-height:1.35;box-shadow:0 .5mm 1mm rgba(0,0,0,.22);background-image:linear-gradient(90deg,rgba(0,0,0,.12),rgba(255,255,255,.12))!important}.ntn{background:#fff;border-radius:1mm;padding:.05em .55em;font-size:.86em;white-space:nowrap;letter-spacing:.3px}.ntt{display:inline-block;white-space:nowrap;max-width:none}
 .bk-title.banner{border:2px solid #111;padding:2.5mm 3mm 3mm;margin:1.2mm 1.2mm 4mm;outline:1.5px solid #111;outline-offset:1mm}
 .bk-title.banner p{font-weight:700;font-size:1.3em}
 .bk-cols{column-gap:8mm;column-fill:balance}
@@ -588,7 +588,7 @@ body.edmode .edbar.help .edhint{display:block}
   <div class="card">
     <h2>बुक प्रीव्यू</h2>
     <div class="edbar" id="edbar">
-      <div class="edhead"><button class="btn sm" id="edToggle" style="background:#0f3d2e">✏️ बुक में एडिट करें</button><span class="edst" id="edSt"></span><button class="btn sm" id="edPDF" style="background:#b3261e;display:none">PDF ⬇</button><button class="btn sm" id="edHelp" style="background:#fff;color:#0f3d2e;border:1.5px solid #cfe3d8;display:none">❔ मदद</button><button class="btn sm warn" id="edReset" style="display:none">⟲ एडिट हटाकर दोबारा बनाएँ</button></div>
+      <div class="edhead"><button class="btn sm" id="edToggle" style="background:#0f3d2e">✏️ बुक में एडिट करें</button><button class="btn sm" id="tagAddBk" style="background:#222" title="किसी भी सवाल के ऊपर वैसी ही काली/रंगीन टाइप-हेडिंग">🏷️ टाइप-हेडिंग जोड़ें</button><span class="edst" id="edSt"></span><button class="btn sm" id="edPDF" style="background:#b3261e;display:none">PDF ⬇</button><button class="btn sm" id="edHelp" style="background:#fff;color:#0f3d2e;border:1.5px solid #cfe3d8;display:none">❔ मदद</button><button class="btn sm warn" id="edReset" style="display:none">⟲ एडिट हटाकर दोबारा बनाएँ</button></div>
       <div class="edtools" id="edtools">
         <button data-ed="bold" title="बोल्ड"><b>B</b></button>
         <button data-ed="italic" title="इटैलिक"><i>I</i></button>
@@ -24124,6 +24124,15 @@ async function makePDF() {
 /* ---------- PDF without print (pages drawn as images) ---------- */
 // exam / year lines in the book: always one line, shrink the letters if the line is too long
 function fitEx(root) {
+  (root || document).querySelectorAll('.pc .ntt, .pgbox .ntt').forEach(x => {
+    if (x.dataset.fit) { x.style.fontSize = ''; delete x.dataset.fit; }
+    const c = x.parentElement; if (!c) return;
+    for (let k = 0; k < 4; k++) {
+      const cs = getComputedStyle(c), a = c.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0), w = x.offsetWidth;
+      if (a <= 0 || w <= a + 0.5) break;
+      x.style.fontSize = Math.max(5, parseFloat(getComputedStyle(x).fontSize) * a / w * 0.98) + 'px'; x.dataset.fit = '1';
+    }
+  });
   (root || document).querySelectorAll('.pc .bex, .pgbox .bex').forEach(x => {
     if (x.dataset.fit) { x.style.fontSize = ''; delete x.dataset.fit; }
     let c = x.parentElement; while (c && /^inline/.test(getComputedStyle(c).display)) c = c.parentElement;
@@ -24545,6 +24554,7 @@ function qCard(q, i) {
       ${q.kind === 'li' ? `<input data-f="prefix" value="${esc(q.prefix)}" style="width:56px;padding:6px">` : ''}
       <button data-a="up" title="ऊपर">↑</button><button data-a="down" title="नीचे">↓</button><button data-a="del" title="हटाएँ" style="color:#b3261e">✕</button></div>
     <textarea data-f="text" rows="2">${esc(q.text)}</textarea>
+    ${q.kind === 'tag' ? `<div class="qfoot"><button class="btn alt sm" data-a="tcopy" title="यह टाइप-हेडिंग कॉपी करें, फिर किसी सवाल पर '🏷️ ऊपर टाइप-हेडिंग' दबाकर पेस्ट करें">📋 कॉपी</button><button class="btn alt sm" data-a="tdup" title="ठीक नीचे इसी जैसी नई टाइप-हेडिंग">⧉ नीचे इसकी कॉपी</button></div>` : ''}
     <div class="qfoot"><span class="btn alt sm file">${q.img ? 'फ़ोटो बदलें' : '+ फ़ोटो'}<input type="file" accept="image/*" data-f="img"></span>
       ${q.img ? `<img src="${q.img.d}" alt=""><button class="btn warn sm" data-a="idel">फ़ोटो हटाएँ</button>` : ''}</div></div>`;
   return `<div class="q" data-i="${i}">
@@ -24554,7 +24564,7 @@ function qCard(q, i) {
     ${q.opts.map((o, j) => `<div class="op"><input data-f="ol" data-j="${j}" value="${esc(o.label)}" placeholder="(A)"><input data-f="ot" data-j="${j}" value="${esc(o.text)}" placeholder="ऑप्शन"><button data-a="odel" data-j="${j}" title="ऑप्शन हटाएँ">✕</button></div>`).join('')}
     ${q.subs ? `<label class="f" style="margin:6px 0 2px">उप-प्रश्न (हर एक की अलग स्लाइड बनती है)</label><textarea data-f="subs" rows="8">${esc(subsText(q))}</textarea>` : ''}
     ${q.extra.length ? `<textarea data-f="extra" rows="1" placeholder="उत्तर / नोट">${esc(q.extra.map(x => x.t).join('\n'))}</textarea>` : ''}
-    <div class="qfoot"><button class="btn alt sm" data-a="oadd">+ ऑप्शन</button>
+    <div class="qfoot"><button class="btn alt sm" data-a="tadd" title="इस सवाल के ठीक ऊपर टाइप वाली रंगीन हेडिंग (जैसे Type 2 समद्विबाहु त्रिभुज)">🏷️ ऊपर टाइप-हेडिंग</button><button class="btn alt sm" data-a="oadd">+ ऑप्शन</button>
       ${q.extra.length ? '' : '<button class="btn alt sm" data-a="xadd">+ नोट</button>'}
       <span class="btn alt sm file">${q.img ? 'फ़ोटो बदलें' : '+ फ़ोटो'}<input type="file" accept="image/*" data-f="img"></span>
       ${q.img ? `<img src="${q.img.d}" alt=""><button class="btn warn sm" data-a="idel">फ़ोटो हटाएँ</button>` : ''}</div>
@@ -24600,9 +24610,27 @@ function autoH(t) { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 
     if (a === 'odel') q.opts.splice(+b.dataset.j, 1);
     if (a === 'xadd') q.extra.push({ t: ' ', ans: false });
     if (a === 'idel') q.img = null;
+    if (a === 'tcopy') { TAGCLIP = q.text; try { navigator.clipboard.writeText(q.text); } catch (er) {} toast('कॉपी हो गई — अब किसी सवाल पर "🏷️ ऊपर टाइप-हेडिंग" दबाएँ'); return; }
+    if (a === 'tdup') { const t = prompt('नई टाइप-हेडिंग (जैसे: Type 2 समद्विबाहु त्रिभुज (Isosceles Triangle))', nextType(q.text)); if (!t || !t.trim()) return; Q.splice(i + 1, 0, tagItem(t.trim())); }
+    if (a === 'tadd') { if (!addTypeAt(i)) return; }
     changed(true);
   });
 });
+let TAGCLIP = '';
+$('#tagAddBk') && ($('#tagAddBk').onclick = () => {
+  const nums = Q.map((q, i) => q.kind ? -1 : i).filter(i => i >= 0); if (!nums.length) return toast('पहले सवाल पेस्ट करें');
+  const v = prompt('किस सवाल के ऊपर टाइप-हेडिंग चाहिए? सवाल नंबर लिखें (1 से ' + nums.length + ')', ''); if (v == null) return;
+  const n = parseInt(String(v).replace(/[०-९]/g, c => '०१२३४५६७८९'.indexOf(c)), 10); if (!(n >= 1 && n <= nums.length)) return toast('सही सवाल नंबर लिखें');
+  if (addTypeAt(nums[n - 1])) { changed(true); setTimeout(() => { if (!ED.edited) applyBook(true); }, 60); }
+});
+// next type text: "Type 1 समबाहु" → "Type 2 " (title left for the teacher to write)
+function nextType(t) { const p = typeParts(t || 'Type 0'); if (!p.n) return 'Type 1 '; return p.n.replace(/([0-9०-९]+)(?!.*[0-9०-९])/, d => String(+d.replace(/[०-९]/g, c => '०१२३४५६७८९'.indexOf(c)) + 1)) + ' '; }
+function addTypeAt(i) {
+  let prev = TAGCLIP; if (!prev) for (let k = i - 1; k >= 0; k--) if (Q[k].kind === 'tag') { prev = Q[k].text; break; }
+  const t = prompt('टाइप-हेडिंग लिखें (जैसे: Type 2 समद्विबाहु त्रिभुज (Isosceles Triangle))', TAGCLIP ? TAGCLIP : nextType(prev)); if (!t || !t.trim()) return false;
+  if (i > 0 && Q[i - 1].kind === 'tag') Q[i - 1].text = t.trim(); else Q.splice(i, 0, tagItem(t.trim()));
+  TAGCLIP = ''; toast('टाइप-हेडिंग जुड़ गई'); return true;
+}
 $('#addQ').onclick = () => { if (S.mode === 'notes') { Q.push({ id: uid++, kind: 'p', prefix: '', text: '', opts: [], extra: [], img: null }); changed(true); setTimeout(() => window.scrollTo(0, document.body.scrollHeight), 50); return; } Q.push({ id: uid++, prefix: (Q.length + 1) + '.', text: '', opts: [{ label: '', text: '' }, { label: '', text: '' }, { label: '', text: '' }, { label: '', text: '' }], extra: [], img: null }); changed(true); setTimeout(() => window.scrollTo(0, document.body.scrollHeight), 50); };
 $('#clrQ').onclick = e => { if (!e.target.dataset.sure) { e.target.dataset.sure = 1; e.target.textContent = 'पक्का? फिर दबाएँ'; return; } Q = []; e.target.dataset.sure = ''; e.target.textContent = 'सब हटाएँ'; changed(true); };
 
