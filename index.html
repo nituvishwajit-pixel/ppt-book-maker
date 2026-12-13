@@ -103,7 +103,7 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
 </head>
 <body>
 <header class="top">
-  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v8.4</span></div>
+  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v8.5</span></div>
   <nav class="tabs" id="tabs">
     <button data-t="paste" class="on">1. पेस्ट</button>
     <button data-t="list">2. सवाल <i id="qcount">0</i></button>
@@ -269,6 +269,8 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
   <div class="card" style="border:2px solid #0f3d2e">
     <h2>🧩 तैयार टेम्पलेट</h2>
     <p class="hint" style="margin-top:0">किसी डिज़ाइन पर क्लिक करें, पूरी PPT उसी तरह बन जाएगी। आपका लिखा (हेडर, नाम) नहीं हटता, सिर्फ़ खाली जगह में नमूना भरता है। उसके बाद नीचे से कोई भी रंग या लिखा बदलें, और पसंद आए तो 🏫 इंस्टीट्यूट की सेटिंग में सेव कर लें।</p>
+    <div class="row" style="margin-top:0;align-items:center"><button class="btn sm saveStyle" style="background:#1b5e20">💾 यह PPT स्टाइल सेव करें</button><span class="saveSt hint" style="margin:0"></span></div>
+    <p class="hint" style="margin-top:2px">सेव करने के बाद नए सवाल पेस्ट करें — PPT इसी रंग-रूप में बनेगी। रिफ़्रेश या दोबारा खोलने पर भी यही रहेगा।</p>
     <div id="tplGrid" class="tplgrid"></div>
     <details class="tplmore" id="tplMore" open><summary>✏️ इस टेम्पलेट की चीज़ें बदलें</summary>
       <div class="tfg" data-tf="hd">
@@ -22364,7 +22366,22 @@ if ((S.cv || 0) < 5) { S.exPlace = 'afterQ'; S.exOff = null; }
 if ((S.cv || 0) < 3) { if (!S.bookOptFg) S.bookOptFg = '#1a3c8f'; if (!S.bookExamFg) S.bookExamFg = '#00796b'; }
 S.cv = 5;
 let saveT;
-function save() { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify({ S, Q })); } catch (e) { try { localStorage.setItem(KEY, JSON.stringify({ S: Object.assign({}, S, { bgImg: null }), Q: Q.map(q => Object.assign({}, q, { img: null })) })); toast && toast('फ़ोटो बहुत बड़ी हैं — ब्राउज़र में सेव नहीं हो पाईं (डाउनलोड पर कोई असर नहीं)'); } catch (e2) {} } }, 400); }
+const IDB = (() => { let dbp; const open = () => dbp || (dbp = new Promise((res, rej) => { try { const r = indexedDB.open('pptbook', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } }));
+  return { get: k => open().then(db => new Promise(res => { const t = db.transaction('kv').objectStore('kv').get(k); t.onsuccess = () => res(t.result); t.onerror = () => res(null); })).catch(() => null),
+    set: (k, v) => open().then(db => new Promise(res => { const tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').put(v, k); tx.oncomplete = () => res(true); tx.onerror = () => res(false); tx.onabort = () => res(false); })).catch(() => false) }; })();
+function saveSt(ok, ts) { const t = new Date(ts || Date.now()), hm = t.getHours() + ':' + String(t.getMinutes()).padStart(2, '0'); document.querySelectorAll('.saveSt').forEach(x => { x.textContent = ok ? `✔ सेव है (${hm})` : '⚠ सेव नहीं हो पाया'; x.style.color = ok ? '#1b5e20' : '#b71c1c'; }); }
+function save(now) {
+  clearTimeout(saveT);
+  const go = () => {
+    const ts = Date.now(); let ok = true;
+    try { localStorage.setItem(KEY, JSON.stringify({ S, Q, ts })); } catch (e) { ok = false; try { localStorage.setItem(KEY, JSON.stringify({ S: Object.assign({}, S, { bgImg: null }), Q: Q.map(q => Object.assign({}, q, { img: null })), ts: 0 })); } catch (e2) {} }
+    let snap; try { snap = JSON.parse(JSON.stringify({ S, Q, ts })); } catch (e) { snap = null; }
+    if (snap) IDB.set(KEY, snap).then(r => saveSt(r || ok, ts)); else saveSt(ok, ts);
+  };
+  if (now) go(); else saveT = setTimeout(go, 400);
+}
+addEventListener('pagehide', () => save(true));
+document.addEventListener('visibilitychange', () => { if (document.hidden) save(true); });
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const hex = c => String(c || '#000000').replace('#', '').toUpperCase();
 const hasDeva = t => /[ऀ-ॿ]/.test(t);
@@ -24670,6 +24687,7 @@ function tfShow() {
   $$('#tplMore .tfg').forEach(g => g.classList.toggle('off', !!T && !all && !(T.f || []).includes(g.dataset.tf)));
 }
 $('#tfAll').onchange = tfShow;
+document.addEventListener('click', e => { if (!e.target.closest('.saveStyle')) return; save(true); $('#profSave').click(); });
 $('#exPurple').onclick = () => { Object.assign(S, { exStyle: 'badge', exBg: '#5b0f8a', examFg: '#ffffff', bookExStyle: 'badge', bookExBg: '#5b0f8a', bookExamFg: '#ffffff' }); Q.forEach(q => delete q.ec); save(); syncInputs(); try { renderSw(); } catch (e) {} changed(false); toast('बैंगनी बैज लग गया — "कहाँ आए" से सवाल के नीचे या सबसे नीचे चुनें'); };
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-nud]'); if (!b) return;
@@ -24934,11 +24952,19 @@ if (S.logo) { if (!S.hiL) S.hiL = S.logo; delete S.logo; }
 S.ansPos = 'with';
 if (S.kruti) { S.offHi = S.wordHi = 'Kruti Dev 010'; } delete S.kruti;
 syncInputs(); renderImgPickers(); renderQs(); dockFor();
+IDB.get(KEY).then(d => {
+  if (!d || !d.S) return; let lts = 0; try { lts = (JSON.parse(localStorage.getItem(KEY) || '{}').ts) || 0; } catch (e) {}
+  if ((d.ts || 0) > lts) { S = Object.assign({}, DEF, d.S); Q = d.Q || []; syncInputs(); renderImgPickers(); renderQs(); try { renderSw(); } catch (e) {} changed(false); document.dispatchEvent(new Event('pb-restored')); }
+  saveSt(true, d.ts);
+});
 /* ---------- institute profiles: save all look settings under a name ---------- */
 (() => {
   const PK = KEY + '_profiles', SKIP = ['title', 'subtitle', 'titleAuto', 'pv', 'cv', 'scope', 'prof'];
-  const load = () => { try { return JSON.parse(localStorage.getItem(PK) || '{}') || {}; } catch (e) { return {}; } };
-  const store = P => { try { localStorage.setItem(PK, JSON.stringify(P)); return true; } catch (e) { toast('सेव नहीं हो पाया: लोगो/फ़ोटो बहुत बड़ी हैं। छोटी फ़ोटो लगाकर फिर से सेव करें।'); return false; } };
+  let PC = null;
+  const load = () => { if (PC) return PC; try { PC = JSON.parse(localStorage.getItem(PK) || '{}') || {}; } catch (e) { PC = {}; } return PC; };
+  const store = P => { PC = P; IDB.set(PK, JSON.parse(JSON.stringify(P))); try { localStorage.setItem(PK, JSON.stringify(P)); } catch (e) {} return true; };
+  IDB.get(PK).then(v => { if (v && Object.keys(v).length >= Object.keys(load()).length) { PC = v; fill(); } });
+  document.addEventListener('pb-restored', () => fill());
   const pick = () => { const o = {}; Object.keys(S).forEach(k => { if (!SKIP.includes(k)) o[k] = S[k]; }); return JSON.parse(JSON.stringify(o)); };
   function fill() {
     const P = load(), names = Object.keys(P).sort();
@@ -24960,7 +24986,7 @@ syncInputs(); renderImgPickers(); renderQs(); dockFor();
     if (store(P)) { S.prof = name; save(); fill(); toast(`"${name}" सेव हो गया — अब हर बार यही चुनें`); }
   }
   $('#profSel').onchange = e => { const n = e.target.value; if (n) use(n); else { S.prof = ''; save(); fill(); } };
-  $('#profSave').onclick = () => { const P = load(); if (S.prof && P[S.prof]) saveAs(S.prof); else saveAs(prompt('इंस्टीट्यूट / सेटिंग का नाम लिखें (जैसे: Buxar Coaching):', '')); };
+  $('#profSave').onclick = () => { const P = load(); if (S.prof && P[S.prof]) saveAs(S.prof); else saveAs(prompt('इस सेटिंग का नाम लिखें (जैसे: अपनी कोचिंग का नाम):', 'मेरा PPT स्टाइल')); };
   $('#profNew').onclick = () => saveAs(prompt('नए इंस्टीट्यूट का नाम लिखें। अभी जो सेटिंग लगी है वो इस नाम से सेव होगी:', ''));
   $('#profDel').onclick = () => { const P = load(); if (!S.prof || !P[S.prof]) return; if (!confirm(`"${S.prof}" की सेव सेटिंग हटा दें? (अभी लगी सेटिंग नहीं बदलेगी)`)) return; delete P[S.prof]; store(P); S.prof = ''; save(); fill(); };
   $('#profOut').onclick = () => { const P = load(); if (!S.prof || !P[S.prof]) return; const blob = new Blob([JSON.stringify({ app: 'ppt-book-maker', name: S.prof, settings: P[S.prof] })], { type: 'application/json' }); saveBlob(blob, S.prof.replace(/[^\wऀ-ॿ -]+/g, '').trim() + ' सेटिंग.json'); };
