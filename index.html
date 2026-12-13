@@ -103,7 +103,7 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
 </head>
 <body>
 <header class="top">
-  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v8.3</span></div>
+  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v8.4</span></div>
   <nav class="tabs" id="tabs">
     <button data-t="paste" class="on">1. पेस्ट</button>
     <button data-t="list">2. सवाल <i id="qcount">0</i></button>
@@ -316,8 +316,8 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
       <div class="row" style="margin-top:4px"><button class="btn alt sm" id="exPurple">💜 बैंगनी बैज (सफ़ेद अक्षर) एक क्लिक में</button></div>
       <label class="f">कहाँ आए</label>
       <div class="chips" data-chip="exPlace"><button data-v="afterQ">सवाल के ठीक नीचे (ऑप्शन के ऊपर)</button><button data-v="end">ऑप्शन के बाद (सबसे नीचे)</button></div>
-      <div class="tfrow"><div class="chips" data-chip="exPos" style="margin:0"><button data-v="left">बाएँ</button><button data-v="center">बीच में</button><button data-v="right">दाएँ</button></div><span class="nud"><button data-nud="ex" data-a="lf" title="बाएँ खिसकाएँ">←</button><button data-nud="ex" data-a="rt" title="दाएँ खिसकाएँ">→</button><button data-nud="ex" data-a="up">↑</button><button data-nud="ex" data-a="dn">↓</button><button data-nud="ex" data-a="rs" title="अपनी जगह पर">↺</button></span></div>
-      <p class="hint" style="margin-top:2px">एग्ज़ाम वाली पट्टी को स्लाइड पर पकड़कर भी कहीं भी खिसका सकते हैं (सारी स्लाइड पर एक जैसी जगह)।</p>
+      <div class="tfrow"><div class="chips" data-chip="exPos" style="margin:0"><button data-v="left">बाएँ</button><button data-v="center">बीच में</button><button data-v="right">दाएँ</button></div><span class="nud"><button data-nud="ex" data-a="lf" title="बाएँ खिसकाएँ">←</button><button data-nud="ex" data-a="rt" title="दाएँ खिसकाएँ">→</button><button data-nud="ex" data-a="up">↑</button><button data-nud="ex" data-a="dn">↓</button><button data-nud="ex" data-a="rs" title="इस सवाल में अपनी जगह पर">↺</button><button data-nud="ex" data-a="all" title="सारे सवालों में अपनी जगह पर">↺ सब</button></span></div>
+      <p class="hint" style="margin-top:2px">← → ↑ ↓ और स्लाइड पर पकड़कर खिसकाना <b>सिर्फ़ उसी सवाल</b> पर लगता है जो अभी स्लाइड पर खुला है। बाकी सवालों में यह अपने-आप सवाल के ठीक नीचे रहती है।</p>
       </div>
       <div class="tfg" data-tf="foot">
       <label class="ck"><input type="checkbox" data-k="pptFootOff"> PPT में नीचे की पट्टी (फ़ुटर) बिल्कुल नहीं</label>
@@ -22353,15 +22353,16 @@ const DEF = Object.assign({
   mode: 'q', numStyle: 'num', optStyle: 'asis', showAns: true, bold: true, slash: 'remove', area: { x: 0, y: 0, w: 100, h: 100 }, qAlign: 'left', vAlign: 'top',
   size: '16:9', theme: 'board', bgImg: null, bgOp: 100, optLayout: 'auto', fontMode: 'auto', fontPt: 28, optBoxOn: '1',
   offHi: 'Nirmala UI', offEn: 'Arial', kruti: false, titleSlide: true, slideNo: true,
-  paper: 'A4', cols: '2', bookFont: 'Martel', bookPt: 11, bookOpt: 'auto', bookHead: '#b3261e', colRule: true, biOrder: 'asis', examFg: '', optAll: false, bookOptFg: '#1a3c8f', bookExamFg: '#00796b', bookQFg: '', cv: 4, qKeep: false, hiFg: '', enFg: '', bookHiFg: '', bookEnFg: '', exStyle: 'plain', exBg: '#ffe14d', bookExStyle: 'plain', bookExBg: '#ffe14d', titleStyle: 'line', titleBg: '#1a237e', stripBox: false, exPos: 'right', enBox: '', topic: '', topicBg: '#d62828', topicFg: '#ffffff', tPhoto: null, showPhoto: true, useSub2: true, useTopic: true, tRing: '#ffd400', sub2: '', sub2Bg: '#ffd400', sub2Fg: '#0b1f4d', hdLines: false, hdLineC: '#ffffff', tpl: '', exPlace: 'end', exOff: null, hLTs: 100, hCTs: 100, hRTs: 100, hLDy: 0, hCDy: 0, hRDy: 0, hpSize: 78, hpDy: 0, bookFootOff: false, pptFootOff: false, qCard: '', frameOn: false, frameC: '#0d1b5e', hdRule: '', trSub: '', photoInHead: false, wordHi: 'Nirmala UI', wordEn: 'Times New Roman'
+  paper: 'A4', cols: '2', bookFont: 'Martel', bookPt: 11, bookOpt: 'auto', bookHead: '#b3261e', colRule: true, biOrder: 'asis', examFg: '', optAll: false, bookOptFg: '#1a3c8f', bookExamFg: '#00796b', bookQFg: '', cv: 5, qKeep: false, hiFg: '', enFg: '', bookHiFg: '', bookEnFg: '', exStyle: 'plain', exBg: '#ffe14d', bookExStyle: 'plain', bookExBg: '#ffe14d', titleStyle: 'line', titleBg: '#1a237e', stripBox: false, exPos: 'right', enBox: '', topic: '', topicBg: '#d62828', topicFg: '#ffffff', tPhoto: null, showPhoto: true, useSub2: true, useTopic: true, tRing: '#ffd400', sub2: '', sub2Bg: '#ffd400', sub2Fg: '#0b1f4d', hdLines: false, hdLineC: '#ffffff', tpl: '', exPlace: 'afterQ', exOff: null, hLTs: 100, hCTs: 100, hRTs: 100, hLDy: 0, hCDy: 0, hRDy: 0, hpSize: 78, hpDy: 0, bookFootOff: false, pptFootOff: false, qCard: '', frameOn: false, frameC: '#0d1b5e', hdRule: '', trSub: '', photoInHead: false, wordHi: 'Nirmala UI', wordEn: 'Times New Roman'
 }, THEMES.board);
 delete DEF.n;
 let S = Object.assign({}, DEF), Q = [], pv = 0, uid = 1;
 try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d) { S = Object.assign({}, DEF, d.S || {}); Q = d.Q || []; } } catch (e) {}
 Q.forEach(q => { q.id = uid++; });
 if ((S.cv || 0) < 4) { if (S.numStyle === 'asis') S.numStyle = 'num'; }
+if ((S.cv || 0) < 5) { S.exPlace = 'afterQ'; S.exOff = null; }
 if ((S.cv || 0) < 3) { if (!S.bookOptFg) S.bookOptFg = '#1a3c8f'; if (!S.bookExamFg) S.bookExamFg = '#00796b'; }
-S.cv = 4;
+S.cv = 5;
 let saveT;
 function save() { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify({ S, Q })); } catch (e) { try { localStorage.setItem(KEY, JSON.stringify({ S: Object.assign({}, S, { bgImg: null }), Q: Q.map(q => Object.assign({}, q, { img: null })) })); toast && toast('फ़ोटो बहुत बड़ी हैं — ब्राउज़र में सेव नहीं हो पाईं (डाउनलोड पर कोई असर नहीं)'); } catch (e2) {} } }, 400); }
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -22907,7 +22908,7 @@ function slideEls(q, i, sn, noAns) {
   }
   const lab = qLabel(q, i), opts = qOpts(q), img = q.img; let ex = qExtra(q, !noAns), qT = qText(q);
   const tags = [], prevQ = Q[i - 1], tagT = prevQ && prevQ === Q[i - 1] && prevQ.kind === 'tag' && Q[i] === q ? fmt(prevQ.text) : '';
-  if (['pill', 'box', 'badge'].includes(S.exStyle)) { const pick = t => examSegs(t).map(g => { if (g.ex) { tags.push(g.t.trim()); return ''; } return g.t; }).join('').replace(/\n{2,}/g, '\n').replace(/^\n+|\n+$/g, ''); qT = pick(qT); ex = ex ? pick(ex) : ex; }
+  if (['pill', 'box', 'badge'].includes(S.exStyle) || S.exPlace === 'afterQ') { const pick = t => examSegs(t).map(g => { if (g.ex) { tags.push(g.t.trim()); return ''; } return g.t; }).join('').replace(/\n{2,}/g, '\n').replace(/^\n+|\n+$/g, ''); qT = pick(qT); ex = ex ? pick(ex) : ex; }
   const allRuns = qRunsOf(qT, { b: S.bold, c: S.qFg }, q.ec || S.examFg, S.hiFg, S.enFg);
   const labRun = lab ? { t: lab + ' ', b: true, c: S.qNum, _k: '' } : null;
   let QB = [{ runs: labRun ? [labRun, ...allRuns] : allRuns, box: false }];
@@ -22966,11 +22967,11 @@ function slideEls(q, i, sn, noAns) {
   if (L.ih) { y += L.gap; E.push({ k: 'img', src: img.d, x: bx + (tw0 - L.iwd) / 2, y, w: L.iwd, h: L.ih }); y += L.ih; }
   const putTags = () => {
     if (!tags.length) return;
-    y += L.gap * 0.7;
-    const [W_, H_] = SIZES[S.size] || SIZES['16:9'], ox = S.exOff ? W_ * S.exOff.dx / 100 : 0, oy = S.exOff ? H_ * S.exOff.dy / 100 : 0, badge = S.exStyle === 'badge';
+    y += L.gap * (S.exPlace === 'afterQ' ? 0.4 : 0.7);
+    const [W_, H_] = SIZES[S.size] || SIZES['16:9'], O = q.exOff, ox = O ? W_ * O.dx / 100 : 0, oy = O ? H_ * O.dy / 100 : 0, badge = S.exStyle === 'badge', st = S.exStyle;
     tags.forEach(t => {
-      const padW = badge ? 1.1 : 0.45, need = tw(t, L.xp, true) * 1.15 / 72 + padW, xp2 = need > tw0 ? Math.max(7, L.xp * (tw0 - padW) / (need - padW)) : L.xp, h = L.xp * (badge ? 1.95 : 1.75) / 72, w = Math.min(tw0, tw(t, xp2, true) * 1.15 / 72 + padW), x = (S.exPos === 'center' ? bx + (tw0 - w) / 2 : S.exPos === 'left' ? bx : bx + tw0 - w) + ox;
-      E.push({ k: 'text', x, y: y + oy, w, h, runs: [{ t, b: true, c: q.ec || S.examFg || '#111111' }], pt: xp2, al: 'center', va: 'middle', fill: S.exStyle === 'box' ? null : S.exBg, pill: S.exStyle === 'pill', round: badge, rr: badge ? h * 0.28 : 0, shadow: badge, line: S.exStyle === 'box' ? (q.ec || S.examFg || '#111111') : null, lw: 1.25, g: 'ex' });
+      const padW = badge ? 1.1 : st === 'plain' ? 0.15 : 0.45, need = tw(t, L.xp, true) * 1.15 / 72 + padW, xp2 = need > tw0 ? Math.max(7, L.xp * (tw0 - padW) / (need - padW)) : L.xp, h = L.xp * (badge ? 1.95 : 1.75) / 72, w = Math.min(tw0, tw(t, xp2, true) * 1.15 / 72 + padW), x = (S.exPos === 'center' ? bx + (tw0 - w) / 2 : S.exPos === 'left' ? bx : bx + tw0 - w) + ox;
+      E.push({ k: 'text', x, y: y + oy, w, h, runs: [{ t, b: true, c: q.ec || S.examFg || '#111111' }], pt: xp2, al: 'center', va: 'middle', fill: st === 'box' || st === 'plain' ? null : S.exBg, pill: st === 'pill', round: badge || st === 'hl', rr: badge ? h * 0.28 : st === 'hl' ? 0.04 : 0, shadow: badge, line: st === 'box' ? (q.ec || S.examFg || '#111111') : null, lw: 1.25, g: 'ex' });
       y += h + 0.07;
     });
     y -= 0.07;
@@ -23038,7 +23039,7 @@ function drawPreview() {
     html += `<div class="area" id="areaBox" style="left:${(B.x + B.w * A.x / 100) * s}px;top:${(B.y + B.h * A.y / 100) * s}px;width:${B.w * A.w / 100 * s}px;height:${B.h * A.h / 100 * s}px"><i></i></div>`;
   }
   pvBands = E.bands || null;
-  E.forEach(e => { if (!e.g) return; html += `<div class="simgbox gbox" data-g="${e.g}" data-x="${e.x}" data-y="${e.y}" data-w="${e.w}" title="खींचकर कहीं भी रखें" style="left:${e.x * s}px;top:${e.y * s}px;width:${e.w * s}px;height:${e.h * s}px"><b title="छिपाएँ">✕</b>${e.g === 'tp' ? '<i title="खींचकर छोटा-बड़ा करें"></i>' : ''}<u class="grst" title="पहले वाली जगह पर">↺</u></div>`; });
+  E.forEach(e => { if (!e.g) return; html += `<div class="simgbox gbox" data-g="${e.g}" data-x="${e.x}" data-y="${e.y}" data-w="${e.w}" title="${e.g === 'ex' ? 'खींचकर सिर्फ़ इस सवाल में खिसकाएँ' : 'खींचकर कहीं भी रखें'}" style="left:${e.x * s}px;top:${e.y * s}px;width:${e.w * s}px;height:${e.h * s}px">${e.g === 'ex' ? '' : '<b title="छिपाएँ">✕</b>'}${e.g === 'tp' ? '<i title="खींचकर छोटा-बड़ा करें"></i>' : ''}<u class="grst" title="पहले वाली जगह पर">↺</u></div>`; });
   E.forEach(e => { if (e.simg == null) return; html += `<div class="simgbox" data-j="${e.simg}" title="खींचकर कहीं भी रखें" style="left:${e.x * s}px;top:${e.y * s}px;width:${e.w * s}px;height:${e.h * s}px"><b title="यह फ़ोटो हटाएँ">✕</b><i title="खींचकर छोटा-बड़ा करें"></i></div>`; });
   if (E.bands) for (const pre of ['hd', 'ft']) {
     const bd = E.bands[pre]; if (!bd) continue;
@@ -23075,10 +23076,10 @@ function drawPreview() {
     if (gb) {
       e.preventDefault();
       const g = gb.dataset.g, key = { tp: 'tpPos', topic: 'topicPos', sub2: 'sub2Pos', ex: 'exOff' }[g];
-      if (e.target.tagName === 'B' && g === 'ex') { S.exStyle = 'plain'; syncInputs(); changed(false); return; }
+      if (g === 'ex') { const cq = curQ(); if (e.target.classList.contains('grst')) { if (cq) delete cq.exOff; changed(false); return; } if (e.target.tagName === 'B') return; }
       if (e.target.tagName === 'B') { if (g === 'tp') S.showPhoto = false; else if (g === 'topic') S.useTopic = false; else S.useSub2 = false; syncInputs(); changed(false); toast('छिप गया — "✏️ टेम्पलेट की चीज़ें बदलें" में "दिखाएँ" से वापस लाएँ'); return; }
       if (e.target.classList.contains('grst')) { delete S[key]; changed(false); return; }
-      drag = { mode: e.target.tagName === 'I' ? 'gsize' : 'gmove', g, key, sx: e.clientX, sy: e.clientY, ex: +gb.dataset.x, ey: +gb.dataset.y, ew: +gb.dataset.w, o0: Object.assign({ dx: 0, dy: 0 }, S.exOff || {}) };
+      drag = { mode: e.target.tagName === 'I' ? 'gsize' : 'gmove', g, key, sx: e.clientX, sy: e.clientY, ex: +gb.dataset.x, ey: +gb.dataset.y, ew: +gb.dataset.w, o0: Object.assign({ dx: 0, dy: 0 }, (g === 'ex' && curQ() && curQ().exOff) || {}) };
       box.setPointerCapture(e.pointerId); return;
     }
     const sb = e.target.closest('.simgbox');
@@ -23106,7 +23107,7 @@ function drawPreview() {
     if (drag.mode === 'gmove' || drag.mode === 'gsize') {
       const [W, H] = SIZES[S.size] || SIZES['16:9'], m = Math.min(W, H), dx = (e.clientX - drag.sx) / pvScale, dy = (e.clientY - drag.sy) / pvScale;
       const P = Object.assign({}, S[drag.key] || {});
-      if (drag.g === 'ex') { S.exOff = { dx: drag.o0.dx + dx / W * 100, dy: drag.o0.dy + dy / H * 100 }; if (!raf) raf = requestAnimationFrame(() => { raf = 0; drawPreview(); }); return; }
+      if (drag.g === 'ex') { const cq = curQ(); if (cq) cq.exOff = { dx: drag.o0.dx + dx / W * 100, dy: drag.o0.dy + dy / H * 100 }; if (!raf) raf = requestAnimationFrame(() => { raf = 0; drawPreview(); }); return; }
       if (drag.mode === 'gmove') { P.x = Math.max(-5, Math.min(98, (drag.ex + dx) / W * 100)); P.y = Math.max(-5, Math.min(98, (drag.ey + dy) / H * 100)); if (drag.g === 'tp' && !P.d) P.d = drag.ew / m * 100; }
       else { P.x = drag.ex / W * 100; P.y = drag.ey / H * 100; P.d = Math.max(6, Math.min(90, (drag.ew + dx) / m * 100)); }
       S[drag.key] = P;
@@ -24673,7 +24674,7 @@ $('#exPurple').onclick = () => { Object.assign(S, { exStyle: 'badge', exBg: '#5b
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-nud]'); if (!b) return;
   const k = b.dataset.nud, a = b.dataset.a, cl = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-  if (k === 'ex') { const O = Object.assign({ dx: 0, dy: 0 }, S.exOff || {}); if (a === 'rs') S.exOff = null; else { if (a === 'lf') O.dx -= 1; if (a === 'rt') O.dx += 1; if (a === 'up') O.dy -= 1.5; if (a === 'dn') O.dy += 1.5; S.exOff = O; } }
+  if (k === 'ex') { if (a === 'all') { Q.forEach(q => delete q.exOff); toast('सारे सवालों में एग्ज़ाम वाली लाइन अपनी जगह (सवाल के नीचे) पर'); } else { const cq = curQ(); if (!cq) return toast('पहले किसी सवाल वाली स्लाइड पर जाएँ'); const O = Object.assign({ dx: 0, dy: 0 }, cq.exOff || {}); if (a === 'rs') delete cq.exOff; else { if (a === 'lf') O.dx -= 1; if (a === 'rt') O.dx += 1; if (a === 'up') O.dy -= 1.5; if (a === 'dn') O.dy += 1.5; cq.exOff = O; } } }
   else if (k === 'hd') { S.hdSize = a === 'rs' ? 100 : cl((+S.hdSize || 100) + (a === 's+' ? 8 : -8), 40, 250); }
   else if (k === 'hp') {
     if (a === 'rs') { S.hpSize = 78; S.hpDy = 0; delete S.tpPos; }
