@@ -103,7 +103,7 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
 </head>
 <body>
 <header class="top">
-  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v9.1</span></div>
+  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v9.2</span></div>
   <nav class="tabs" id="tabs">
     <button data-t="paste" class="on">1. पेस्ट</button>
     <button data-t="list">2. सवाल <i id="qcount">0</i></button>
@@ -465,7 +465,7 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
 .bk-title{text-align:center;margin-bottom:6px;padding-bottom:3px;border-bottom:2px solid currentColor}
 .bk-title h1{margin:0;font-size:var(--tsz,1.75em);line-height:1.2}
 .bk-title p{margin:2px 0 0;font-size:1.1em}
-.bsub{margin-top:.3em}.ntag{margin:.55em 0 .2em}.ntg{display:inline-block;border:1.5px solid;border-radius:1.2mm;padding:.05em .7em;font-weight:700;font-size:.95em;background:#fff}
+.bsub{margin-top:.3em}.ntag{margin:.55em 0 .2em}.ntg{display:inline-block;border:1.5px solid;border-radius:1.2mm;padding:.05em .7em;font-weight:700;font-size:.95em;background:#fff}.ntb{display:flex;width:100%;box-sizing:border-box;align-items:center;gap:2.4mm;color:#fff;border-radius:1.6mm;padding:1mm 2.6mm 1mm 1.2mm;font-weight:700;font-size:1.06em;line-height:1.35;box-shadow:0 .5mm 1mm rgba(0,0,0,.22);background-image:linear-gradient(90deg,rgba(0,0,0,.12),rgba(255,255,255,.12))!important}.ntn{background:#fff;border-radius:1mm;padding:.05em .55em;font-size:.86em;white-space:nowrap;letter-spacing:.3px}.ntt{flex:1}
 .bk-title.banner{border:2px solid #111;padding:2.5mm 3mm 3mm;margin:1.2mm 1.2mm 4mm;outline:1.5px solid #111;outline-offset:1mm}
 .bk-title.banner p{font-weight:700;font-size:1.3em}
 .bk-cols{column-gap:8mm;column-fill:balance}
@@ -22414,8 +22414,11 @@ function cleanText(raw) {
   return mathFix(raw).replace(/\r/g, '').replace(/\\([\\`*_{}\[\]()#+\-.!|>~:\/"'=])/g, '$1').replace(/[ \t]*\\[ \t]*$/gm, '').replace(/ /g, ' ').replace(/\*\*(.+?)\*\*/g, '$1').replace(/__(.+?)__/g, '$1').replace(/(^|[\s(\[])\*([^*\s][^*\n]*?)\*(?=$|[\s).,;:\]।])/gm, '$1$2')
     .replace(/^[ \t]*#{1,6}[ \t]*/gm, '').replace(/^[ \t]*([-–—_*=][ \t]*){3,}$/gm, '').replace(/`/g, '').replace(/^[ \t]*>[ \t]?/gm, '').replace(/^([ \t]*)[*\-•][ \t]+/gm, '$1• ');
 }
-const TYPE_RE = /^[\s*#_`\[(]*(?:type|टाइप|प्रकार|pattern|पैटर्न|level|लेवल)\s*[-–:.]?\s*[0-9०-९]{1,3}\s*[\])*_`:.]*\s*$/i;
-const tagItem = L => ({ id: uid++, kind: 'tag', prefix: '', text: L.replace(/[*_`#\[\]]/g, '').replace(/^\(|\)$/g, '').trim(), opts: [], extra: [], img: null });
+const TYPE_RE0 = /^[\s*#_`\[(]*(?:type|टाइप|प्रकार|pattern|पैटर्न|level|लेवल)\s*[-–:.]?\s*[0-9०-९]{1,3}\s*[\])*_`:.]*\s*$/i;
+// "Type 1 समबाहु त्रिभुज" / "Type-2: Isosceles Triangle" / "**टाइप 3 – विषमबाहु त्रिभुज**" — a type line with its own heading
+const TYPE_RE = { test: L => { L = String(L || ''); if (TYPE_RE0.test(L)) return true; const t = L.replace(/[*_`#]/g, '').trim(); return t.length <= 90 && !/[?？]\s*$/.test(t) && !/\([a-dA-D]\)|\b[a-d]\)\s/.test(t) && /^[\s\[(]*(?:type|टाइप|प्रकार|pattern|पैटर्न)\s*[-–:.]?\s*[0-9०-९]{1,3}\s*[\]):.\-–—|]*\s+\S/i.test(t); } };
+const typeParts = t => { const m = String(t || '').match(/^[\s\[(]*((?:type|टाइप|प्रकार|pattern|पैटर्न|level|लेवल)\s*[-–:.]?\s*[0-9०-९]{1,3})\s*[\]):.\-–—|]*\s*(.*)$/i); return m ? { n: m[1].trim(), t: m[2].trim() } : { n: '', t: String(t || '') }; };
+const tagItem = L => ({ id: uid++, kind: 'tag', prefix: '', text: L.replace(/[*_`#\[\]]/g, '').replace(/^\((.*)\)$/, '$1').trim(), opts: [], extra: [], img: null });
 function parse(raw) {
   const lines = cleanText(raw).split('\n');
   const qs = [], pre = []; let cur = null, lastNum = 0;
@@ -23009,7 +23012,7 @@ function slideEls(q, i, sn, noAns) {
   const AL = (q.al) || S.qAlign || 'left', VA = q.va || S.vAlign;
   if (S.qCard) E.push({ k: 'rect', x: bx - pad * 0.3, y: by - pad * 0.3, w: bw + pad * 0.6, h: bh + pad * 0.6, fill: S.qCard, round: true });
   let y = by + (VA === 'middle' ? Math.max(0, (bh - L.total) / 2) : VA === 'bottom' ? Math.max(0, bh - L.total) : 0);
-  if (tagT) { const tp = L.pt * 0.8, h = tp * 1.7 / 72, w = Math.min(qw, tw(tagT, tp, true) * 1.15 / 72 + 0.4), x = AL === 'center' ? bx + (qw - w) / 2 : AL === 'right' ? bx + qw - w : bx; E.push({ k: 'text', x, y, w, h, runs: [{ t: tagT, b: true, c: S.bg }], pt: tp, al: 'center', va: 'middle', fill: S.qNum, round: true }); y += h + L.gap * 0.6; }
+  if (tagT) { const tpp = typeParts(tagT), titled = !!(tpp.n && tpp.t), tp0 = L.pt * 0.8, h = tp0 * 1.7 / 72, need = tw(titled ? tpp.n + '   ' + tpp.t : tagT, tp0, true) * 1.15 / 72 + 0.4, tp = need > qw ? Math.max(8, tp0 * (qw - 0.4) / (need - 0.4)) : tp0, w = titled ? qw : Math.min(qw, need), x = AL === 'center' ? bx + (qw - w) / 2 : AL === 'right' ? bx + qw - w : bx; E.push({ k: 'text', x, y, w, h, runs: titled ? [{ t: tpp.n.toUpperCase() + '  |  ', b: true, c: S.bg }, { t: tpp.t, b: true, c: S.bg }] : [{ t: tagT, b: true, c: S.bg }], pt: tp, al: titled ? 'left' : 'center', va: 'middle', fill: S.qNum, round: true }); y += h + L.gap * 0.6; }
   const yTop = y;
   QB.forEach((b, bi) => {
     if (!b.box) { E.push({ k: 'text', x: bx, y, w: qw, h: b.h, runs: b.runs, pt: L.pt, al: AL, va: 'top' }); y += b.h + (bi < QB.length - 1 ? 0.06 : 0); return; }
@@ -23446,7 +23449,7 @@ function noteHTML(q, just) {
     case 'h1': return `<div class="bq nh1 keep" style="color:${c}">${t}</div>`;
     case 'h2': return `<div class="bq nh2 keep">${t}</div>`;
     case 'h3': return `<div class="bq nh3 keep" style="background:${c}">${t}</div>`;
-    case 'tag': return `<div class="bq ntag keep"><span class="ntg" style="color:${c};border-color:${c}">${t}</span></div>`;
+    case 'tag': { const tp = typeParts(q.text); if (tp.n && tp.t) return `<div class="bq ntag keep"><div class="ntb" style="background:${c}"><span class="ntn" style="color:${c}">${esc(tp.n)}</span><span class="ntt">${esc(fmt(tp.t))}</span></div></div>`; return `<div class="bq ntag keep"><span class="ntg" style="color:${c};border-color:${c}">${t}</span></div>`; }
     case 'hd': return `<div class="bq nhd keep" style="color:${c};border-color:${c}">${t}</div>`;
     case 'li': return `<div class="bq nli split"><b class="ql" style="color:${c}">${esc(q.prefix)}</b><div class="qb"><div class="st bqt"${just}>${t}</div>${im}</div></div>`;
     default: return `<div class="bq np split"><div class="qb"><div class="st bqt"${just}>${t}</div>${im}</div></div>`;
