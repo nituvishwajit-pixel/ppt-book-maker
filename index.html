@@ -103,7 +103,7 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
 </head>
 <body>
 <header class="top">
-  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v8.6</span></div>
+  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v8.7</span></div>
   <nav class="tabs" id="tabs">
     <button data-t="paste" class="on">1. पेस्ट</button>
     <button data-t="list">2. सवाल <i id="qcount">0</i></button>
@@ -352,7 +352,7 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
     <p class="hint">ऊपर-नीचे की पट्टी में दिख रहे <b>सफ़ेद डंडे</b> खींचकर बाएँ / बीच / दाएँ हिस्से छोटे-बड़े करें, और पट्टी के किनारे वाली <b>सफ़ेद पट्टी (गोल बटन)</b> खींचकर पट्टी मोटी-पतली करें। एक बार करने पर सारी स्लाइड, बुक और Word में लागू।</p>
     <p class="hint">या स्लाइड पर बने <b>डैश वाले बॉक्स</b> को उँगली से खिसकाएँ, और नीचे-दाएँ कोने के गोले से छोटा-बड़ा करें। जो जगह सेट करेंगे, हर सवाल वहीं आएगा।</p>
     <div class="g2">
-      <div><label class="f">लिखावट की दिशा</label><div class="chips" data-chip="qAlign"><button data-v="left">बाएँ</button><button data-v="center">बीच</button><button data-v="right">दाएँ</button></div></div>
+      <div><label class="f">लिखावट की दिशा</label><div class="chips" data-chip="qAlign"><button data-v="justify" title="हर लाइन दोनों तरफ़ बराबर ख़त्म हो">दोनों तरफ़ बराबर</button><button data-v="left">बाएँ</button><button data-v="center">बीच</button><button data-v="right">दाएँ</button></div></div>
       <div><label class="f">बॉक्स में ऊपर-नीचे</label><div class="chips" data-chip="vAlign"><button data-v="top">ऊपर</button><button data-v="middle">बीच</button><button data-v="bottom">नीचे</button></div></div>
     </div>
     <div class="ovw" id="ovw">⚠ यह सवाल स्लाइड में पूरा नहीं आ रहा। "सिर्फ़ इस स्लाइड" का A − दबाएँ, सवाल वाला बॉक्स बड़ा करें, या सवाल छोटा करें।</div>
@@ -362,7 +362,7 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
     <label class="f">अक्षर का साइज़: सिर्फ़ इस स्लाइड का</label>
     <div class="row" style="margin-top:0"><button class="btn alt sm" id="qfm">A −</button><span id="qfv" style="min-width:90px;text-align:center;font-weight:600"></span><button class="btn alt sm" id="qfp">A +</button><button class="btn alt sm" id="qfr">↺ सब जैसा</button></div>
     <label class="f">ऑप्शन कैसे लगें</label>
-    <div class="chips" id="olC"><button data-v="auto">अपने-आप</button><button data-v="1">एक के नीचे एक</button><button data-v="2">2 × 2</button></div>
+    <div class="chips" id="olC"><button data-v="auto">अपने-आप</button><button data-v="1">एक के नीचे एक</button><button data-v="2">2 × 2</button><button data-v="right" title="सवाल बाएँ, ऑप्शन दाईं तरफ़ एक के नीचे एक">दाईं तरफ़ (1 2 3 4)</button></div>
     <label class="f">ऑप्शन ऊपर / नीचे खिसकाएँ</label>
     <div class="row" style="margin-top:0"><button class="btn alt sm" id="ogU">↑ ऊपर</button><button class="btn alt sm" id="ogD">↓ नीचे</button><button class="btn alt sm" id="ogR">↺ जैसा था</button></div>
     <p class="hint" style="margin-top:4px">ऊपर "बदलाव कहाँ लगे" में जो चुना है (सभी स्लाइड / सिर्फ़ इस स्लाइड), ये बटन वहीं लगेंगे।</p>
@@ -370,6 +370,7 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
     <div class="colors" id="quickc"></div>
     <label class="f" style="margin-top:12px">🎨 एक क्लिक में रंग</label>
     <div class="swrow" data-sw="optFg"></div>
+    <label class="ck"><input type="checkbox" data-k="optBold"> ऑप्शन बोल्ड (मोटे अक्षर) में</label>
     <div class="swrow" data-sw="examFg"></div>
     <div class="swrow" data-sw="hiFg"></div>
     <div class="swrow" data-sw="enFg"></div>
@@ -442,7 +443,7 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
   <div class="card">
     <h2>लेआउट और फ़ॉन्ट</h2>
     <div class="g2">
-      <div><label class="f">ऑप्शन लेआउट</label><select data-k="optLayout"><option value="auto">अपने-आप</option><option value="1">एक के नीचे एक</option><option value="2">2 × 2</option></select></div>
+      <div><label class="f">ऑप्शन लेआउट</label><select data-k="optLayout"><option value="auto">अपने-आप</option><option value="1">एक के नीचे एक</option><option value="2">2 × 2</option><option value="right">दाईं तरफ़ (सवाल बाएँ)</option></select></div>
       <div><label class="f">ऑप्शन स्टाइल</label><select data-k="optBoxOn"><option value="1">ऑप्शन बॉक्स में</option><option value="0">बिना बॉक्स</option></select></div>
       <div><label class="f">हिंदी फ़ॉन्ट (PPT/Word)</label><select data-k="offHi"><option>Kruti Dev 010</option><option>Nirmala UI</option><option>Mangal</option><option>Kokila</option><option>Aparajita</option><option>Utsaah</option></select></div>
       <div><label class="f">English फ़ॉन्ट</label><select data-k="offEn"><option>Arial</option><option>Calibri</option><option>Times New Roman</option><option>Verdana</option><option>Georgia</option></select></div>
@@ -489,7 +490,7 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
 .bq img{display:block;max-width:100%;max-height:60mm;margin:4px auto}
 .bo{display:grid;gap:1px 10px;margin:2px 0 0}
 .bo.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.bo.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.bo div{white-space:pre-wrap}
+.bo div{white-space:pre-wrap}.bo.bb div{font-weight:700}
 .bx{white-space:pre-wrap;font-style:italic;margin:2px 0 0}
 .bxe{text-align:right;margin:1px 0 0;font-size:.86em;font-weight:600;letter-spacing:.2px}
 .pwm{display:none}
@@ -568,6 +569,7 @@ body.edmode .edbar.help .edhint{display:block}
     <div class="swrow" data-sw="bookHiFg"></div>
     <div class="swrow" data-sw="bookQFg"></div>
     <div class="swrow" data-sw="bookOptFg"></div>
+    <label class="ck"><input type="checkbox" data-k="bookOptBold"> ऑप्शन बोल्ड (मोटे अक्षर) में</label>
     <div class="swrow" data-sw="bookHead"></div>
     <div class="swrow" data-sw="bookExamFg"></div>
     <label class="f">एग्ज़ाम वाली लाइन कैसी दिखे</label>
@@ -22354,10 +22356,10 @@ const THEMES = {
 const COLORS = [['bg', 'बैकग्राउंड'], ['hdBg', 'हेडर पट्टी'], ['hdFg', 'हेडर टेक्स्ट'], ['qNum', 'नंबर / लेबल'], ['qFg', 'सवाल'], ['optFg', 'ऑप्शन'], ['optBox', 'ऑप्शन बॉक्स'], ['ftBg', 'फ़ुटर पट्टी'], ['ftFg', 'फ़ुटर टेक्स्ट'], ['wmColor', 'वॉटरमार्क'], ['ansFg', 'उत्तर / नोट']];
 const DEF = Object.assign({
   lang: 'hi', title: '', subtitle: '', tl: '', tc: '', tr: '', bl: '', bc: '', br: '', hiL: null, hiC: null, hiR: null, fiL: null, fiC: null, fiR: null, hdSize: 100, ftSize: 100, hdTxt: 100, ftTxt: 100, ansPos: 'with', bookWeight: '600', bookEdge: 10, bookJustify: true, scope: 'all', og: 0, hdW: null, ftW: null, hdFont: 'same', ftFont: 'same', hdBold: true, hdItal: false, ftBold: false, ftItal: false, hdBgImg: null, ftBgImg: null, bookBands: false, ansKey: true, hLBgOn: false, hLBg: '#ffd54a', hLImg: null, hCBgOn: false, hCBg: '#ffd54a', hCImg: null, hRBgOn: false, hRBg: '#ffd54a', hRImg: null, fLBgOn: false, fLBg: '#ffd54a', fLImg: null, fCBgOn: false, fCBg: '#ffd54a', fCImg: null, fRBgOn: false, fRBg: '#ffd54a', fRImg: null, bookBorder: 'none', bookBorderColor: '#b3261e', bookLH: '1.45', bookGap: '0.7', bookTitle: '1.75', bookText: '#111111', wmText: '', wmLogo: null, wmOp: 10,
-  mode: 'q', numStyle: 'num', optStyle: 'asis', showAns: true, bold: true, slash: 'remove', area: { x: 0, y: 0, w: 100, h: 100 }, qAlign: 'left', vAlign: 'top',
+  mode: 'q', numStyle: 'num', optStyle: 'asis', showAns: true, bold: true, slash: 'remove', area: { x: 0, y: 0, w: 100, h: 100 }, qAlign: 'justify', vAlign: 'top',
   size: '16:9', theme: 'board', bgImg: null, bgOp: 100, optLayout: 'auto', fontMode: 'auto', fontPt: 28, optBoxOn: '1',
   offHi: 'Nirmala UI', offEn: 'Arial', kruti: false, titleSlide: true, slideNo: true,
-  paper: 'A4', cols: '2', bookFont: 'Martel', bookPt: 11, bookOpt: 'auto', bookHead: '#b3261e', colRule: true, biOrder: 'asis', examFg: '', optAll: false, bookOptFg: '#1a3c8f', bookExamFg: '#00796b', bookQFg: '', cv: 5, qKeep: false, hiFg: '', enFg: '', bookHiFg: '', bookEnFg: '', exStyle: 'plain', exBg: '#ffe14d', bookExStyle: 'plain', bookExBg: '#ffe14d', titleStyle: 'line', titleBg: '#1a237e', stripBox: false, exPos: 'right', enBox: '', topic: '', topicBg: '#d62828', topicFg: '#ffffff', tPhoto: null, showPhoto: true, useSub2: true, useTopic: true, tRing: '#ffd400', sub2: '', sub2Bg: '#ffd400', sub2Fg: '#0b1f4d', hdLines: false, hdLineC: '#ffffff', tpl: '', exPlace: 'afterQ', exOff: null, hLTs: 100, hCTs: 100, hRTs: 100, hLDy: 0, hCDy: 0, hRDy: 0, hpSize: 78, hpDy: 0, bookFootOff: false, pptFootOff: false, qCard: '', frameOn: false, frameC: '#0d1b5e', hdRule: '', trSub: '', photoInHead: false, wordHi: 'Nirmala UI', wordEn: 'Times New Roman'
+  paper: 'A4', cols: '2', bookFont: 'Martel', bookPt: 11, bookOpt: 'auto', bookHead: '#b3261e', colRule: true, biOrder: 'asis', examFg: '', optAll: false, bookOptFg: '#1a3c8f', bookExamFg: '#00796b', bookQFg: '', optBold: false, bookOptBold: false, cv: 6, qKeep: false, hiFg: '', enFg: '', bookHiFg: '', bookEnFg: '', exStyle: 'plain', exBg: '#ffe14d', bookExStyle: 'plain', bookExBg: '#ffe14d', titleStyle: 'line', titleBg: '#1a237e', stripBox: false, exPos: 'right', enBox: '', topic: '', topicBg: '#d62828', topicFg: '#ffffff', tPhoto: null, showPhoto: true, useSub2: true, useTopic: true, tRing: '#ffd400', sub2: '', sub2Bg: '#ffd400', sub2Fg: '#0b1f4d', hdLines: false, hdLineC: '#ffffff', tpl: '', exPlace: 'afterQ', exOff: null, hLTs: 100, hCTs: 100, hRTs: 100, hLDy: 0, hCDy: 0, hRDy: 0, hpSize: 78, hpDy: 0, bookFootOff: false, pptFootOff: false, qCard: '', frameOn: false, frameC: '#0d1b5e', hdRule: '', trSub: '', photoInHead: false, wordHi: 'Nirmala UI', wordEn: 'Times New Roman'
 }, THEMES.board);
 delete DEF.n;
 let S = Object.assign({}, DEF), Q = [], pv = 0, uid = 1;
@@ -22366,7 +22368,8 @@ Q.forEach(q => { q.id = uid++; });
 if ((S.cv || 0) < 4) { if (S.numStyle === 'asis') S.numStyle = 'num'; }
 if ((S.cv || 0) < 5) { S.exPlace = 'afterQ'; S.exOff = null; }
 if ((S.cv || 0) < 3) { if (!S.bookOptFg) S.bookOptFg = '#1a3c8f'; if (!S.bookExamFg) S.bookExamFg = '#00796b'; }
-S.cv = 5;
+const migS = () => { if ((S.cv || 0) < 6) { if (!S.qAlign || S.qAlign === 'left') S.qAlign = 'justify'; } S.cv = 6; };
+migS();
 let saveT;
 const IDB = (() => { let dbp; const open = () => dbp || (dbp = new Promise((res, rej) => { try { const r = indexedDB.open('pptbook', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } }));
   return { get: k => open().then(db => new Promise(res => { const t = db.transaction('kv').objectStore('kv').get(k); t.onsuccess = () => res(t.result); t.onerror = () => res(null); })).catch(() => null),
@@ -22963,34 +22966,35 @@ function slideEls(q, i, sn, noAns) {
   }
   QB.forEach(b => { b.txt = b.runs.map(r => r.t).join(''); });
   const side = !!img && bw > bh * 1.25, tw0 = side ? bw * 0.6 : bw, iw = side ? bw - tw0 - pad * 0.5 : 0;
+  const RS = (q.ol || S.optLayout) === 'right' && opts.length > 0, qw = RS ? tw0 * 0.6 : tw0, rsx = bx + qw + pad * 0.5, rsw = tw0 - qw - pad * 0.5, OB = !!S.optBold;
   const box = S.optBoxOn === '1', colGap = pad * 0.4, M = INSET * 2 + (box ? 0.08 : 0);
   const otxt = opts.map((o, j) => { const l = oLabel(o, j); return (l ? l + ' ' : '') + oText(o); });
   const qTxt = (lab ? lab + ' ' : '') + qT;
   const OGX = +(q.og != null ? q.og : (S.og || 0));
   const plan = pt => {
     const op = pt * 0.92, xp = Math.max(9, pt * 0.7), gap = pt / 72 * 0.55;
-    const bh_ = b => nLines(b.txt, (tw0 - INSET * 2 - (b.box ? 0.25 : 0)) * 72, pt, S.bold) * pt * (hasDeva(b.txt) ? 1.42 : 1.22) / 72 + (b.box ? 0.2 : 0.1);
+    const bh_ = b => nLines(b.txt, (qw - INSET * 2 - (b.box ? 0.25 : 0)) * 72, pt, S.bold) * pt * (hasDeva(b.txt) ? 1.42 : 1.22) / 72 + (b.box ? 0.2 : 0.1);
     QB.forEach(b => { b.h = bh_(b); });
-    const qh = QB.length === 1 && !QB[0].box ? nLines(qTxt, (tw0 - INSET * 2) * 72, pt, S.bold) * pt * (hasDeva(qTxt) ? 1.42 : 1.22) / 72 + 0.1 : QB.reduce((a, b) => a + b.h, 0) + 0.06 * (QB.length - 1);
+    const qh = QB.length === 1 && !QB[0].box ? nLines(qTxt, (qw - INSET * 2) * 72, pt, S.bold) * pt * (hasDeva(qTxt) ? 1.42 : 1.22) / 72 + 0.1 : QB.reduce((a, b) => a + b.h, 0) + 0.06 * (QB.length - 1);
     if (QB.length === 1 && !QB[0].box) QB[0].h = qh;
     const tagH = tagT ? pt * 0.8 * 1.7 / 72 + gap * 0.6 : 0;
     const pillH = xp => tags.length ? tags.length * (xp * 1.95 / 72 + 0.07) + (pt / 72 * 0.55) * 0.7 : 0;
     let ih = 0, iwd = 0;
-    if (img && !side) { iwd = Math.min(tw0, bh * 0.34 * img.w / img.h); ih = iwd * img.h / img.w; }
+    if (img && !side) { iwd = Math.min(qw, bh * 0.34 * img.w / img.h); ih = iwd * img.h / img.w; }
     const OL = q.ol || S.optLayout;
     let cols = OL === '2' ? 2 : 1;
-    if (OL === 'auto' && otxt.length >= 2 && otxt.length % 2 === 0) {
+    if (OL === 'auto' && !RS && otxt.length >= 2 && otxt.length % 2 === 0) {
       const cw2 = (tw0 - colGap) / 2 - M;
-      if (otxt.every(x => nLines(x, cw2 * 72, op, false) === 1)) cols = 2;
+      if (otxt.every(x => nLines(x, cw2 * 72, op, OB) === 1)) cols = 2;
     }
-    const cw = (tw0 - (cols - 1) * colGap) / cols;
+    const cw = RS ? rsw : (tw0 - (cols - 1) * colGap) / cols;
     const oLH = otxt.some(hasDeva) ? 1.42 : 1.22;
-    const oh = otxt.map(x => nLines(x, (cw - M) * 72, op, false) * op * oLH / 72 + (box ? 0.14 : 0.04));
-    const og = pt / 72 * (box ? 0.32 : 0.18), rows = [];
+    const oh = otxt.map(x => nLines(x, (cw - M) * 72, op, OB) * op * oLH / 72 + (box ? 0.14 : 0.04));
+    const og = pt / 72 * (box ? 0.32 : (RS ? 0.28 : 0.18)), rows = [];
     for (let r = 0; r * cols < oh.length; r++) rows.push(Math.max(...oh.slice(r * cols, r * cols + cols)));
     const optsH = rows.reduce((a, b) => a + b, 0) + og * Math.max(0, rows.length - 1);
-    const exh = ex ? nLines(ex, (tw0 - INSET * 2) * 72, xp, false) * xp * 1.42 / 72 + 0.08 : 0;
-    const total = qh + (ih ? gap + ih : 0) + (rows.length ? Math.max(0.02, gap + OGX) + optsH : 0) + (ex ? gap * 0.7 + exh : 0) + pillH(xp) + tagH;
+    const exh = ex ? nLines(ex, (qw - INSET * 2) * 72, xp, false) * xp * 1.42 / 72 + 0.08 : 0;
+    const total = RS ? Math.max(qh + (ih ? gap + ih : 0) + (ex ? gap * 0.7 + exh : 0) + pillH(xp), optsH + Math.max(0, OGX)) + tagH : qh + (ih ? gap + ih : 0) + (rows.length ? Math.max(0.02, gap + OGX) + optsH : 0) + (ex ? gap * 0.7 + exh : 0) + pillH(xp) + tagH;
     return { pt, op, xp, gap, qh, ih, iwd, cols, cw, rows, og, exh, total };
   };
   const autoMax = Math.round(Math.min(m * 72 * (port ? 0.078 : 0.09), Math.max(bw, bh * 1.6) * 72 * 0.075));
@@ -23001,19 +23005,20 @@ function slideEls(q, i, sn, noAns) {
   const AL = (q.al) || S.qAlign || 'left', VA = q.va || S.vAlign;
   if (S.qCard) E.push({ k: 'rect', x: bx - pad * 0.3, y: by - pad * 0.3, w: bw + pad * 0.6, h: bh + pad * 0.6, fill: S.qCard, round: true });
   let y = by + (VA === 'middle' ? Math.max(0, (bh - L.total) / 2) : VA === 'bottom' ? Math.max(0, bh - L.total) : 0);
-  if (tagT) { const tp = L.pt * 0.8, h = tp * 1.7 / 72, w = Math.min(tw0, tw(tagT, tp, true) * 1.15 / 72 + 0.4), x = AL === 'center' ? bx + (tw0 - w) / 2 : AL === 'right' ? bx + tw0 - w : bx; E.push({ k: 'text', x, y, w, h, runs: [{ t: tagT, b: true, c: S.bg }], pt: tp, al: 'center', va: 'middle', fill: S.qNum, round: true }); y += h + L.gap * 0.6; }
+  if (tagT) { const tp = L.pt * 0.8, h = tp * 1.7 / 72, w = Math.min(qw, tw(tagT, tp, true) * 1.15 / 72 + 0.4), x = AL === 'center' ? bx + (qw - w) / 2 : AL === 'right' ? bx + qw - w : bx; E.push({ k: 'text', x, y, w, h, runs: [{ t: tagT, b: true, c: S.bg }], pt: tp, al: 'center', va: 'middle', fill: S.qNum, round: true }); y += h + L.gap * 0.6; }
+  const yTop = y;
   QB.forEach((b, bi) => {
-    if (!b.box) { E.push({ k: 'text', x: bx, y, w: tw0, h: b.h, runs: b.runs, pt: L.pt, al: AL, va: 'top' }); y += b.h + (bi < QB.length - 1 ? 0.06 : 0); return; }
-    const w = Math.min(tw0, maxLineW(b.txt, L.pt, S.bold) * 1.12 / 72 + INSET * 2 + 0.3), x = AL === 'center' ? bx + (tw0 - w) / 2 : AL === 'right' ? bx + tw0 - w : bx;
+    if (!b.box) { E.push({ k: 'text', x: bx, y, w: qw, h: b.h, runs: b.runs, pt: L.pt, al: AL, va: 'top' }); y += b.h + (bi < QB.length - 1 ? 0.06 : 0); return; }
+    const w = Math.min(qw, maxLineW(b.txt, L.pt, S.bold) * 1.12 / 72 + INSET * 2 + 0.3), x = AL === 'center' ? bx + (qw - w) / 2 : AL === 'right' ? bx + qw - w : bx;
     E.push({ k: 'text', x, y, w, h: b.h, runs: b.runs, pt: L.pt, al: 'left', va: 'middle', fill: S.enBox, round: true }); y += b.h + (bi < QB.length - 1 ? 0.06 : 0);
   });
-  if (L.ih) { y += L.gap; E.push({ k: 'img', src: img.d, x: bx + (tw0 - L.iwd) / 2, y, w: L.iwd, h: L.ih }); y += L.ih; }
+  if (L.ih) { y += L.gap; E.push({ k: 'img', src: img.d, x: bx + (qw - L.iwd) / 2, y, w: L.iwd, h: L.ih }); y += L.ih; }
   const putTags = () => {
     if (!tags.length) return;
     y += L.gap * (S.exPlace === 'afterQ' ? 0.4 : 0.7);
     const [W_, H_] = SIZES[S.size] || SIZES['16:9'], O = q.exOff, ox = O ? W_ * O.dx / 100 : 0, oy = O ? H_ * O.dy / 100 : 0, badge = S.exStyle === 'badge', st = S.exStyle;
     tags.forEach(t => {
-      const padW = badge ? 1.1 : st === 'plain' ? 0.15 : 0.45, need = tw(t, L.xp, true) * 1.15 / 72 + padW, xp2 = need > tw0 ? Math.max(7, L.xp * (tw0 - padW) / (need - padW)) : L.xp, h = L.xp * (badge ? 1.95 : 1.75) / 72, w = Math.min(tw0, tw(t, xp2, true) * 1.15 / 72 + padW), x = (S.exPos === 'center' ? bx + (tw0 - w) / 2 : S.exPos === 'left' ? bx : bx + tw0 - w) + ox;
+      const padW = badge ? 1.1 : st === 'plain' ? 0.15 : 0.45, need = tw(t, L.xp, true) * 1.15 / 72 + padW, xp2 = need > qw ? Math.max(7, L.xp * (qw - padW) / (need - padW)) : L.xp, h = L.xp * (badge ? 1.95 : 1.75) / 72, w = Math.min(qw, tw(t, xp2, true) * 1.15 / 72 + padW), x = (S.exPos === 'center' ? bx + (qw - w) / 2 : S.exPos === 'left' ? bx : bx + qw - w) + ox;
       E.push({ k: 'text', x, y: y + oy, w, h, runs: [{ t, b: true, c: q.ec || S.examFg || '#111111' }], pt: xp2, al: 'center', va: 'middle', fill: st === 'box' || st === 'plain' ? null : S.exBg, pill: st === 'pill', round: badge || st === 'hl', rr: badge ? h * 0.28 : st === 'hl' ? 0.04 : 0, shadow: badge, line: st === 'box' ? (q.ec || S.examFg || '#111111') : null, lw: 1.25, g: 'ex' });
       y += h + 0.07;
     });
@@ -23021,22 +23026,25 @@ function slideEls(q, i, sn, noAns) {
   };
   if (S.exPlace === 'afterQ') putTags();
   if (L.rows.length) {
+    const yQ = y; if (RS) y = yTop + Math.max(0, OGX); else
     y += Math.max(0.02, L.gap + OGX);
     L.rows.forEach((rh, r) => {
       for (let c = 0; c < L.cols; c++) {
         const j = r * L.cols + c; if (j >= opts.length) break;
         const l = oLabel(opts[j], j), runs = [];
-        const oc = q.oc || S.optFg; if (l) runs.push({ t: l + ' ', b: true, c: q.oc || S.optAll ? oc : S.qNum }); runs.push({ t: oText(opts[j]), c: oc });
+        const oc = q.oc || S.optFg; if (l) runs.push({ t: l + ' ', b: true, c: q.oc || S.optAll ? oc : S.qNum }); runs.push({ t: oText(opts[j]), c: oc, b: OB });
         let ow = L.cw;
-        if (box) { const need = (tw(l ? l + ' ' : '', L.op, true) + maxLineW(oText(opts[j]), L.op, false)) * 1.15 / 72 + INSET * 2 + 0.3; ow = Math.min(L.cw, need); }
-        const cx = bx + c * (L.cw + colGap), ox = AL === 'center' ? cx + (L.cw - ow) / 2 : AL === 'right' ? cx + L.cw - ow : cx;
-        E.push({ k: 'text', x: ox, y, w: ow, h: rh, runs, pt: L.op, al: box ? 'left' : AL, va: 'middle', fill: box ? S.optBox : null, round: box });
+        const needOf = k => (tw(oLabel(opts[k], k) ? oLabel(opts[k], k) + ' ' : '', L.op, true) + maxLineW(oText(opts[k]), L.op, OB)) * 1.15 / 72 + INSET * 2 + 0.3;
+        if (box) ow = Math.min(L.cw, RS ? Math.max(...opts.map((_, k) => needOf(k))) : needOf(j));
+        const cx = RS ? rsx : bx + c * (L.cw + colGap), ox = AL === 'center' ? cx + (L.cw - ow) / 2 : AL === 'right' ? cx + L.cw - ow : cx;
+        E.push({ k: 'text', x: ox, y, w: ow, h: rh, runs, pt: L.op, al: box || RS || AL === 'justify' ? 'left' : AL, va: 'middle', fill: box ? S.optBox : null, round: box });
       }
       y += rh + L.og;
     });
     y -= L.og;
+    if (RS) y = yQ;
   }
-  if (ex) { y += L.gap * 0.7; E.push({ k: 'text', x: bx, y, w: tw0, h: L.exh, runs: exRuns(ex, { c: S.ansFg }, q.ec || S.examFg), pt: L.xp, al: AL, va: 'top' }); y += L.exh; }
+  if (ex) { y += L.gap * 0.7; E.push({ k: 'text', x: bx, y, w: qw, h: L.exh, runs: exRuns(ex, { c: S.ansFg }, q.ec || S.examFg), pt: L.xp, al: AL, va: 'top' }); y += L.exh; }
   if (S.exPlace !== 'afterQ') putTags();
   if (side) { const r = img.w / img.h; let w = iw, h = w / r; if (h > bh) { h = bh; w = h * r; } E.push({ k: 'img', src: img.d, x: bx + tw0 + pad * 0.5 + (iw - w) / 2, y: by + (bh - h) / 2, w, h }); }
   return E;
@@ -23402,7 +23410,7 @@ function bookHTML() {
       + (q.img ? `<img src="${q.img.d}" alt="">` : '')
       + (ex && S.exPlace === 'afterQ' ? exTagsHTML(ex, q.ec || S.bookExamFg) : '')
       + (q.subs ? q.subs.map(sb => { const ot = sb.opts.map((o, j) => oLabel(o, j) + ' ' + oText(o)), c2 = bookOptCols(ot, fam, pt); return `<div class="bsub"><div class="bqt"${just}><b>${esc(sb.label)}</b> ${qHTML(fmt(sb.text, true), q.ec || S.bookExamFg, S.bookHiFg, S.bookEnFg)}</div>${sb.opts.length ? `<div class="bo c${c2}"${q.oc || S.bookOptFg ? ` style="color:${q.oc || S.bookOptFg}"` : ''}>${sb.opts.map((o, j) => `<div><b>${esc(oLabel(o, j))}</b> ${esc(oText(o))}</div>`).join('')}</div>` : ''}</div>`; }).join('') : '')
-      + (opts.length ? `<div class="bo c${c}"${q.oc || S.bookOptFg ? ` style="color:${q.oc || S.bookOptFg}"` : ''}>${opts.map((o, j) => `<div><b>${esc(oLabel(o, j))}</b> ${esc(oText(o))}</div>`).join('')}</div>` : '')
+      + (opts.length ? `<div class="bo c${c}${S.bookOptBold ? ' bb' : ''}"${q.oc || S.bookOptFg ? ` style="color:${q.oc || S.bookOptFg}"` : ''}>${opts.map((o, j) => `<div><b>${esc(oLabel(o, j))}</b> ${esc(oText(o))}</div>`).join('')}</div>` : '')
       + (ex ? exBlock(ex, q.ec || S.bookExamFg, S.exPlace === 'afterQ') : '') + '</div></div>';
   }).join('');
   const kl = keyList(), KC = kl.length ? (kl.every(x => tw(x.n + '. ' + (x.a || '_______'), pt, false, fam) < (colWmm() / 25.4 * 72) / 4 - 10) ? 4 : kl.every(x => tw(x.n + '. ' + (x.a || '_______'), pt, false, fam) < (colWmm() / 25.4 * 72) / 2 - 10) ? 2 : 1) : 0;
@@ -24303,7 +24311,7 @@ function dRuns(text, o) {
   });
   return out;
 }
-const dSubs = (q, sz) => { const D = window.docx; return (q.subs || []).flatMap(sb => [new D.Paragraph({ keepNext: true, spacing: { before: 60, after: 20 }, children: [...dRuns(sb.label + ' ', { size: sz, bold: true }), ...dRuns(fmt(sb.text, true), { size: sz })] }), new D.Paragraph({ spacing: { after: 40 }, children: sb.opts.flatMap((o, j) => [...dRuns((j ? '     ' : '') + oLabel(o, j) + ' ', { size: sz, bold: true, color: q.oc || S.bookOptFg || undefined }), ...dRuns(oText(o), { size: sz, color: q.oc || S.bookOptFg || undefined })]) })]) };
+const dSubs = (q, sz) => { const D = window.docx; return (q.subs || []).flatMap(sb => [new D.Paragraph({ keepNext: true, spacing: { before: 60, after: 20 }, children: [...dRuns(sb.label + ' ', { size: sz, bold: true }), ...dRuns(fmt(sb.text, true), { size: sz })] }), new D.Paragraph({ spacing: { after: 40 }, children: sb.opts.flatMap((o, j) => [...dRuns((j ? '     ' : '') + oLabel(o, j) + ' ', { size: sz, bold: true, color: q.oc || S.bookOptFg || undefined }), ...dRuns(oText(o), { size: sz, bold: !!S.bookOptBold, color: q.oc || S.bookOptFg || undefined })]) })]) };
 const dSeg = (text, o, exC) => examSegs(text).flatMap(g => dRuns(g.t, g.ex && exC ? Object.assign({}, o, { color: exC }) : o));
 function b64ToBytes(d) { const s = atob(d.split(',')[1]); const a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; }
 const imgType = d => /^data:image\/png/.test(d) ? 'png' : /^data:image\/gif/.test(d) ? 'gif' : 'jpg';
@@ -24587,6 +24595,7 @@ document.addEventListener('input', e => {
   $$('[data-k="' + k + '"]').forEach(x => { if (x !== e.target) { if (x.type === 'checkbox') x.checked = !!S[k]; else x.value = S[k]; } });
   if (k === 'offHi' || k === 'wordHi') { $('#krnote').style.display = S.offHi === 'Kruti Dev 010' ? 'block' : 'none'; $('#krnote2').style.display = S.wordHi === 'Kruti Dev 010' ? 'block' : 'none'; }
   if (k === 'numStyle') renderQs();
+  if (k === 'bookOptBold') { liveBook(); save(); return; }
   if (k === 'title' || k === 'subtitle') S.titleAuto = false;
   changed(false);
 });
@@ -24607,7 +24616,7 @@ function renderSw() {
       + `<label class="swp" title="कोई भी रंग चुनें"><input type="color" data-swp value="${cur || '#000000'}">और रंग</label><button class="swr" data-swc="">↺ पहले जैसा</button>`;
   });
 }
-function liveBook() { $$('#bwrap .bo').forEach(el => el.style.color = S.bookOptFg || ''); $$('#bwrap .bex').forEach(el => el.style.color = S.bookExamFg || ''); $$('#bwrap .qq .bqt').forEach(el => el.style.color = S.bookQFg || ''); $$('#bwrap .lh').forEach(el => el.style.color = S.bookHiFg || ''); $$('#bwrap .le').forEach(el => el.style.color = S.bookEnFg || ''); $$('#bwrap .ql, #bwrap .bk-title, #bwrap .bkey').forEach(el => el.style.color = S.bookHead); }
+function liveBook() { $$('#bwrap .bo').forEach(el => { el.style.color = S.bookOptFg || ''; el.classList.toggle('bb', !!S.bookOptBold); }); $$('#bwrap .bex').forEach(el => el.style.color = S.bookExamFg || ''); $$('#bwrap .qq .bqt').forEach(el => el.style.color = S.bookQFg || ''); $$('#bwrap .lh').forEach(el => el.style.color = S.bookHiFg || ''); $$('#bwrap .le').forEach(el => el.style.color = S.bookEnFg || ''); $$('#bwrap .ql, #bwrap .bk-title, #bwrap .bkey').forEach(el => el.style.color = S.bookHead); }
 function setSw(k, c) {
   const book = /^book/.test(k), o = SWO[k], one = o && !book && S.scope === 'one' ? curQ() : null;
   if (one) { if (c) one[o] = c; else delete one[o]; toast(c ? 'सिर्फ़ इस सवाल का रंग बदला' : 'इस सवाल का रंग पहले जैसा'); }
@@ -24694,7 +24703,7 @@ renderSw();
 
 
 /* ---------- ready-made PPT templates (gallery) ---------- */
-const TBASE = { theme: '', bgImg: null, hdSize: 100, frameOn: false, hdRule: '', photoInHead: false, hdW: null, useSub2: false, useTopic: false, showPhoto: false, qCard: '', enBox: '', hdLines: false, hLBgOn: false, hCBgOn: false, hRBgOn: false, hLFg: '', hCFg: '', hRFg: '', hdBold: true, ftBold: false, area: { x: 0, y: 0, w: 100, h: 100 }, optLayout: 'auto', optAll: true, optBoxOn: '0', exStyle: 'pill', exPos: 'right', qAlign: 'left', vAlign: 'top', pptFootOff: false, slideNo: true, bl: '', bc: '', br: '' };
+const TBASE = { theme: '', bgImg: null, hdSize: 100, frameOn: false, hdRule: '', photoInHead: false, hdW: null, useSub2: false, useTopic: false, showPhoto: false, qCard: '', enBox: '', hdLines: false, hLBgOn: false, hCBgOn: false, hRBgOn: false, hLFg: '', hCFg: '', hRFg: '', hdBold: true, ftBold: false, area: { x: 0, y: 0, w: 100, h: 100 }, optLayout: 'auto', optAll: true, optBoxOn: '0', exStyle: 'pill', exPos: 'right', qAlign: 'justify', vAlign: 'top', pptFootOff: false, slideNo: true, bl: '', bc: '', br: '' };
 const TPLS = [
   { id: 'greenPhoto', f: ['hd','sub2','topic','photo','hdline','enBox','exam','foot'], n: 'हरा बोर्ड – टॉपिक टैग + टीचर फ़ोटो', set: { useSub2: true, useTopic: true, showPhoto: true, bg: '#0f3d22', hdBg: '#0f3d22', hdFg: '#ffd400', hCBgOn: true, hCBg: '#0b1f4d', hCFg: '#ffd400', hdLines: true, hdLineC: '#ffffff', sub2Bg: '#ffd400', sub2Fg: '#0b1f4d', topicBg: '#d62828', topicFg: '#ffffff', tRing: '#ffd400', area: { x: 50, y: 0, w: 50, h: 100 }, qFg: '#ffffff', qNum: '#ffffff', enBox: '#c2185b', enFg: '#ffffff', hiFg: '#ffffff', optFg: '#ffffff', exBg: '#ffd400', examFg: '#111111', exPos: 'center', ftBg: '#0f3d22', ftFg: '#9fc9ad', wmColor: '#ffffff' }, demo: { tc: 'आपकी कोचिंग का नाम', sub2: 'ADVANCE MATHS BY ___ SIR', topic: 'ALGEBRA' } },
   { id: 'whiteSet', f: ['hd','exam','foot'], n: 'सफ़ेद प्रैक्टिस सेट – हरी पट्टी', set: { bg: '#ffffff', hdBg: '#1f4d2b', hdFg: '#ffd166', hLBgOn: true, hLBg: '#25a244', hLFg: '#ffffff', hRBgOn: true, hRBg: '#ffffff', hRFg: '#1f4d2b', hdSize: 115, area: { x: 45, y: 0, w: 55, h: 100 }, qFg: '#111111', qNum: '#c62828', enFg: '#c62828', hiFg: '#111111', optFg: '#1565c0', optLayout: '1', exBg: '#4a148c', examFg: '#ffffff', ftBg: '#ffffff', ftFg: '#9e9e9e', wmColor: '#1f4d2b' }, demo: { tl: '📞 98XXXXXXXX', tc: 'PRACTICE SET - 1', tr: 'कोचिंग का नाम' } },
@@ -25020,7 +25029,7 @@ if (S.kruti) { S.offHi = S.wordHi = 'Kruti Dev 010'; } delete S.kruti;
 syncInputs(); renderImgPickers(); renderQs(); dockFor();
 IDB.get(KEY).then(d => {
   if (!d || !d.S) return; let lts = 0; try { lts = (JSON.parse(localStorage.getItem(KEY) || '{}').ts) || 0; } catch (e) {}
-  if ((d.ts || 0) > lts) { S = Object.assign({}, DEF, d.S); Q = d.Q || []; syncInputs(); renderImgPickers(); renderQs(); try { renderSw(); } catch (e) {} changed(false); document.dispatchEvent(new Event('pb-restored')); }
+  if ((d.ts || 0) > lts) { S = Object.assign({}, DEF, d.S); migS(); Q = d.Q || []; syncInputs(); renderImgPickers(); renderQs(); try { renderSw(); } catch (e) {} changed(false); document.dispatchEvent(new Event('pb-restored')); }
   saveSt(true, d.ts);
 });
 /* ---------- institute profiles: save all look settings under a name ---------- */
