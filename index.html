@@ -97,7 +97,7 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
 </head>
 <body>
 <header class="top">
-  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v7.5</span></div>
+  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v7.6</span></div>
   <nav class="tabs" id="tabs">
     <button data-t="paste" class="on">1. पेस्ट</button>
     <button data-t="list">2. सवाल <i id="qcount">0</i></button>
@@ -269,6 +269,8 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
     <h2>स्लाइड (यहीं बनती है, यहीं बदलें)</h2>
     <div id="sprev" class="prev"></div>
     <div class="pnav"><button class="btn alt sm" id="pp">◀</button><span id="pno"></span><button class="btn alt sm" id="pn">▶</button></div>
+    <div class="pnav" style="flex-wrap:wrap;gap:6px"><button class="btn sm" id="slNew">➕ नई खाली स्लाइड</button><button class="btn alt sm" id="slDup">⧉ इस स्लाइड की कॉपी</button><button class="btn alt sm" id="slCopy">📋 मैटर कॉपी करें</button><button class="btn alt sm" id="slPaste">📥 यहाँ पेस्ट करें</button></div>
+    <p class="hint" style="text-align:center;margin:2px 0 6px">नई स्लाइड इस स्लाइड के बाद जुड़ती है। किसी स्लाइड पर "📋 मैटर कॉपी करें" दबाएँ, फिर दूसरी स्लाइड पर जाकर "📥 यहाँ पेस्ट करें"। नीचे वाले बॉक्स में सीधे भी लिख/पेस्ट कर सकते हैं।</p>
     <div class="pnav"><button class="btn sm" id="addSimg">🖼 इस स्लाइड पर फ़ोटो जोड़ें</button><input type="file" accept="image/*" id="simgFile" hidden></div>
     <div class="hint" id="simgHint" style="text-align:center;display:none;margin-top:4px">फ़ोटो को खींचकर कहीं भी रखें · गुलाबी गोले से छोटा-बड़ा करें · ✕ से हटाएँ · यह सिर्फ़ इसी स्लाइड पर रहेगी</div>
     <label class="f">सवाल कहाँ आएँ (सारी स्लाइड पर एक साथ)</label>
@@ -555,6 +557,7 @@ body.edmode .edbar.help .edhint{display:block}
     <label class="ck"><input type="checkbox" data-k="showAns"> उत्तर / व्याख्या वाली लाइनें सवाल के नीचे भी दिखाएँ</label>
     <label class="ck"><input type="checkbox" data-k="bookJustify"> लाइनें दोनों तरफ़ बराबर (justify)</label>
     <label class="ck"><input type="checkbox" data-k="colRule"> कॉलम के बीच लाइन</label>
+    <label class="ck"><input type="checkbox" data-k="qKeep"> पूरा सवाल एक ही कॉलम में रखें (बंद रहे तो सवाल अगले कॉलम/पेज में आगे चलता है, नीचे खाली जगह नहीं बचती)</label>
     <p class="hint">Word फ़ाइल पूरी एडिटेबल होगी। PDF बटन दबाते ही PDF फ़ाइल सीधे डाउनलोड होगी।</p>
   </div>
   <details class="card hfbox"><summary><h2>हेडर-फ़ुटर (ऊपर-नीचे की पट्टी) बदलें</h2></summary>
@@ -22258,7 +22261,7 @@ const DEF = Object.assign({
   mode: 'q', numStyle: 'asis', optStyle: 'asis', showAns: true, bold: true, slash: 'remove', area: { x: 0, y: 0, w: 100, h: 100 }, qAlign: 'left', vAlign: 'top',
   size: '16:9', theme: 'board', bgImg: null, bgOp: 100, optLayout: 'auto', fontMode: 'auto', fontPt: 28, optBoxOn: '1',
   offHi: 'Nirmala UI', offEn: 'Arial', kruti: false, titleSlide: true, slideNo: true,
-  paper: 'A4', cols: '2', bookFont: 'Martel', bookPt: 11, bookOpt: 'auto', bookHead: '#b3261e', colRule: true, biOrder: 'asis', examFg: '', optAll: false, bookOptFg: '#1a3c8f', bookExamFg: '#00796b', bookQFg: '', cv: 3, wordHi: 'Nirmala UI', wordEn: 'Times New Roman'
+  paper: 'A4', cols: '2', bookFont: 'Martel', bookPt: 11, bookOpt: 'auto', bookHead: '#b3261e', colRule: true, biOrder: 'asis', examFg: '', optAll: false, bookOptFg: '#1a3c8f', bookExamFg: '#00796b', bookQFg: '', cv: 3, qKeep: false, wordHi: 'Nirmala UI', wordEn: 'Times New Roman'
 }, THEMES.board);
 delete DEF.n;
 let S = Object.assign({}, DEF), Q = [], pv = 0, uid = 1;
@@ -23720,6 +23723,15 @@ const ED = (() => {
           b.classList.remove('over', 'eddrag', 'imgsel', 'epaste', 'eblank');
           if (!cs.length) ['position', 'left', 'right', 'margin', 'top'].forEach(k => b.style[k] = '');
           const prev = blocks[blocks.length - 1];
+          if (b.classList.contains('qcont') && prev && prev.querySelector(':scope > .qb')) {
+            const pqb = prev.querySelector(':scope > .qb'), qb2 = b.querySelector(':scope > .qb');
+            if (qb2) [...qb2.children].forEach(ch => {
+              if (ch.classList.contains('qtail')) { const pt = pqb.querySelector(':scope > .bqt'); if (pt) { pt.appendChild(document.createTextNode(' ')); while (ch.firstChild) pt.appendChild(ch.firstChild); return; } }
+              if (ch.classList.contains('bo')) { const pbo = pqb.querySelector(':scope > .bo'); if (pbo) { while (ch.firstChild) pbo.appendChild(ch.firstChild); return; } }
+              pqb.appendChild(ch);
+            });
+            return;
+          }
           if (b.classList.contains('cont') && prev) {
             const tb = b.querySelector('tbody'), ptb = prev.querySelector('tbody');
             if (tb && ptb) { [...tb.rows].forEach(r => ptb.appendChild(r)); return; }
@@ -23887,6 +23899,38 @@ function buildBookPages(ov) {
     const img = bl.querySelector('.qb > img'); if (img) img.remove();
     return rest;
   };
+  // a question that does not fit: keep its first lines here, rest (lines / options / note) goes on
+  const cutTail = (col, el) => {
+    const html = el.innerHTML, texts = () => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), a = []; let n; while ((n = w.nextNode())) a.push(n); return a; };
+    const bnd = []; texts().forEach((n, ni) => { const re = /\s+/g; let m; while ((m = re.exec(n.data))) bnd.push([ni, m.index]); });
+    if (bnd.length < 4) return null;
+    const cut = k => { el.innerHTML = html; const [ni, o] = bnd[k], r = document.createRange(); r.setStart(texts()[ni], o); r.setEnd(el, el.childNodes.length); return r; };
+    let lo = -1, hi = bnd.length - 1;
+    while (lo < hi) { const mid = Math.ceil((lo + hi) / 2); cut(mid).deleteContents(); if (col.scrollHeight <= avail + 1) lo = mid; else hi = mid - 1; }
+    if (lo < 3) { el.innerHTML = html; return null; }
+    return cut(lo).extractContents();
+  };
+  const splitQ = (col, bl) => {
+    const qb = bl.querySelector(':scope > .qb'); if (!qb) return null;
+    const fits = () => col.scrollHeight <= avail + 1, orig = bl.innerHTML;
+    const bo = qb.querySelector(':scope > .bo'), units = [];
+    [...qb.children].forEach(ch => { if (ch === bo) [...bo.children].forEach(o => units.push({ el: o, opt: true })); else units.push({ el: ch }); });
+    const moved = [];
+    while (!fits() && units.length > 1) { const u = units.pop(); u.el.remove(); moved.unshift(u); }
+    let tail = null;
+    if (!fits()) { const u0 = units[0]; tail = u0 && !u0.opt && u0.el.matches('.bqt') ? cutTail(col, u0.el) : null; if (!tail) { bl.innerHTML = orig; return null; } }
+    if (!moved.length && !tail) return null;
+    const lh = parseFloat(getComputedStyle(qb).lineHeight) || 18;
+    if (qb.offsetHeight < lh * 1.8) { bl.innerHTML = orig; return null; }
+    if (bo && !bo.children.length) bo.remove();
+    const rest = bl.cloneNode(false); rest.classList.add('cont', 'qcont');
+    const ql = bl.querySelector(':scope > .ql'); if (ql) { const q2 = ql.cloneNode(true); q2.style.visibility = 'hidden'; rest.appendChild(q2); }
+    const qb2 = qb.cloneNode(false); rest.appendChild(qb2);
+    if (tail) { const t2 = units[0].el.cloneNode(false); t2.classList.add('qtail'); t2.appendChild(tail); const w = document.createTreeWalker(t2, NodeFilter.SHOW_TEXT), f = w.nextNode(); if (f) f.data = f.data.replace(/^\s+/, ''); qb2.appendChild(t2); }
+    let bo2 = null;
+    moved.forEach(u => { if (u.opt) { if (!bo2) { bo2 = bo.cloneNode(false); qb2.appendChild(bo2); } bo2.appendChild(u.el); } else qb2.appendChild(u.el); });
+    return rest;
+  };
   const queue = [...blocks];
   const placeSpan = bl => {
     const row = cs[0].parentElement, rowTop = parseFloat(row.style.top) || 0;
@@ -23921,7 +23965,7 @@ function buildBookPages(ov) {
     if (bl.classList.contains('span')) { placeSpan(bl); continue; }
     cs[ci].appendChild(bl);
     if (cs[ci].scrollHeight <= avail + 1) continue;
-    const rest = bl.classList.contains('split') ? splitBlock(cs[ci], bl) : null;
+    const rest = bl.classList.contains('split') ? splitBlock(cs[ci], bl) : bl.classList.contains('qq') && !S.qKeep ? splitQ(cs[ci], bl) : null;
     if (rest) queue.unshift(rest);
     else if (cs[ci].children.length > 1) {
       cs[ci].removeChild(bl); queue.unshift(bl);
@@ -24362,6 +24406,40 @@ renderSw();
   ['mousedown', 'pointerdown'].forEach(t => document.addEventListener(t, e => { if (on && book().contains(e.target)) { e.stopPropagation(); } }, true));
   book().addEventListener('mouseover', e => { if (!on || pop) return; book().querySelectorAll('.pkhov').forEach(x => x.classList.remove('pkhov')); const el = pick(e.target); if (el) el.classList.add('pkhov'); });
   $('#tabs').addEventListener('click', () => { if (on) setOn(false); });
+})();
+
+/* ---------- PPT: add a slide, duplicate, copy matter from one slide and paste on another ---------- */
+(() => {
+  let clip = null;
+  const curIdx = () => { const d = slideList()[pv]; if (!d || d.t === 'title' || d.t === 'key') return d && d.t === 'title' ? -1 : Q.length - 1; if (d.t === 'note') return d.items && d.items.length ? d.items[d.items.length - 1] : d.head; return d.i; };
+  const goTo = qi => { const L = slideList(); const k = L.findIndex(d => (d.t === 'q' && d.i === qi) || (d.t === 'note' && ((d.items || []).includes(qi) || d.head === qi))); if (k >= 0) pv = k; };
+  const blank = () => ({ id: uid++, prefix: '', text: '', opts: [], extra: [], img: null });
+  const asText = q => { if (!q) return ''; const L = []; if (q.text) L.push(q.text); (q.opts || []).forEach((o, j) => L.push(`${o.label || '(' + 'ABCDEFGH'[j] + ')'} ${o.text || ''}`.trim())); (q.extra || []).forEach(x => L.push(x.t)); return L.join('\n'); };
+  const itemsOf = () => { const d = slideList()[pv]; if (!d) return []; if (d.t === 'q' || d.t === 'table') return [Q[d.i]]; if (d.t === 'note') return [d.head, ...(d.items || [])].filter(i => i != null).map(i => Q[i]); return []; };
+  $('#slNew').onclick = () => { const at = curIdx() + 1, q = blank(); Q.splice(at, 0, q); changed(true); goTo(at); drawPreview(); toast('नई खाली स्लाइड जुड़ गई — नीचे बॉक्स में लिखें या "📥 यहाँ पेस्ट करें" दबाएँ'); setTimeout(() => { const t = $('#curq textarea'); if (t) { t.scrollIntoView({ block: 'center' }); t.focus(); } }, 120); };
+  $('#slDup').onclick = () => { const its = itemsOf(); if (!its.length) return toast('इस स्लाइड की कॉपी नहीं बन सकती'); const at = curIdx() + 1; const cp = its.map(q => Object.assign(JSON.parse(JSON.stringify(q)), { id: uid++ })); Q.splice(at, 0, ...cp); changed(true); goTo(at); drawPreview(); toast('स्लाइड की कॉपी अगली स्लाइड पर बन गई'); };
+  $('#slCopy').onclick = async () => {
+    const its = itemsOf(); if (!its.length) return toast('इस स्लाइड पर कॉपी करने लायक मैटर नहीं है');
+    clip = JSON.parse(JSON.stringify(its)); const txt = its.map(asText).join('\n\n');
+    try { await navigator.clipboard.writeText(txt); } catch (e) {}
+    toast('मैटर कॉपी हो गया — अब दूसरी स्लाइड पर जाकर "📥 यहाँ पेस्ट करें" दबाएँ');
+  };
+  $('#slPaste').onclick = async () => {
+    let items = null, txt = '';
+    try { txt = await navigator.clipboard.readText(); } catch (e) {}
+    if (clip && (!txt || txt === clip.map(asText).join('\n\n'))) items = JSON.parse(JSON.stringify(clip));
+    else if (txt && txt.trim()) { const r = parse(txt); items = r.qs.length ? r.qs : [{ prefix: '', text: txt.trim(), opts: [], extra: [], img: null }]; }
+    if (!items || !items.length) return toast('पहले किसी स्लाइड पर "📋 मैटर कॉपी करें" दबाएँ (या कहीं से टेक्स्ट कॉपी करें)');
+    const d = slideList()[pv], q = d && d.t === 'q' ? Q[d.i] : null, src = items[0];
+    if (q && !q.kind && !src.kind) {
+      // paste into this slide: empty slide -> becomes the copied one; otherwise text and options are added
+      if (!q.text.trim() && !q.opts.length) { q.text = src.text || ''; if (!q.prefix && src.prefix) q.prefix = src.prefix; q.opts = src.opts || []; q.extra = src.extra || []; if (src.img && !q.img) q.img = src.img; }
+      else { if (src.text) q.text = (q.text ? q.text + '\n' : '') + src.text; (src.opts || []).forEach(o => q.opts.push(o)); (src.extra || []).forEach(x => q.extra.push(x)); }
+      const more = items.slice(1).map(x => Object.assign(x, { id: uid++ }));
+      if (more.length) Q.splice(d.i + 1, 0, ...more);
+    } else { const at = curIdx() + 1; Q.splice(at, 0, ...items.map(x => Object.assign(x, { id: uid++ }))); goTo(at); }
+    $('#curq').dataset.key = ''; changed(true); drawPreview(); toast('मैटर इस स्लाइड पर पेस्ट हो गया');
+  };
 })();
 document.addEventListener('input', e => { const k = e.target.dataset.c; if (k) { S[k] = e.target.value; S.theme = ''; $('#themes').querySelectorAll('button').forEach(b => b.classList.remove('on')); $$('[data-c="' + k + '"]').forEach(x => { if (x !== e.target) x.value = S[k]; }); changed(false); } });
 
