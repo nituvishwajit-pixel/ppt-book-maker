@@ -103,7 +103,7 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
 </head>
 <body>
 <header class="top">
-  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v9.0</span></div>
+  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v9.1</span></div>
   <nav class="tabs" id="tabs">
     <button data-t="paste" class="on">1. पेस्ट</button>
     <button data-t="list">2. सवाल <i id="qcount">0</i></button>
@@ -23275,6 +23275,7 @@ async function makeSlidePDF() {
     const cv = await html2canvas(d, { scale: 1.4, backgroundColor: S.bg, logging: false });
     if (i) pdf.addPage([W, H], W > H ? 'landscape' : 'portrait');
     pdf.addImage(cv.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, W, H);
+    try { pdfLinks(pdf, d, W, H); } catch (e) { console.warn(e); }
   }
   host.remove(); $('#busy').textContent = 'फ़ाइल बन रही है…';
   await saveFile(pdf.output('blob'), fname() + ' slides.pdf');
@@ -23295,6 +23296,7 @@ function pRuns(e) {
         const o = { bold: !!r.b, italic: !!r.i, color: hex(r.c), fontFace: f, fontSize: size };
         if (r.hl) o.highlight = hex(r.hl);
         if (e.tr) o.transparency = e.tr;
+        if (!sg.hi || !/Kruti/.test(f)) { const L = linkSplit(t, String(r.t).length < 80 ? String(r.t) : t); if (L.some(x => x.url)) { L.forEach(x => out.push({ text: x.t, options: x.url ? Object.assign({}, o, { hyperlink: { url: x.url } }) : o })); return; } }
         out.push({ text: t, options: o });
       });
       if (pi < paras.length - 1) out[out.length - 1].options.breakLine = true;
@@ -24291,6 +24293,41 @@ function buildBookPages(ov) {
   fitEx(host);
   return { pages, host, PW, PH, wmm, hmm };
 }
+/* ---------- clickable links (YouTube / WhatsApp / app / website) in PDF and PPT ---------- */
+const LINK_RE = /(https?:\/\/[^\s<>"'()\[\]]+|www\.[^\s<>"'()\[\]]+|\b(?:[a-z0-9-]+\.)+(?:com|in|org|net|me|be|io|app|co|ly|link|gl)\b(?:\/[^\s<>"'()\[\]]*)?|(?:\+91[\s-]?)?\b[6-9]\d{9}\b)/gi;
+function linkUrl(m, ctx) {
+  let t = m.replace(/[.,;:!?।]+$/, '');
+  if (/^(?:\+91[\s-]?)?[6-9]\d{9}$/.test(t)) { if (!/whats|वाट्स|व्हाट्स|wa\.me|📞|☎|mob|मो\.|मोबाइल|call|कॉल/i.test(ctx || '') && (ctx || '').trim().replace(/\s+/g, '') !== t.replace(/\s+/g, '')) return null; return 'https://wa.me/91' + t.replace(/\D/g, '').slice(-10); }
+  if (/^https?:\/\//i.test(t)) return t;
+  if (/@/.test(t.split('/')[0])) return null;
+  return 'https://' + t;
+}
+function linkSplit(t, ctx) {
+  const out = []; let last = 0; LINK_RE.lastIndex = 0; let m;
+  while ((m = LINK_RE.exec(t))) { const u = linkUrl(m[0], ctx == null ? t : ctx); if (!u) continue; const end = m.index + m[0].replace(/[.,;:!?।]+$/, '').length; if (m.index > last) out.push({ t: t.slice(last, m.index) }); out.push({ t: t.slice(m.index, end), url: u }); last = end; }
+  if (last < t.length) out.push({ t: t.slice(last) });
+  return out;
+}
+// put a link box on the PDF page over every link written inside `el` (page element); W,H = page size in pdf units
+function pdfLinks(pdf, el, W, H) {
+  const R = el.getBoundingClientRect(); if (!R.width) return 0;
+  const sx = W / R.width, sy = H / R.height; let n = 0;
+  const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  let nd;
+  while ((nd = tw.nextNode())) {
+    const t = nd.nodeValue; if (!t || !/[0-9a-z]/i.test(t)) continue;
+    const box = nd.parentElement || el, bt = box.textContent;
+    let pos = 0;
+    linkSplit(t, bt.length < 80 ? bt : t).forEach(p => {
+      if (p.url) {
+        const r = document.createRange(); r.setStart(nd, pos); r.setEnd(nd, pos + p.t.length);
+        [...r.getClientRects()].forEach(c => { if (c.width < 1) return; pdf.link((c.left - R.left) * sx, (c.top - R.top) * sy, c.width * sx, c.height * sy, { url: p.url }); n++; });
+      }
+      pos += p.t.length;
+    });
+  }
+  return n;
+}
 async function makePDFImg() {
   await document.fonts.ready;
   const { pages, host, PW, PH, wmm, hmm } = ED.edited ? ED.pagesForPDF() : buildBookPages();
@@ -24308,6 +24345,8 @@ async function makePDFImg() {
       if (g + j) pdf.addPage([wmm, hmm], hmm > wmm ? 'portrait' : 'landscape');
       pdf.addImage(sl.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, wmm, hmm);
     }
+    pages.slice(g, g + per).forEach((pg, k) => { try { pdf.setPage(g + k + 1); pdfLinks(pdf, pg, wmm, hmm); } catch (e) { console.warn(e); } });
+    pdf.setPage(pdf.getNumberOfPages());
     grp.remove();
   }
   host.remove();
