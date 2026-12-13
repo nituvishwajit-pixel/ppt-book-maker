@@ -103,7 +103,7 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
 </head>
 <body>
 <header class="top">
-  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v8.8</span></div>
+  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v8.9</span></div>
   <nav class="tabs" id="tabs">
     <button data-t="paste" class="on">1. पेस्ट</button>
     <button data-t="list">2. सवाल <i id="qcount">0</i></button>
@@ -23003,7 +23003,8 @@ function slideEls(q, i, sn, noAns) {
   const autoMax = Math.round(Math.min(m * 72 * (port ? 0.078 : 0.09), Math.max(bw, bh * 1.6) * 72 * 0.075));
   const fixed = +q.fs > 0, maxPt = fixed ? +q.fs : S.fontMode === 'manual' ? (+S.fontPt || 28) : autoMax;
   let L;
-  for (let pt = maxPt; pt >= 10; pt -= 1) { L = plan(pt); if (L.total <= bh || fixed) break; }
+  const top = isFinite(maxPt) && maxPt > 0 ? maxPt : 24;
+  for (let pt = top; ; pt -= 1) { L = plan(pt); if (L.total <= bh || fixed || pt <= Math.min(10, top)) break; }
   E.fitPt = L.pt; E.over = L.total > bh + 0.05; E.fixed = fixed;
   const AL = (q.al) || S.qAlign || 'left', VA = q.va || S.vAlign;
   if (S.qCard) E.push({ k: 'rect', x: bx - pad * 0.3, y: by - pad * 0.3, w: bw + pad * 0.6, h: bh + pad * 0.6, fill: S.qCard, round: true });
@@ -23052,7 +23053,7 @@ function slideEls(q, i, sn, noAns) {
   if (side) { const r = img.w / img.h; let w = iw, h = w / r; if (h > bh) { h = bh; w = h * r; } E.push({ k: 'img', src: img.d, x: bx + tw0 + pad * 0.5 + (iw - w) / 2, y: by + (bh - h) / 2, w, h }); }
   return E;
 }
-function allSlides() { return slideList().map((d, k) => renderSlide(d, k + 1)); }
+function allSlides() { return slideList().map((d, k) => { try { return renderSlide(d, k + 1); } catch (e) { console.error(e); throw new Error('स्लाइड ' + (k + 1) + ' — ' + (e && e.message || e)); } }); }
 
 /* ---------- slide preview ---------- */
 function slideHTML(E, s) {
