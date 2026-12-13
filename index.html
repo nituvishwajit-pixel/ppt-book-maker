@@ -103,7 +103,7 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
 </head>
 <body>
 <header class="top">
-  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v8.9</span></div>
+  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v9.0</span></div>
   <nav class="tabs" id="tabs">
     <button data-t="paste" class="on">1. पेस्ट</button>
     <button data-t="list">2. सवाल <i id="qcount">0</i></button>
@@ -492,7 +492,7 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
 .bo.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.bo.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .bo div{white-space:pre-wrap}.bo.bb div{font-weight:700}
 .bx{white-space:pre-wrap;font-style:italic;margin:2px 0 0}
-.bxe{text-align:right;margin:1px 0 0;font-size:.86em;font-weight:600;letter-spacing:.2px}
+.bxe{text-align:right;margin:1px 0 0;font-size:.86em;font-weight:600;letter-spacing:.2px;white-space:nowrap;overflow:visible}.bxe .bex{white-space:nowrap}.pc .bex{display:inline-block;white-space:nowrap;max-width:none}
 .pwm{display:none}
 body.edmode .dock{display:none}
 body.edmode #edPDF,body.edmode #edHelp{display:inline-flex!important}
@@ -629,7 +629,7 @@ body.edmode .edbar.help .edhint{display:block}
     <div class="g2">
       <div><label class="f">पेज साइज़</label><select data-k="paper"><option>A4</option><option>A5</option><option>Letter</option><option>Legal</option></select></div>
       <div><label class="f">कॉलम</label><select data-k="cols"><option value="2">2 कॉलम</option><option value="1">1 कॉलम</option></select></div>
-      <div><label class="f">PDF फ़ॉन्ट</label><select data-k="bookFont"><option value="Martel">Martel (प्रिंट जैसा)</option><option value="Tiro">Tiro (किताबी)</option><option value="Noto">Noto Sans (साफ़)</option><option value="Hind">Hind (आधुनिक)</option><option value="Kokila">Kokila (कंप्यूटर में हो तो)</option></select></div>
+      <div><label class="f">PDF फ़ॉन्ट</label><select data-k="bookFont"><option value="Noto">PPT वाला फ़ॉन्ट (Noto Sans)</option><option value="Martel">Martel (प्रिंट जैसा)</option><option value="Tiro">Tiro (किताबी)</option><option value="Hind">Hind (आधुनिक)</option><option value="Kokila">Kokila (कंप्यूटर में हो तो)</option></select></div>
       <div><label class="f">फ़ॉन्ट साइज़ (pt)</label><input type="number" min="8" max="20" step="0.5" data-k="bookPt"></div>
       <div><label class="f">ऑप्शन</label><select data-k="bookOpt"><option value="auto">अपने-आप</option><option value="1">एक के नीचे एक</option><option value="2">2 कॉलम</option><option value="4">एक लाइन में 4</option></select></div>
       <div><label class="f">हेडिंग / नंबर रंग</label><input type="color" data-k="bookHead" style="height:42px;padding:2px"></div>
@@ -22359,7 +22359,7 @@ const DEF = Object.assign({
   mode: 'q', numStyle: 'num', optStyle: 'asis', showAns: true, bold: true, slash: 'remove', area: { x: 0, y: 0, w: 100, h: 100 }, qAlign: 'justify', vAlign: 'top',
   size: '16:9', theme: 'board', bgImg: null, bgOp: 100, optLayout: 'auto', fontMode: 'auto', fontPt: 28, optBoxOn: '1',
   offHi: 'Nirmala UI', offEn: 'Arial', kruti: false, titleSlide: true, slideNo: true,
-  paper: 'A4', cols: '2', bookFont: 'Martel', bookPt: 11, bookOpt: 'auto', bookHead: '#b3261e', colRule: true, biOrder: 'asis', examFg: '', optAll: false, bookOptFg: '#1a3c8f', bookExamFg: '#00796b', bookQFg: '', optBold: false, bookOptBold: false, cv: 6, qKeep: false, hiFg: '', enFg: '', bookHiFg: '', bookEnFg: '', exStyle: 'plain', exBg: '#ffe14d', bookExStyle: 'plain', bookExBg: '#ffe14d', titleStyle: 'line', titleBg: '#1a237e', stripBox: false, exPos: 'right', enBox: '', topic: '', topicBg: '#d62828', topicFg: '#ffffff', tPhoto: null, showPhoto: true, useSub2: true, useTopic: true, tRing: '#ffd400', sub2: '', sub2Bg: '#ffd400', sub2Fg: '#0b1f4d', hdLines: false, hdLineC: '#ffffff', tpl: '', exPlace: 'afterQ', exOff: null, hLTs: 100, hCTs: 100, hRTs: 100, hLDy: 0, hCDy: 0, hRDy: 0, hpSize: 78, hpDy: 0, bookFootOff: false, pptFootOff: false, qCard: '', frameOn: false, frameC: '#0d1b5e', hdRule: '', trSub: '', photoInHead: false, wordHi: 'Nirmala UI', wordEn: 'Times New Roman'
+  paper: 'A4', cols: '2', bookFont: 'Noto', bookPt: 11, bookOpt: 'auto', bookHead: '#b3261e', colRule: true, biOrder: 'asis', examFg: '', optAll: false, bookOptFg: '#1a3c8f', bookExamFg: '#00796b', bookQFg: '', optBold: false, bookOptBold: false, cv: 7, qKeep: false, hiFg: '', enFg: '', bookHiFg: '', bookEnFg: '', exStyle: 'plain', exBg: '#ffe14d', bookExStyle: 'plain', bookExBg: '#ffe14d', titleStyle: 'line', titleBg: '#1a237e', stripBox: false, exPos: 'right', enBox: '', topic: '', topicBg: '#d62828', topicFg: '#ffffff', tPhoto: null, showPhoto: true, useSub2: true, useTopic: true, tRing: '#ffd400', sub2: '', sub2Bg: '#ffd400', sub2Fg: '#0b1f4d', hdLines: false, hdLineC: '#ffffff', tpl: '', exPlace: 'afterQ', exOff: null, hLTs: 100, hCTs: 100, hRTs: 100, hLDy: 0, hCDy: 0, hRDy: 0, hpSize: 78, hpDy: 0, bookFootOff: false, pptFootOff: false, qCard: '', frameOn: false, frameC: '#0d1b5e', hdRule: '', trSub: '', photoInHead: false, wordHi: 'Nirmala UI', wordEn: 'Times New Roman'
 }, THEMES.board);
 delete DEF.n;
 let S = Object.assign({}, DEF), Q = [], pv = 0, uid = 1;
@@ -22368,7 +22368,7 @@ Q.forEach(q => { q.id = uid++; });
 if ((S.cv || 0) < 4) { if (S.numStyle === 'asis') S.numStyle = 'num'; }
 if ((S.cv || 0) < 5) { S.exPlace = 'afterQ'; S.exOff = null; }
 if ((S.cv || 0) < 3) { if (!S.bookOptFg) S.bookOptFg = '#1a3c8f'; if (!S.bookExamFg) S.bookExamFg = '#00796b'; }
-const migS = () => { if ((S.cv || 0) < 6) { if (!S.qAlign || S.qAlign === 'left') S.qAlign = 'justify'; } S.cv = 6; };
+const migS = () => { if ((S.cv || 0) < 6) { if (!S.qAlign || S.qAlign === 'left') S.qAlign = 'justify'; } if ((S.cv || 0) < 7) { if (!S.bookFont || S.bookFont === 'Martel') S.bookFont = 'Noto'; } S.cv = 7; };
 migS();
 try { fixImgs(S, 'titleImgs'); } catch (e) {}
 let saveT;
@@ -23391,7 +23391,7 @@ function borderPNG(wmm, hmm) {
   }
   const d = c.toDataURL('image/png'); borderPNG.c = { k: key, d }; return d;
 }
-const BOOKFAM = { Martel: "'Martel','Tiro Devanagari Hindi',serif", Tiro: "'Tiro Devanagari Hindi',serif", Noto: "'Noto Sans Devanagari',sans-serif", Hind: "'Hind',sans-serif", Kokila: "'Kokila','Tiro Devanagari Hindi',serif" };
+const BOOKFAM = { Martel: "'Martel','Tiro Devanagari Hindi',serif", Tiro: "'Tiro Devanagari Hindi',serif", Noto: "'Noto Sans Devanagari',Arial,sans-serif", Hind: "'Hind',sans-serif", Kokila: "'Kokila','Tiro Devanagari Hindi',serif" };
 async function loadBookFont() { const f = BOOKFAM[S.bookFont] || BOOKFAM.Martel; try { for (const w of [400, 600, 700]) await document.fonts.load(w + ' 16px ' + f, 'कA'); } catch (e) {} }
 function colWmm() { const [w] = PAPER[S.paper] || PAPER.A4; const c = +S.cols || 2; return (w - LR() * 2 - BM.gap * (c - 1)) / c; }
 function bookOptCols(otxt, fam, pt) {
@@ -23830,7 +23830,7 @@ const ED = (() => {
   // typing inside the book
   let typT = 0;
   wrap().addEventListener('beforeinput', e => { if (!E.on) return; const now = Date.now(); if (now - typT > 1200) push(); typT = now; });
-  wrap().addEventListener('input', () => { if (E.on) { mark(); check(); } });
+  wrap().addEventListener('input', () => { if (E.on) { fitEx(wrap()); mark(); check(); } });
   wrap().addEventListener('keydown', e => {
     if (!E.on) return;
     if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z') { e.preventDefault(); $('[data-ed="undo"]').click(); }
@@ -24117,6 +24117,21 @@ async function makePDF() {
 
 
 /* ---------- PDF without print (pages drawn as images) ---------- */
+// exam / year lines in the book: always one line, shrink the letters if the line is too long
+function fitEx(root) {
+  (root || document).querySelectorAll('.pc .bex, .pgbox .bex').forEach(x => {
+    if (x.dataset.fit) { x.style.fontSize = ''; delete x.dataset.fit; }
+    let c = x.parentElement; while (c && /^inline/.test(getComputedStyle(c).display)) c = c.parentElement;
+    if (!c) return;
+    for (let k = 0; k < 4; k++) {
+      const cr = c.getBoundingClientRect(), er = x.getBoundingClientRect(), pr = parseFloat(getComputedStyle(c).paddingRight) || 0;
+      const a = cr.right - pr * (cr.width / (c.offsetWidth || cr.width || 1)) - er.left;
+      if (a <= 0 || er.width <= a + 0.5) break;
+      const cur = parseFloat(getComputedStyle(x).fontSize);
+      x.style.fontSize = Math.max(5, cur * a / er.width * 0.98) + 'px'; x.dataset.fit = '1';
+    }
+  });
+}
 function buildBookPages(ov) {
   const [wmm, hmm] = PAPER[S.paper] || PAPER.A4, mm = 3.7795;
   const PW = wmm * mm, PH = hmm * mm;
@@ -24273,6 +24288,7 @@ function buildBookPages(ov) {
     if (!kids.some(k => k.classList.contains('cont')) && fill(avail)) { let lo = 10, hi = avail; for (let it = 0; it < 14 && hi - lo > 2; it++) { const mid = (lo + hi) / 2; if (fill(mid)) hi = mid; else lo = mid; } fill(hi); }
     else fill(avail);
   }
+  fitEx(host);
   return { pages, host, PW, PH, wmm, hmm };
 }
 async function makePDFImg() {
