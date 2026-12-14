@@ -103,7 +103,7 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
 </head>
 <body>
 <header class="top">
-  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v9.4</span></div>
+  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v9.5</span></div>
   <nav class="tabs" id="tabs">
     <button data-t="paste" class="on">1. पेस्ट</button>
     <button data-t="list">2. सवाल <i id="qcount">0</i></button>
@@ -111,15 +111,43 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
     <button data-t="ppt">4. PPT</button>
     <button data-t="book">5. बुक</button>
   </nav>
-  <button class="libbtn" id="libOpen" title="चैप्टर वाइज़ अपनी फ़ाइलें सेव करें, खोलें, कॉपी करें, कंप्यूटर में बैकअप लें">📁 मेरी फ़ाइलें<small id="libCur"></small></button>
+  <div class="hbtns"><button class="libbtn" id="authBtn" title="Google (Gmail) से लॉगिन — आपकी फ़ाइलें ऑनलाइन सेव रहेंगी">🔑 Google से लॉगिन<small>फ़ाइलें ऑनलाइन सेव करें</small></button>
+  <button class="libbtn" id="libOpen" title="चैप्टर वाइज़ अपनी फ़ाइलें सेव करें, खोलें, कॉपी करें, कंप्यूटर में बैकअप लें">📁 मेरी फ़ाइलें<small id="libCur"></small></button></div>
 </header>
+<div class="libm" id="authM"><div class="libbox" style="max-width:440px">
+  <div class="libhd"><b>🔑 मेरा खाता</b><button class="libx" id="authClose">✕</button></div>
+  <div class="authwho" id="authWho"></div>
+  <p class="cloudSt" style="margin:8px 0;font-size:14px"></p>
+  <p class="libnote" style="margin:0 0 10px">आपके सारे चैप्टर (📁 मेरी फ़ाइलें) और इंस्टीट्यूट की सेटिंग इस Google खाते में ऑनलाइन सेव रहती हैं। किसी भी कंप्यूटर या मोबाइल पर इसी Gmail से लॉगिन करें — सब वहीं मिलेगा।</p>
+  <div class="librow1"><button class="btn sm" id="authSync">☁ अभी सिंक करें</button><button class="btn alt sm" id="authOut">लॉग आउट</button></div>
+</div></div>
 <div class="libm" id="libM"><div class="libbox">
   <div class="libhd"><b>📁 मेरी फ़ाइलें (चैप्टर)</b><button class="libx" id="libClose">✕</button></div>
-  <div class="libnow" id="libNow"></div>
-  <div class="librow1"><button class="btn sm" id="libSave">💾 इस नाम से सेव करें</button><button class="btn sm" id="libNew" style="background:#0f3d2e">➕ नया चैप्टर (इसी फ़ॉर्मेट में)</button></div>
+  <div class="libcloud" id="libCloud"></div><div class="libnow" id="libNow"></div>
+  <div class="librow1"><button class="btn sm" id="libSave">💾 इस नाम से सेव करें</button><button class="btn sm" id="libNew" style="background:#0f3d2e">➕ नया चैप्टर (इसी फ़ॉर्मेट में)</button><button class="btn sm" id="libMerge" style="background:#6a1b9a">📚 कई चैप्टर जोड़कर एक बुक PDF</button></div>
   <div class="liblist" id="libList"></div>
   <div class="libfoot"><button class="btn alt sm" id="libExp">⬇ सारी फ़ाइलें कंप्यूटर में सेव करें (बैकअप)</button><label class="btn alt sm file">⬆ बैकअप फ़ाइल खोलें<input type="file" id="libImp" accept=".pptbook,.json,application/json"></label></div>
   <p class="libnote">ये फ़ाइलें इसी कंप्यूटर के इसी ब्राउज़र में सेव रहती हैं। ब्राउज़र की हिस्ट्री/डेटा साफ़ करने या दूसरे कंप्यूटर पर ले जाने से पहले "⬇ कंप्यूटर में सेव करें" से बैकअप फ़ाइल बना लें, फिर वहाँ "⬆ बैकअप फ़ाइल खोलें" से सब वापस आ जाएगा।</p>
+</div></div>
+<div class="libm" id="mrgM"><div class="libbox">
+  <div class="libhd"><b>📚 कई चैप्टर जोड़कर एक बुक PDF</b><button class="libx" id="mrgClose">✕</button></div>
+  <p class="libnote" style="margin:0 0 8px">जो चैप्टर बुक में चाहिए उन पर ✔ लगाएँ, ↑ ↓ से क्रम ठीक करें। हर चैप्टर नए पेज से अपने ही हेडर-फ़ुटर और डिज़ाइन के साथ आएगा, पेज नंबर पूरी बुक में लगातार चलेंगे।</p>
+  <div class="mrgbar"><button class="btn alt sm" id="mrgAll">✔ सब चुनें</button><button class="btn alt sm" id="mrgNone">सब हटाएँ</button><span id="mrgCnt"></span></div>
+  <div class="liblist" id="mrgList" style="max-height:34vh"></div>
+  <div class="mrgset">
+    <label class="mrgck"><input type="checkbox" id="mrgCover" checked> शुरू में सजा हुआ कवर पेज</label>
+    <label class="mrgck"><input type="checkbox" id="mrgToc" checked> अनुक्रमणिका (Contents) पेज — क्लिक करते ही उस चैप्टर पर पहुँचें</label>
+    <div id="mrgCovBox">
+      <label>बुक का नाम<input id="mrgTitle" placeholder="जैसे: Advance Maths — Geometry"></label>
+      <label>नीचे की लाइन<input id="mrgSub" placeholder="जैसे: SSC, RRB, Bank के पिछले सालों के सवाल"></label>
+      <label>टीचर / इंस्टीट्यूट का नाम<input id="mrgAuth" placeholder="जैसे: BY- SINGHANIYA SIR (EX-12 Year)"></label>
+      <label>मोबाइल / वेबसाइट / YouTube (PDF में क्लिक होगा)<input id="mrgContact" placeholder="जैसे: WhatsApp 6299678602 • pptbook.buxarplot.com"></label>
+      <label>सबसे ऊपर पट्टी में (वैकल्पिक)<input id="mrgTop" placeholder="जैसे: सभी प्रतियोगी परीक्षाओं के लिए"></label>
+      <div class="mrgrow"><span>कवर का रंग</span><span id="mrgCols"></span></div>
+      <div class="mrgrow"><span>लोगो / फ़ोटो</span><span id="mrgLogoV"></span><label class="btn alt sm file">चुनें<input type="file" id="mrgLogo" accept="image/*"></label><button class="btn warn sm" id="mrgLogoDel" style="display:none">हटाएँ</button></div>
+    </div>
+  </div>
+  <div class="librow1"><button class="btn" id="mrgGo">📥 बुक PDF बनाएँ</button></div>
 </div></div>
 <div class="bkask" id="bkAsk"><span id="bkAskT">PPT में बदलाव किया — क्या यही बदलाव बुक/PDF में भी लगाऊँ?</span><button class="btn sm" id="bkYes">हाँ, बुक में भी</button><button class="btn alt sm" id="bkNo">नहीं, सिर्फ़ PPT में</button></div>
 <main>
@@ -136,6 +164,18 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
 .libit{display:flex;gap:6px;align-items:center;padding:8px 10px;border-bottom:1px solid #eee;flex-wrap:wrap}.libit:last-child{border-bottom:0}.libit.cur{background:#fffbe6}
 .libit b{flex:1;min-width:140px}.libit small{color:#777;font-size:12px;width:100%}.libit button{border:1px solid #cfd8d3;background:#fff;border-radius:7px;padding:4px 8px;cursor:pointer;font:inherit;font-size:13px}
 .libempty{padding:16px;color:#777;text-align:center}.libnote{font-size:12.5px;color:#666;margin:8px 0 0}
+.mrgbar{display:flex;gap:8px;align-items:center;margin:4px 0 8px}.mrgbar span{font-size:13px;color:#555;margin-left:auto}
+.mrgit{display:flex;gap:8px;align-items:center;padding:7px 10px;border-bottom:1px solid #eee}.mrgit:last-child{border-bottom:0}.mrgit.on{background:#f0f7f3}
+.mrgit label{flex:1;display:flex;gap:8px;align-items:center;cursor:pointer;margin:0}.mrgit small{color:#777;font-size:12px;white-space:nowrap}.mrgit .no{min-width:22px;text-align:center;font-weight:700;color:#0f3d2e}
+.mrgit button{border:1px solid #cfd8d3;background:#fff;border-radius:7px;width:30px;height:28px;cursor:pointer}
+.mrgset{margin:10px 0;display:grid;gap:6px}.mrgck{display:flex;gap:8px;align-items:center;font-size:14px;margin:0}
+#mrgCovBox{display:grid;gap:6px;border:1px solid #e3e3e3;border-radius:10px;padding:10px}#mrgCovBox label{font-size:13px;color:#444;display:grid;gap:3px;margin:0}#mrgCovBox input:not([type=file]){padding:7px 9px;border:1px solid #cfd8d3;border-radius:8px;font:inherit;font-size:14px}
+.mrgrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:#444}.mrgrow img{height:34px;border-radius:4px}
+.mrgcol{width:26px;height:26px;border-radius:50%;border:2px solid #fff;outline:1.5px solid #ccc;cursor:pointer}.mrgcol.on{outline:3px solid #111}
+.hbtns{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}.hbtns .libbtn{margin-left:0}
+#authBtn.in{flex-direction:row;gap:7px;text-align:left}#authBtn img{width:30px;height:30px;border-radius:50%}#authBtn span{display:flex;flex-direction:column;line-height:1.15}#authBtn .cloudSt{max-width:150px}
+.authwho{display:flex;gap:12px;align-items:center;font-size:15px}.authwho img{width:48px;height:48px;border-radius:50%}
+.libcloud{background:#eef4ff;border:1px solid #cfdcf5;border-radius:10px;padding:8px 12px;margin-bottom:10px;font-size:13.5px;line-height:1.5}.libcloud .cloudSt{display:block;font-size:12.5px}
 .bkask{position:fixed;left:50%;transform:translateX(-50%);bottom:74px;z-index:9000;background:#1b2a4a;color:#fff;border-radius:12px;padding:10px 14px;display:none;gap:8px;align-items:center;flex-wrap:wrap;box-shadow:0 6px 24px #0006;max-width:94vw;font-size:14px}.bkask.on{display:flex}.bkask .btn.alt{background:#fff;color:#1b2a4a}
 #paste textarea{min-height:200px;font-size:15px}
 .chips.big button{flex:1;min-width:150px;min-height:64px;border-radius:12px;font-size:16px;text-align:left;padding:8px 14px}
@@ -22398,11 +22438,11 @@ const IDB = (() => { let dbp; const open = () => dbp || (dbp = new Promise((res,
   return { get: k => open().then(db => new Promise(res => { const t = db.transaction('kv').objectStore('kv').get(k); t.onsuccess = () => res(t.result); t.onerror = () => res(null); })).catch(() => null),
     set: (k, v) => open().then(db => new Promise(res => { const tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').put(v, k); tx.oncomplete = () => res(true); tx.onerror = () => res(false); tx.onabort = () => res(false); })).catch(() => false) }; })();
 function saveSt(ok, ts) { const t = new Date(ts || Date.now()), hm = t.getHours() + ':' + String(t.getMinutes()).padStart(2, '0'); document.querySelectorAll('.saveSt').forEach(x => { x.textContent = ok ? `✔ सेव है (${hm})` : '⚠ सेव नहीं हो पाया'; x.style.color = ok ? '#1b5e20' : '#b71c1c'; }); }
-var BOOKKEEP = null, CURTAB = 'paste', LIBCUR = null;
+var BOOKKEEP = null, CURTAB = 'paste', LIBCUR = null; var BOOKPGOFF = 0, MERGING = false, CLOUD = { uid: null };
 function getS() { return S; }
 function syncS() { return CURTAB === 'book' && S.bookOv && Object.keys(S.bookOv).length ? Object.assign({}, S, S.bookOv) : S; }
 function save(now) {
-  clearTimeout(saveT);
+  clearTimeout(saveT); if (MERGING) return;
   const go = () => {
     const ts = Date.now(); let ok = true; const S = BOOKKEEP || window.__noS || getS();
     try { localStorage.setItem(KEY, JSON.stringify({ S, Q, ts })); } catch (e) { ok = false; try { localStorage.setItem(KEY, JSON.stringify({ S: Object.assign({}, S, { bgImg: null }), Q: Q.map(q => Object.assign({}, q, { img: null })), ts: 0 })); } catch (e2) {} }
@@ -24185,7 +24225,7 @@ function buildBookPages(ov) {
   const strip = (a, c, z) => `<span>${esc(a)}</span><span style="font-weight:700">${esc(c)}</span><span>${esc(z)}</span>`;
   const pages = [];
   const newPage = () => {
-    const n = pages.length + 1;
+    const n = pages.length + 1 + (BOOKPGOFF || 0);
     const pg = document.createElement('div');
     pg.style.cssText = `width:${PW}px;height:${PH}px;position:relative;background:#fff;overflow:hidden;font:${b.wt} ${b.pt}pt/${+S.bookLH || 1.45} ${b.fam};margin:0;${bookVars()}`;
     const E0 = CE() * mm, L0 = LR() * mm;
@@ -24684,14 +24724,14 @@ $('#fillBk').onclick = () => { if (!$('#bwrap').children.length) return toast('�
 /* ---------- my files (chapter-wise library) — kept in this browser (IndexedDB) + backup file on the computer ---------- */
 const LIBK = 'lib_index';
 async function libIndex() { return (await IDB.get(LIBK)) || []; }
-async function libPut(id, name, S1, Q1) { const L = await libIndex(); const it = L.find(x => x.id === id); const meta = { id, name, ts: Date.now(), n: (Q1 || []).filter(q => !q.kind).length }; if (it) Object.assign(it, meta); else L.unshift(meta); await IDB.set('lib_' + id, { S: S1, Q: Q1 }); await IDB.set(LIBK, L); }
+async function libPut(id, name, S1, Q1) { const L = await libIndex(); const it = L.find(x => x.id === id); const meta = { id, name, ts: Date.now(), n: (Q1 || []).filter(q => !q.kind).length }; if (!it && CLOUD.uid) meta.uid = CLOUD.uid; if (it) Object.assign(it, meta); else L.unshift(meta); await IDB.set('lib_' + id, { S: S1, Q: Q1 }); await IDB.set(LIBK, L); if (CLOUD.uid && (it || meta).uid === CLOUD.uid) cloudQ(id); }
 function libSetCur(c) { LIBCUR = c; try { localStorage.setItem(KEY + '_cur', JSON.stringify(c || null)); } catch (e) {} $('#libCur').textContent = c ? c.name : ''; }
 try { const c = JSON.parse(localStorage.getItem(KEY + '_cur') || 'null'); if (c && c.id) libSetCur(c); } catch (e) {}
 const libSnap = () => JSON.parse(JSON.stringify({ S, Q }));
 const libId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 function libLoad(d, c) { S = Object.assign({}, DEF, d.S); migS(); try { fixImgs(S, 'titleImgs'); } catch (e) {} Q = d.Q || []; BKSNAP = null; BKPEND = {}; libSetCur(c); syncInputs(); try { renderTpls(); } catch (e) {} ED.edited = false; changed(true); if (tab === 'book') applyBook(true); }
 async function libRender() {
-  const L = await libIndex();
+  const L = libVis(await libIndex()); authUI();
   $('#libNow').innerHTML = LIBCUR ? `अभी खुला चैप्टर: <b>${esc(LIBCUR.name)}</b> — इसमें जो भी बदलाव करेंगे, अपने-आप इसी नाम में सेव होता रहेगा।` : 'अभी जो खुला है उसका कोई नाम नहीं है — "💾 इस नाम से सेव करें" दबाकर चैप्टर का नाम दें।';
   $('#libList').innerHTML = L.length ? L.map(x => `<div class="libit${LIBCUR && LIBCUR.id === x.id ? ' cur' : ''}" data-id="${x.id}"><b>${esc(x.name)}</b><button data-l="open">📂 खोलें</button><button data-l="copy">⧉ कॉपी</button><button data-l="ren">✎ नाम</button><button data-l="dl">⬇</button><button data-l="del" style="color:#b3261e">✕</button><small>${x.n} सवाल · ${new Date(x.ts).toLocaleString('hi-IN')}</small></div>`).join('') : '<div class="libempty">अभी कोई फ़ाइल सेव नहीं है।</div>';
 }
@@ -24701,7 +24741,7 @@ $('#libClose').onclick = () => $('#libM').classList.remove('on');
 $('#libM').onclick = e => { if (e.target.id === 'libM') $('#libM').classList.remove('on'); };
 $('#libSave').onclick = async () => {
   const n = prompt('चैप्टर का नाम (इसी नाम से PDF/PPT भी डाउनलोड होगी):', LIBCUR ? LIBCUR.name : (S.title || '')); if (!n || !n.trim()) return;
-  const L = await libIndex(), same = L.find(x => x.name === n.trim());
+  const L = libVis(await libIndex()), same = L.find(x => x.name === n.trim());
   const c = same ? { id: same.id, name: same.name } : (LIBCUR && LIBCUR.name === n.trim() ? LIBCUR : { id: libId(), name: n.trim() });
   const d = libSnap(); await libPut(c.id, c.name, d.S, d.Q); libSetCur(c); libRender(); toast('"' + c.name + '" सेव हो गया');
 };
@@ -24716,13 +24756,13 @@ $('#libList').onclick = async e => {
   const d = await IDB.get('lib_' + id); const a = b.dataset.l;
   if (a === 'open') { if (!d) return toast('फ़ाइल नहीं मिली'); if (LIBCUR && LIBCUR.id !== id) { const c0 = libSnap(); await libPut(LIBCUR.id, LIBCUR.name, c0.S, c0.Q); } libLoad(d, { id, name: it.name }); $('#libM').classList.remove('on'); toast('"' + it.name + '" खुल गया'); return; }
   if (a === 'copy') { const n = prompt('कॉपी का नाम:', it.name + ' (कॉपी)'); if (!n || !n.trim()) return; await libPut(libId(), n.trim(), d.S, d.Q); }
-  if (a === 'ren') { const n = prompt('नया नाम:', it.name); if (!n || !n.trim()) return; it.name = n.trim(); await IDB.set(LIBK, L); if (LIBCUR && LIBCUR.id === id) libSetCur({ id, name: it.name }); }
+  if (a === 'ren') { const n = prompt('नया नाम:', it.name); if (!n || !n.trim()) return; it.name = n.trim(); await IDB.set(LIBK, L); if (CLOUD.uid && it.uid === CLOUD.uid) cloudQ(id, true); if (LIBCUR && LIBCUR.id === id) libSetCur({ id, name: it.name }); }
   if (a === 'dl') { dlJSON({ app: 'pptbook', v: 1, files: [{ name: it.name, ts: it.ts, S: d.S, Q: d.Q }] }, it.name + '.pptbook'); return; }
-  if (a === 'del') { if (!confirm('"' + it.name + '" हमेशा के लिए हटा दें? (पहले ⬇ से कंप्यूटर में सेव कर सकते हैं)')) return; await IDB.set(LIBK, L.filter(x => x.id !== id)); await IDB.set('lib_' + id, null); if (LIBCUR && LIBCUR.id === id) libSetCur(null); }
+  if (a === 'del') { if (!confirm('"' + it.name + '" हमेशा के लिए हटा दें? (पहले ⬇ से कंप्यूटर में सेव कर सकते हैं)')) return; await IDB.set(LIBK, L.filter(x => x.id !== id)); await IDB.set('lib_' + id, null); if (CLOUD.uid && it.uid === CLOUD.uid) cloudDel(id); if (LIBCUR && LIBCUR.id === id) libSetCur(null); }
   libRender();
 };
 $('#libExp').onclick = async () => {
-  const L = await libIndex(), files = [];
+  const L = libVis(await libIndex()), files = [];
   for (const x of L) { const d = await IDB.get('lib_' + x.id); if (d) files.push({ name: x.name, ts: x.ts, S: d.S, Q: d.Q }); }
   if (!LIBCUR) files.push(Object.assign({ name: 'बिना नाम (अभी खुला)', ts: Date.now() }, libSnap()));
   let prof = null; try { prof = JSON.parse(localStorage.getItem(KEY + '_profiles') || 'null'); } catch (e) {}
@@ -24739,6 +24779,321 @@ $('#libImp').onchange = async e => {
   if (d.profiles && !localStorage.getItem(KEY + '_profiles')) try { localStorage.setItem(KEY + '_profiles', JSON.stringify(d.profiles)); } catch (er) {}
   libRender(); toast(n + ' फ़ाइलें वापस आ गईं — "📂 खोलें" दबाएँ');
 };
+/* ---------- many chapters → one decorated book PDF (cover + contents + continuous page numbers) ---------- */
+const MRGK = KEY + '_mrg', MRGC = ['#b3261e', '#1a3c8f', '#0f5132', '#6a1b9a', '#c2410c', '#00796b', '#8d6e00', '#111111'], MRGF = ['Title', 'Sub', 'Auth', 'Contact', 'Top'];
+let MRG = { sel: [], order: [], color: '', logo: null, cover: true, toc: true };
+try { Object.assign(MRG, JSON.parse(localStorage.getItem(MRGK) || '{}')); } catch (e) {}
+function mrgSave() {
+  MRGF.forEach(k => MRG[k] = $('#mrg' + k).value.trim()); MRG.cover = $('#mrgCover').checked; MRG.toc = $('#mrgToc').checked;
+  try { localStorage.setItem(MRGK, JSON.stringify(MRG)); } catch (e) { try { localStorage.setItem(MRGK, JSON.stringify(Object.assign({}, MRG, { logo: null }))); } catch (e2) {} }
+}
+async function mrgRender() {
+  const L = libVis(await libIndex()), ids = L.map(x => x.id);
+  MRG.order = (MRG.order || []).filter(id => ids.includes(id)); ids.forEach(id => { if (!MRG.order.includes(id)) MRG.order.push(id); });
+  MRG.sel = (MRG.sel || []).filter(id => ids.includes(id));
+  const on = MRG.order.filter(id => MRG.sel.includes(id));
+  $('#mrgList').innerHTML = MRG.order.length ? MRG.order.map(id => { const x = L.find(y => y.id === id), k = on.indexOf(id); return `<div class="mrgit${k >= 0 ? ' on' : ''}" data-id="${id}"><span class="no">${k >= 0 ? k + 1 : ''}</span><label><input type="checkbox"${k >= 0 ? ' checked' : ''}><b>${esc(x.name)}</b></label><small>${x.n || 0} सवाल</small><button data-m="up" title="ऊपर">↑</button><button data-m="dn" title="नीचे">↓</button></div>`; }).join('')
+    : '<div class="libempty">अभी कोई फ़ाइल सेव नहीं है। पहले "📁 मेरी फ़ाइलें" में "💾 इस नाम से सेव करें" से चैप्टर सेव करें।</div>';
+  const nq = on.reduce((a, id) => a + ((L.find(y => y.id === id) || {}).n || 0), 0);
+  $('#mrgCnt').textContent = on.length ? on.length + ' चैप्टर चुने • ' + nq + ' सवाल' : 'कोई चैप्टर नहीं चुना';
+  $('#mrgCols').innerHTML = MRGC.map(c => `<button class="mrgcol${(MRG.color || MRGC[0]) === c ? ' on' : ''}" data-mc="${c}" style="background:${c}"></button>`).join('') + `<input type="color" id="mrgColP" value="${MRG.color || MRGC[0]}" title="कोई भी रंग" style="width:34px;height:28px;padding:0;border:0">`;
+  $('#mrgLogoV').innerHTML = MRG.logo ? `<img src="${MRG.logo.d}" alt="">` : '<small style="color:#888">नहीं</small>'; $('#mrgLogoDel').style.display = MRG.logo ? '' : 'none';
+  $('#mrgCovBox').style.display = $('#mrgCover').checked ? '' : 'none';
+}
+$('#libMerge').onclick = async () => {
+  MRGF.forEach(k => $('#mrg' + k).value = MRG[k] || ''); $('#mrgCover').checked = MRG.cover !== false; $('#mrgToc').checked = MRG.toc !== false;
+  if (LIBCUR) { const d = libSnap(); await libPut(LIBCUR.id, LIBCUR.name, d.S, d.Q); }
+  $('#libM').classList.remove('on'); $('#mrgM').classList.add('on'); mrgRender();
+};
+$('#mrgClose').onclick = () => { mrgSave(); $('#mrgM').classList.remove('on'); };
+$('#mrgM').onclick = e => { if (e.target.id === 'mrgM') { mrgSave(); $('#mrgM').classList.remove('on'); } };
+$('#mrgList').onclick = e => {
+  const it = e.target.closest('.mrgit'); if (!it) return; const id = it.dataset.id, b = e.target.closest('button[data-m]');
+  if (b) { const i = MRG.order.indexOf(id), j = i + (b.dataset.m === 'up' ? -1 : 1); if (j < 0 || j >= MRG.order.length) return; [MRG.order[i], MRG.order[j]] = [MRG.order[j], MRG.order[i]]; }
+  else if (e.target.matches('input[type=checkbox]')) { MRG.sel = MRG.sel.filter(x => x !== id); if (e.target.checked) MRG.sel.push(id); }
+  else return;
+  mrgSave(); mrgRender();
+};
+$('#mrgAll').onclick = () => { MRG.sel = MRG.order.slice(); mrgSave(); mrgRender(); };
+$('#mrgNone').onclick = () => { MRG.sel = []; mrgSave(); mrgRender(); };
+$('#mrgCover').onchange = () => { mrgSave(); mrgRender(); };
+$('#mrgToc').onchange = () => mrgSave();
+$('#mrgCols').onclick = e => { const b = e.target.closest('[data-mc]'); if (!b) return; MRG.color = b.dataset.mc; mrgSave(); mrgRender(); };
+$('#mrgCols').onchange = e => { if (e.target.id === 'mrgColP') { MRG.color = e.target.value; mrgSave(); mrgRender(); } };
+$('#mrgLogo').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; MRG.logo = await loadImg(f, 700, true); mrgSave(); mrgRender(); };
+$('#mrgLogoDel').onclick = () => { MRG.logo = null; mrgSave(); mrgRender(); };
+$('#mrgGo').onclick = () => mrgBuild();
+
+const mrgTint = (c, a) => { let h = String(c || '#000').replace('#', ''); if (h.length === 3) h = h.split('').map(x => x + x).join(''); const n = parseInt(h, 16) || 0; return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; };
+const mrgWords = lang => lang === 'en' ? { ch: 'Chapters', q: 'Questions', qs: 'Qs', toc: 'Contents', no: 'No.', name: 'Chapter', pg: 'Page', tip: 'Click a chapter to go to its page' }
+  : { ch: 'चैप्टर', q: 'सवाल', qs: 'सवाल', toc: lang === 'both' ? 'अनुक्रमणिका / Contents' : 'अनुक्रमणिका', no: 'क्रम', name: 'चैप्टर', pg: 'पेज', tip: 'किसी भी चैप्टर पर क्लिक करें — सीधे उसी पेज पर पहुँचेंगे' };
+function mrgFrame(C, thin) {
+  const o = 8, w = thin ? .9 : 1.4, d = (o + w / 2 - 3) + 'mm';
+  const dia = (a, b) => `<div style="position:absolute;${a}:${d};${b}:${d};width:6mm;height:6mm;background:${C};transform:rotate(45deg)"></div>`;
+  return `<div style="position:absolute;inset:${o}mm;border:${w}mm solid ${C}"></div><div style="position:absolute;inset:${o + 3}mm;border:.35mm solid ${C}"></div>` + dia('left', 'top') + dia('right', 'top') + dia('left', 'bottom') + dia('right', 'bottom');
+}
+function mrgPage(PW, PH, fam, inner) { const pg = document.createElement('div'); pg.style.cssText = `width:${PW}px;height:${PH}px;position:relative;background:#fff;overflow:hidden;font-family:${fam};color:#222;margin:0`; pg.innerHTML = inner; return pg; }
+function mrgCover(PW, PH, fam, C, I, W) {
+  const t = I.title, tl = t.length, tsz = tl <= 16 ? 40 : tl <= 28 ? 33 : tl <= 44 ? 27 : 22;
+  return mrgPage(PW, PH, fam, `<div style="position:absolute;inset:0;background:${mrgTint(C, .07)}"></div>${mrgFrame(C)}
+    ${I.top ? `<div style="position:absolute;left:11mm;right:11mm;top:11mm;background:${C};color:#fff;text-align:center;padding:3mm 4mm;font-weight:700;font-size:13pt;line-height:1.3">${esc(I.top)}</div>` : ''}
+    <div style="position:absolute;left:20mm;right:20mm;top:${I.top ? 30 : 16}mm;bottom:${I.auth || I.contact ? 46 : 18}mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+      ${I.logo ? `<img src="${I.logo.d}" style="max-height:40mm;max-width:70mm;margin-bottom:8mm">` : ''}
+      <div style="font-weight:700;font-size:${tsz}pt;line-height:1.25;color:${C}">${esc(t)}</div>
+      <div style="display:flex;align-items:center;gap:3mm;width:72%;margin:7mm 0 6mm"><span style="flex:1;height:.6mm;background:${C}"></span><span style="width:3.6mm;height:3.6mm;background:${C};transform:rotate(45deg)"></span><span style="flex:1;height:.6mm;background:${C}"></span></div>
+      ${I.sub ? `<div style="font-size:15pt;line-height:1.4;color:#333;font-weight:600">${esc(I.sub)}</div>` : ''}
+      <div style="margin-top:9mm;border:.5mm solid ${C};color:${C};border-radius:20mm;padding:2mm 8mm;font-weight:700;font-size:12.5pt;background:#fff">${I.nch} ${W.ch} • ${I.nq} ${W.q}</div>
+    </div>
+    ${I.auth || I.contact ? `<div style="position:absolute;left:11mm;right:11mm;bottom:11mm;background:${C};color:#fff;text-align:center;padding:4mm 5mm;line-height:1.35">${I.auth ? `<div style="font-weight:700;font-size:16pt">${esc(I.auth)}</div>` : ''}${I.contact ? `<div style="font-size:11.5pt;margin-top:1mm">${esc(I.contact)}</div>` : ''}</div>` : ''}`);
+}
+const MRG_ROW = 11, MRG_TOP = 44, MRG_BOT = 26;
+const mrgRowsPer = hmm => Math.max(5, Math.floor((hmm - MRG_TOP - MRG_BOT) / MRG_ROW));
+function mrgToc(PW, PH, fam, C, rows, W, k, nT) {
+  return mrgPage(PW, PH, fam, `${mrgFrame(C, true)}
+    <div style="position:absolute;left:20mm;right:20mm;top:19mm;text-align:center"><div style="font-weight:700;font-size:24pt;color:${C};line-height:1.2">${esc(W.toc)}${nT > 1 ? ` <span style="font-size:13pt">(${k + 1}/${nT})</span>` : ''}</div>
+      <div style="display:flex;align-items:center;gap:3mm;width:50%;margin:3mm auto 0"><span style="flex:1;height:.5mm;background:${C}"></span><span style="width:3mm;height:3mm;background:${C};transform:rotate(45deg)"></span><span style="flex:1;height:.5mm;background:${C}"></span></div></div>
+    <div style="position:absolute;left:20mm;right:20mm;top:${MRG_TOP - 7}mm;height:6mm;display:flex;align-items:center;gap:4mm;font-size:9.5pt;color:#777;font-weight:600"><span style="width:9mm;text-align:center">${W.no}</span><span style="flex:1">${W.name}</span><span>${W.qs}</span><span style="width:16mm;text-align:right">${W.pg}</span></div>
+    ${rows.map((r, i) => `<div data-pg="${r.pdfPg}" style="position:absolute;left:20mm;right:20mm;top:${MRG_TOP + i * MRG_ROW}mm;height:${MRG_ROW}mm;display:flex;align-items:center;gap:4mm;border-bottom:.3mm dotted #b8b8b8">
+      <span style="width:9mm;height:9mm;border-radius:50%;background:${C};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11pt;flex:none">${r.no}</span>
+      <span style="flex:1;font-weight:700;font-size:13pt;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.name)}</span>
+      <span style="font-size:10.5pt;color:#666;white-space:nowrap">${r.n} ${W.qs}</span>
+      <span style="width:16mm;text-align:right;font-weight:700;font-size:13pt;color:${C}">${r.pg}</span></div>`).join('')}
+    <div style="position:absolute;left:20mm;right:20mm;bottom:15mm;text-align:center;font-size:9pt;color:#888">${esc(W.tip)}</div>`);
+}
+// draw page elements into the pdf (2× picture per page) + clickable links; st.n = pages already in the pdf
+async function mrgRaster(pdf, st, pages, host, PW, PH, wmm, hmm, msg) {
+  const SC = 2, per = 4, orient = hmm > wmm ? 'portrait' : 'landscape';
+  for (let g = 0; g < pages.length; g += per) {
+    if (msg) $('#busy').textContent = msg(Math.min(g + per, pages.length), pages.length);
+    const grp = document.createElement('div'); grp.style.cssText = `width:${PW}px;background:#fff`;
+    const part = pages.slice(g, g + per); part.forEach(p => grp.appendChild(p)); host.appendChild(grp);
+    const cv = await html2canvas(grp, { scale: SC, backgroundColor: '#ffffff', logging: false, width: PW, height: grp.offsetHeight, windowWidth: PW + 20 });
+    const ph = Math.round(PH * SC), pw = Math.round(PW * SC), base = st.n;
+    for (let j = 0; j < part.length && j * ph < cv.height - 2; j++) {
+      const sl = document.createElement('canvas'); sl.width = pw; sl.height = ph;
+      sl.getContext('2d').drawImage(cv, 0, j * ph, pw, ph, 0, 0, pw, ph);
+      if (st.n) pdf.addPage([wmm, hmm], orient);
+      pdf.addImage(sl.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, wmm, hmm); st.n++;
+    }
+    part.forEach((p, k) => {
+      try {
+        pdf.setPage(base + k + 1); pdfLinks(pdf, p, wmm, hmm);
+        const R = p.getBoundingClientRect(), sx = wmm / R.width, sy = hmm / R.height;
+        p.querySelectorAll('[data-pg]').forEach(r => { const c = r.getBoundingClientRect(); pdf.link((c.left - R.left) * sx, (c.top - R.top) * sy, c.width * sx, c.height * sy, { pageNumber: +r.dataset.pg }); });
+      } catch (e) { console.warn(e); }
+    });
+    pdf.setPage(pdf.getNumberOfPages());
+    grp.remove();
+  }
+}
+async function mrgBuild() {
+  mrgSave();
+  const ids = MRG.order.filter(id => MRG.sel.includes(id)); if (!ids.length) return toast('पहले ✔ लगाकर चैप्टर चुनें');
+  if (LIBCUR) { const d = libSnap(); await libPut(LIBCUR.id, LIBCUR.name, d.S, d.Q); }
+  save(true);
+  const L = await libIndex(), ch = [];
+  for (const id of ids) { const it = L.find(x => x.id === id), d = await IDB.get('lib_' + id); if (it && d && d.S) ch.push({ id, name: it.name, d, n: (d.Q || []).filter(q => !q.kind).length }); }
+  if (!ch.length) return toast('चुनी हुई फ़ाइलें नहीं मिलीं');
+  if (ch.some(c => !(c.d.Q || []).length)) { const e = ch.filter(c => !(c.d.Q || []).length).map(c => c.name).join(', '); if (!confirm('इन चैप्टर में अभी कोई सवाल नहीं है: ' + e + '\nफिर भी बुक बनाऊँ? (ये छोड़ दिए जाएँगे)')) return; }
+  const list = ch.filter(c => (c.d.Q || []).length); if (!list.length) return;
+  $('#mrgM').classList.remove('on');
+  const bz = $('#busy'); bz.style.display = 'flex'; bz.textContent = 'बुक की तैयारी…';
+  const keep = { S, Q, BKSNAP, BKPEND }; MERGING = true;
+  const inCh = async c => { S = Object.assign({}, DEF, JSON.parse(JSON.stringify(c.d.S))); migS(); try { fixImgs(S, 'titleImgs'); } catch (e) {} Q = JSON.parse(JSON.stringify(c.d.Q || [])); Q.forEach(q => { q.id = uid++; }); await loadBookFont(); await document.fonts.ready; };
+  try {
+    // 1) count each chapter's pages
+    for (let i = 0; i < list.length; i++) {
+      const c = list[i]; bz.textContent = `बुक की तैयारी… चैप्टर ${i + 1} / ${list.length}`; await inCh(c); BOOKPGOFF = 0;
+      const R = asBook(buildBookPages)(); c.pages = R.pages.length; c.wmm = R.wmm; c.hmm = R.hmm; R.host.remove();
+      await new Promise(r => setTimeout(r, 0));
+    }
+    await inCh(list[0]);
+    const F = list[0], fam = BOOKFAM[S.bookFont] || BOOKFAM.Noto, C = MRG.color || MRGC[0], W = mrgWords(S.lang), mm = 3.7795;
+    const wmm = F.wmm, hmm = F.hmm, PW = wmm * mm, PH = hmm * mm, per = mrgRowsPer(hmm);
+    const nToc = MRG.toc ? Math.ceil(list.length / per) : 0, nFront = (MRG.cover ? 1 : 0) + nToc;
+    let p = 1; list.forEach(c => { c.start = p; p += c.pages; });
+    const pdf = new jspdf.jsPDF({ unit: 'mm', format: [wmm, hmm], orientation: hmm > wmm ? 'portrait' : 'landscape' });
+    const st = { n: 0 }, host = document.createElement('div'); host.style.cssText = 'position:fixed;left:-99999px;top:0;'; document.body.appendChild(host);
+    try {
+      const front = [];
+      if (MRG.cover) front.push(mrgCover(PW, PH, fam, C, { title: MRG.Title || S.title || (S.lang === 'en' ? 'Question Bank' : 'प्रश्न बैंक'), sub: MRG.Sub, auth: MRG.Auth, contact: MRG.Contact, top: MRG.Top, logo: MRG.logo, nch: list.length, nq: list.reduce((a, c) => a + c.n, 0) }, W));
+      for (let k = 0; k < nToc; k++) front.push(mrgToc(PW, PH, fam, C, list.slice(k * per, (k + 1) * per).map((c, i) => ({ no: k * per + i + 1, name: c.name, n: c.n, pg: c.start, pdfPg: nFront + c.start })), W, k, nToc));
+      if (front.length) { bz.textContent = 'कवर और अनुक्रमणिका बन रही है…'; await mrgRaster(pdf, st, front, host, PW, PH, wmm, hmm); }
+    } finally { host.remove(); }
+    // 2) every chapter, page numbers carry on from the previous one
+    for (let i = 0; i < list.length; i++) {
+      const c = list[i]; await inCh(c); BOOKPGOFF = c.start - 1;
+      const R = asBook(buildBookPages)(); BOOKPGOFF = 0;
+      try { await mrgRaster(pdf, st, R.pages, R.host, R.PW, R.PH, R.wmm, R.hmm, (a, b) => `बुक PDF बन रही है… चैप्टर ${i + 1} / ${list.length} (${c.name}) — पेज ${a} / ${b}`); }
+      finally { R.host.remove(); }
+    }
+    bz.textContent = 'फ़ाइल बन रही है…';
+    try { pdf.setProperties({ title: MRG.Title || '' }); } catch (e) {}
+    const nm = (MRG.Title || (list.length > 1 ? list[0].name + ' + ' + (list.length - 1) : list[0].name) || 'Book').replace(/[^\p{L}\p{M}\p{N} ._-]+/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 60) || 'Book';
+    window.__mrgPages = pdf.getNumberOfPages();
+    await saveFile(pdf.output('blob'), nm + '.pdf');
+    bz.style.display = 'none'; toast('बुक PDF बन गई — ' + pdf.getNumberOfPages() + ' पेज');
+  } catch (err) { console.error(err); bz.style.display = 'none'; alertBox('बुक PDF नहीं बन पाई (' + (err && err.message || err) + ') — यह संदेश दबाकर बंद करें, फिर दोबारा कोशिश करें।'); }
+  finally { S = keep.S; Q = keep.Q; BKSNAP = keep.BKSNAP; BKPEND = keep.BKPEND; BOOKPGOFF = 0; MERGING = false; loadBookFont(); }
+}
+/* ---------- Google (Gmail) login + my files online (Firebase Auth + Firestore, free plan) ---------- */
+// files stay in this browser as before; when logged in, every chapter is also kept in the person's account: users/{uid}/files/{id} (+ parts/{k})
+const FBCFG = null; // Firebase web config of the pptbook project (filled once the project is made)
+const FBV = '10.14.1', CHUNK = 300000;
+const libVis = L => L.filter(x => !x.uid || (CLOUD.uid && x.uid === CLOUD.uid));
+const cloudOn = () => !!(CLOUD.uid && CLOUD.db);
+function fbLoad() {
+  if (window.firebase && firebase.firestore && firebase.auth) return Promise.resolve();
+  const one = n => new Promise((res, rej) => { const s = document.createElement('script'); s.src = `https://www.gstatic.com/firebasejs/${FBV}/firebase-${n}-compat.js`; s.onload = res; s.onerror = () => rej(new Error('इंटरनेट नहीं है या Google की फ़ाइल नहीं खुली')); document.head.appendChild(s); });
+  return one('app').then(() => one('auth')).then(() => one('firestore'));
+}
+async function fbInit() {
+  if (CLOUD.auth) return CLOUD.auth;
+  if (!FBCFG) throw new Error('लॉगिन अभी चालू नहीं हुआ है');
+  await fbLoad();
+  const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(FBCFG);
+  CLOUD.auth = app.auth(); CLOUD.db = app.firestore();
+  CLOUD.auth.onAuthStateChanged(u => cloudUser(u));
+  return CLOUD.auth;
+}
+const cloudCol = () => CLOUD.db.collection('users').doc(CLOUD.uid).collection('files');
+async function cloudPutNow(id) {
+  if (!cloudOn()) return;
+  const L = await libIndex(), it = L.find(x => x.id === id); if (!it || it.uid !== CLOUD.uid) return;
+  const d = await IDB.get('lib_' + id); if (!d) return;
+  const js = JSON.stringify(d), parts = Math.max(1, Math.ceil(js.length / CHUNK)), ref = cloudCol().doc(id);
+  const old = await ref.get().catch(() => null), oldParts = old && old.exists ? (old.data().parts || 0) : 0;
+  for (let k = 0; k < parts; k++) await ref.collection('parts').doc(String(k)).set({ d: js.slice(k * CHUNK, (k + 1) * CHUNK) });
+  await ref.set({ name: it.name, ts: it.ts, n: it.n || 0, parts, size: js.length });
+  for (let k = parts; k < oldParts; k++) await ref.collection('parts').doc(String(k)).delete().catch(() => {});
+  it.cts = it.ts; const L2 = await libIndex(), i2 = L2.find(x => x.id === id); if (i2) { i2.cts = it.ts; await IDB.set(LIBK, L2); }
+}
+async function cloudGet(id, r) {
+  const ref = cloudCol().doc(id), ps = [];
+  for (let k = 0; k < (r.parts || 1); k++) { const p = await ref.collection('parts').doc(String(k)).get(); if (!p.exists) throw new Error('अधूरी फ़ाइल'); ps.push(p.data().d); }
+  return JSON.parse(ps.join(''));
+}
+async function cloudDel(id) {
+  if (!cloudOn()) return; const ref = cloudCol().doc(id);
+  try { const r = await ref.get(); const n = r.exists ? r.data().parts || 1 : 0; for (let k = 0; k < n; k++) await ref.collection('parts').doc(String(k)).delete(); await ref.delete(); } catch (e) { console.warn(e); }
+}
+const CQ = {}; let CQT = null;
+function cloudQ(id, now) {
+  if (!cloudOn()) return; CQ[id] = 1;
+  if (now) { clearTimeout(CQT); CQT = setTimeout(cloudFlush, 300); } else if (!CQT) CQT = setTimeout(cloudFlush, 45000);
+  cloudSt('wait');
+}
+async function cloudFlush() {
+  clearTimeout(CQT); CQT = null; const ids = Object.keys(CQ); if (!ids.length || !cloudOn()) return;
+  ids.forEach(id => delete CQ[id]); cloudSt('busy');
+  try { for (const id of ids) await cloudPutNow(id); await cloudProfiles(); cloudSt('ok'); }
+  catch (e) { console.warn(e); ids.forEach(id => CQ[id] = 1); cloudSt('err'); CQT = setTimeout(cloudFlush, 60000); }
+}
+async function cloudProfiles() {
+  if (!cloudOn()) return; const ref = CLOUD.db.collection('users').doc(CLOUD.uid).collection('meta').doc('profiles');
+  let loc = {}; try { loc = JSON.parse(localStorage.getItem(KEY + '_profiles') || '{}') || {}; } catch (e) {}
+  const r = await ref.get(); let rem = {}; try { rem = r.exists ? JSON.parse(r.data().d || '{}') : {}; } catch (e) {}
+  const all = Object.assign({}, rem, loc), js = JSON.stringify(all);
+  if (Object.keys(rem).some(k => !(k in loc))) try { localStorage.setItem(KEY + '_profiles', js); } catch (e) {}
+  if (js !== JSON.stringify(rem) && js.length < 900000) await ref.set({ d: js, ts: Date.now() });
+}
+let SYNCING = null, LASTSYNC = 0;
+function cloudSync(quiet) { if (!cloudOn()) return Promise.resolve(); if (SYNCING) return SYNCING; SYNCING = cloudSync0(quiet).finally(() => { SYNCING = null; LASTSYNC = Date.now(); }); return SYNCING; }
+async function cloudSync0(quiet) {
+  cloudSt('busy');
+  try {
+    await cloudFlush();
+    const snap = await cloudCol().get(), R = {}; snap.forEach(d => R[d.id] = d.data());
+    let L = await libIndex(), got = 0, sent = 0, gone = 0;
+    for (const id of Object.keys(R)) {
+      const r = R[id], l = L.find(x => x.id === id);
+      if (l && l.uid && l.uid !== CLOUD.uid) continue;
+      if (!l || (r.ts || 0) > (l.ts || 0)) {
+        const d = await cloudGet(id, r); await IDB.set('lib_' + id, d);
+        L = await libIndex(); const meta = { id, name: r.name, ts: r.ts, n: r.n || 0, uid: CLOUD.uid, cts: r.ts }, l2 = L.find(x => x.id === id);
+        if (l2) Object.assign(l2, meta); else L.unshift(meta); await IDB.set(LIBK, L); got++;
+        if (LIBCUR && LIBCUR.id === id && l) libLoad(d, { id, name: r.name });
+      }
+    }
+    L = await libIndex();
+    for (const l of L.filter(x => x.uid === CLOUD.uid && !R[x.id])) {
+      if (l.cts) { await IDB.set('lib_' + l.id, null); L = L.filter(x => x.id !== l.id); await IDB.set(LIBK, L); if (LIBCUR && LIBCUR.id === l.id) libSetCur(null); gone++; }
+      else { await cloudPutNow(l.id); sent++; }
+    }
+    for (const l of (await libIndex()).filter(x => x.uid === CLOUD.uid && R[x.id] && (x.ts || 0) > (R[x.id].ts || 0))) { await cloudPutNow(l.id); sent++; }
+    const mine = (await libIndex()).filter(x => !x.uid && !(x.skip || []).includes(CLOUD.uid));
+    if (mine.length && !quiet) {
+      const ok = confirm(`इस कंप्यूटर में पहले से ${mine.length} फ़ाइलें हैं (${mine.slice(0, 3).map(x => x.name).join(', ')}${mine.length > 3 ? '…' : ''})।\n\nक्या इन्हें भी आपके Google खाते (${CLOUD.email}) में ऑनलाइन सेव कर दूँ?\n\nOK = हाँ, मेरी ही हैं   •   Cancel = नहीं, ये इसी कंप्यूटर पर रहें`);
+      L = await libIndex();
+      for (const m of mine) { const x = L.find(y => y.id === m.id); if (!x) continue; if (ok) x.uid = CLOUD.uid; else x.skip = (x.skip || []).concat(CLOUD.uid); }
+      await IDB.set(LIBK, L);
+      if (ok) for (const m of mine) { await cloudPutNow(m.id); sent++; }
+    }
+    await cloudProfiles();
+    cloudSt('ok');
+    if (!quiet && (got || sent || gone)) toast(`☁ ऑनलाइन फ़ाइलें मिल गईं — ${got} आईं, ${sent} भेजी गईं${gone ? ', ' + gone + ' हटीं' : ''}`);
+    if ($('#libM').classList.contains('on')) libRender();
+  } catch (e) { console.warn(e); cloudSt('err', e); }
+}
+function cloudUser(u) {
+  const was = CLOUD.uid;
+  CLOUD.user = u; CLOUD.uid = u ? u.uid : null; CLOUD.email = u ? u.email : '';
+  try { if (u) localStorage.setItem(KEY + '_fb', '1'); else localStorage.removeItem(KEY + '_fb'); } catch (e) {}
+  authUI();
+  if (u && u.uid !== was) {
+    CLOUD.db.collection('users').doc(u.uid).set({ name: u.displayName || '', email: u.email || '', last: Date.now() }, { merge: true }).catch(() => {});
+    cloudSync(false);
+  }
+  if ($('#libM').classList.contains('on')) libRender();
+}
+function cloudSt(k, e) {
+  CLOUD.st = k; CLOUD.stT = Date.now(); CLOUD.err = e ? (e.code || e.message || String(e)) : '';
+  const t = { wait: '☁ बदलाव कुछ देर में ऑनलाइन सेव होंगे', busy: '☁ ऑनलाइन सेव हो रहा है…', ok: '☁ सारी फ़ाइलें ऑनलाइन सेव हैं', err: '⚠ ऑनलाइन सेव नहीं हो पाया — इंटरनेट देखें (फ़ाइलें इस कंप्यूटर में सुरक्षित हैं)' }[k] || '';
+  $$('.cloudSt').forEach(x => { x.textContent = t; x.style.color = k === 'err' ? '#b3261e' : k === 'ok' ? '#0f5132' : '#555'; });
+}
+function authUI() {
+  const u = CLOUD.user, b = $('#authBtn');
+  b.innerHTML = u ? `${u.photoURL ? `<img src="${esc(u.photoURL)}" referrerpolicy="no-referrer" alt="">` : '👤'}<span><b>${esc((u.displayName || u.email || '').split(' ')[0])}</b><small class="cloudSt"></small></span>` : '🔑 Google से लॉगिन<small>फ़ाइलें ऑनलाइन सेव करें</small>';
+  b.classList.toggle('in', !!u); if (u) cloudSt(CLOUD.st || 'ok');
+  const c = $('#libCloud'); if (c) c.innerHTML = u ? `☁ आपकी फ़ाइलें Google खाते <b>${esc(u.email)}</b> में भी ऑनलाइन सेव होती हैं — किसी भी कंप्यूटर/मोबाइल पर लॉगिन करके खोलें। <span class="cloudSt"></span>` : `🔑 <button class="btn sm" id="libLogin">Google (Gmail) से लॉगिन करें</button> तो आपकी फ़ाइलें ऑनलाइन सेव रहेंगी और हर कंप्यूटर/मोबाइल पर मिलेंगी।`;
+  if (u) cloudSt(CLOUD.st || 'ok');
+}
+async function authLogin() {
+  if (!FBCFG) return toast('Google लॉगिन जल्द चालू होगा — तब तक फ़ाइलें इसी कंप्यूटर में सेव हो रही हैं');
+  const bz = $('#busy');
+  try {
+    bz.style.display = 'flex'; bz.textContent = 'Google लॉगिन खुल रहा है…';
+    const a = await fbInit(); const p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' });
+    await a.signInWithPopup(p); bz.style.display = 'none';
+  } catch (e) {
+    bz.style.display = 'none'; console.warn(e);
+    if (e && /popup-closed|cancelled-popup/.test(e.code || '')) return;
+    alertBox('लॉगिन नहीं हो पाया (' + ((e && (e.code || e.message)) || e) + ')' + (e && /popup-blocked/.test(e.code || '') ? ' — ब्राउज़र ने लॉगिन की खिड़की रोक दी, ऊपर पता-बार में "पॉप-अप की अनुमति दें" चुनें।' : '') + ' — यह संदेश दबाकर बंद करें।');
+  }
+}
+async function authLogout() {
+  if (!CLOUD.auth || !CLOUD.user) return;
+  const uid = CLOUD.uid; $('#busy').style.display = 'flex'; $('#busy').textContent = 'फ़ाइलें ऑनलाइन सेव हो रही हैं…';
+  try { save(true); await new Promise(r => setTimeout(r, 500)); await cloudFlush(); } catch (e) {}
+  $('#busy').style.display = 'none';
+  const keepHere = confirm('क्या यह आपका अपना कंप्यूटर है?\n\nOK = हाँ — फ़ाइलें इस कंप्यूटर में भी रहें (अगली बार लॉगिन करते ही तुरंत खुलेंगी)\nCancel = नहीं, दूसरे का कंप्यूटर है — इस कंप्यूटर से मेरी फ़ाइलें हटा दें (ऑनलाइन खाते में सुरक्षित रहेंगी)');
+  if (!keepHere) {
+    let L = await libIndex(); const mine = L.filter(x => x.uid === uid);
+    for (const m of mine) await IDB.set('lib_' + m.id, null);
+    await IDB.set(LIBK, L.filter(x => x.uid !== uid));
+    if (LIBCUR && mine.some(m => m.id === LIBCUR.id)) { libSetCur(null); Q = []; changed(true); }
+  } else if (LIBCUR) { const L = await libIndex(), it = L.find(x => x.id === LIBCUR.id); if (it && it.uid === uid) libSetCur(null); }
+  await CLOUD.auth.signOut(); $('#authM').classList.remove('on'); toast('लॉग आउट हो गया');
+}
+$('#authBtn').onclick = () => { if (!CLOUD.user) return authLogin(); $('#authWho').innerHTML = `${CLOUD.user.photoURL ? `<img src="${esc(CLOUD.user.photoURL)}" referrerpolicy="no-referrer" alt="">` : ''}<div><b>${esc(CLOUD.user.displayName || '')}</b><br><small>${esc(CLOUD.email)}</small></div>`; authUI(); $('#authM').classList.add('on'); };
+$('#authClose').onclick = () => $('#authM').classList.remove('on');
+$('#authM').onclick = e => { if (e.target.id === 'authM') $('#authM').classList.remove('on'); };
+$('#authSync').onclick = async () => { await cloudSync(false); toast('☁ सिंक हो गया'); };
+$('#authOut').onclick = () => authLogout();
+document.addEventListener('click', e => { if (e.target.closest('#libLogin')) authLogin(); });
+document.addEventListener('visibilitychange', () => { if (!cloudOn()) return; if (document.hidden) cloudFlush(); else if (Date.now() - LASTSYNC > 120000) cloudSync(true); });
+authUI();
+try { if (FBCFG && localStorage.getItem(KEY + '_fb')) fbInit().catch(e => console.warn(e)); } catch (e) {}
 (() => {
   const names = ['drawBook', 'bookHTML', 'noteHTML', 'buildBookPages', 'makePDFImg', 'makeDOCX', 'liveBook', 'exTagsHTML', 'exBlock', 'qHTML', 'keyTitle', 'bookStrip', 'stripHTML', 'loadBookFont'];
   const src = names.map(n => { try { const f = eval('typeof ' + n + " === 'function' ? " + n + ' : null'); return f ? String(f) : ''; } catch (e) { return ''; } }).join('\n');
