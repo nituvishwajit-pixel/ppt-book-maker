@@ -106,7 +106,7 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
 </head>
 <body>
 <header class="top">
-  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v9.7</span></div>
+  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v9.8</span></div>
   <nav class="tabs" id="tabs">
     <button data-t="paste" class="on">1. पेस्ट</button>
     <button data-t="list">2. सवाल <i id="qcount">0</i></button>
@@ -117,12 +117,16 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
   <div class="hbtns"><button class="libbtn" id="authBtn" title="Google (Gmail) से लॉगिन — आपकी फ़ाइलें ऑनलाइन सेव रहेंगी">🔑 Google से लॉगिन<small>फ़ाइलें ऑनलाइन सेव करें</small></button>
   <button class="libbtn" id="libOpen" title="चैप्टर वाइज़ अपनी फ़ाइलें सेव करें, खोलें, कॉपी करें, कंप्यूटर में बैकअप लें">📁 मेरी फ़ाइलें<small id="libCur"></small></button></div>
 </header>
-<div class="libm" id="authM"><div class="libbox" style="max-width:440px">
-  <div class="libhd"><b>🔑 मेरा खाता</b><button class="libx" id="authClose">✕</button></div>
+<div class="libm" id="authM"><div class="libbox" style="max-width:720px">
+  <div class="libhd"><b>☁ मेरी ऑनलाइन फ़ाइलें</b><button class="libx" id="authClose">✕</button></div>
   <div class="authwho" id="authWho"></div>
-  <p class="cloudSt" style="margin:8px 0;font-size:14px"></p>
-  <p class="libnote" style="margin:0 0 10px">आपके सारे चैप्टर (📁 मेरी फ़ाइलें) और इंस्टीट्यूट की सेटिंग इस Google खाते में ऑनलाइन सेव रहती हैं। किसी भी कंप्यूटर या मोबाइल पर इसी Gmail से लॉगिन करें — सब वहीं मिलेगा।</p>
-  <div class="librow1"><button class="btn sm" id="authSync">☁ अभी सिंक करें</button><button class="btn alt sm" id="authOut">लॉग आउट</button></div>
+  <p class="cloudSt" style="margin:6px 0 4px;font-size:14px"></p>
+  <p class="libnote" style="margin:0 0 10px">ये फ़ाइलें आपके Google खाते में ऑनलाइन रखी हैं — सिर्फ़ आप इन्हें देख सकते हैं। किसी भी कंप्यूटर या मोबाइल पर इसी Gmail से लॉगिन करें, सब यहीं मिलेगा। सेव अपने-आप होता है, कोई बटन नहीं दबाना पड़ता।</p>
+  <div class="oftabs" id="ofTabs"><button data-of="dl">📄 PDF / PPT / Word <i>0</i></button><button data-of="ch">📝 चैप्टर (एडिट वाले) <i>0</i></button></div>
+  <div class="liblist" id="ofList"></div>
+  <div class="ofuse" id="ofUse"></div>
+  <label class="ck" style="margin:8px 0"><input type="checkbox" id="ofAuto" checked> PDF / PPT / Word डाउनलोड करते ही यहाँ भी सेव हो</label>
+  <div class="librow1"><button class="btn alt sm" id="authSync" title="ज़रूरत नहीं — सब अपने-आप सेव होता है; दूसरे कंप्यूटर का ताज़ा बदलाव तुरंत लाना हो तो दबाएँ">☁ अभी सिंक करें</button><button class="btn alt sm" id="authOut">लॉग आउट</button></div>
 </div></div>
 <div class="libm" id="libM"><div class="libbox">
   <div class="libhd"><b>📁 मेरी फ़ाइलें (चैप्टर)</b><button class="libx" id="libClose">✕</button></div>
@@ -177,6 +181,7 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
 .mrgcol{width:26px;height:26px;border-radius:50%;border:2px solid #fff;outline:1.5px solid #ccc;cursor:pointer}.mrgcol.on{outline:3px solid #111}
 .hbtns{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}.hbtns .libbtn{margin-left:0}
 #authBtn.in{flex-direction:row;gap:7px;text-align:left}#authBtn img{width:30px;height:30px;border-radius:50%}#authBtn span{display:flex;flex-direction:column;line-height:1.15}#authBtn .cloudSt{max-width:150px}
+.oftabs{display:flex;gap:6px;margin:4px 0 8px;flex-wrap:wrap}.oftabs button{border:1.5px solid #cfe3d8;background:#fff;border-radius:18px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}.oftabs button.on{background:#0f3d2e;color:#fff;border-color:#0f3d2e}.oftabs i{font-style:normal;background:#ffd43b;color:#222;border-radius:10px;padding:0 7px;margin-left:4px;font-size:12px}.ofuse{font-size:12.5px;color:#666;margin-top:6px}
 .authwho{display:flex;gap:12px;align-items:center;font-size:15px}.authwho img{width:48px;height:48px;border-radius:50%}
 .libcloud{background:#eef4ff;border:1px solid #cfdcf5;border-radius:10px;padding:8px 12px;margin-bottom:10px;font-size:13.5px;line-height:1.5}.libcloud .cloudSt{display:block;font-size:12.5px}
 .bkask{position:fixed;left:50%;transform:translateX(-50%);bottom:74px;z-index:9000;background:#1b2a4a;color:#fff;border-radius:12px;padding:10px 14px;display:none;gap:8px;align-items:center;flex-wrap:wrap;box-shadow:0 6px 24px #0006;max-width:94vw;font-size:14px}.bkask.on{display:flex}.bkask .btn.alt{background:#fff;color:#1b2a4a}
@@ -24616,6 +24621,7 @@ async function makeDOCX() {
   await saveFile(blob, fname() + '.docx');
 }
 async function saveFile(blob, name) {
+  try { if (typeof cloudFileSave === 'function') cloudFileSave(blob, name); } catch (e) {}
   let dl = null;
   if (window.claude && window.claude.use) { try { dl = await window.claude.use('downloads'); } catch (e) {} }
   if (dl) {
@@ -25068,7 +25074,7 @@ function cloudSt(k, e) {
 }
 function authUI() {
   const u = CLOUD.user, b = $('#authBtn');
-  b.innerHTML = u ? `${u.photoURL ? `<img src="${esc(u.photoURL)}" referrerpolicy="no-referrer" alt="">` : '👤'}<span><b>${esc((u.displayName || u.email || '').split(' ')[0])}</b><small class="cloudSt"></small></span>` : '🔑 Google से लॉगिन<small>फ़ाइलें ऑनलाइन सेव करें</small>';
+  b.innerHTML = u ? `${u.photoURL ? `<img src="${esc(u.photoURL)}" referrerpolicy="no-referrer" alt="">` : '👤'}<span title="${esc(u.email || '')}"><b>☁ ऑनलाइन फ़ाइलें</b><small class="cloudSt"></small></span>` : '🔑 Google से लॉगिन<small>फ़ाइलें ऑनलाइन सेव करें</small>';
   b.classList.toggle('in', !!u); if (u) cloudSt(CLOUD.st || 'ok');
   const c = $('#libCloud'); if (c) c.innerHTML = u ? `☁ आपकी फ़ाइलें Google खाते <b>${esc(u.email)}</b> में भी ऑनलाइन सेव होती हैं — किसी भी कंप्यूटर/मोबाइल पर लॉगिन करके खोलें। <span class="cloudSt"></span>` : `🔑 <button class="btn sm" id="libLogin">Google (Gmail) से लॉगिन करें</button> तो आपकी फ़ाइलें ऑनलाइन सेव रहेंगी और हर कंप्यूटर/मोबाइल पर मिलेंगी।`;
   if (u) cloudSt(CLOUD.st || 'ok');
@@ -25102,10 +25108,10 @@ async function authLogout() {
   } else if (LIBCUR) { const L = await libIndex(), it = L.find(x => x.id === LIBCUR.id); if (it && it.uid === uid) libSetCur(null); }
   await CLOUD.auth.signOut(); $('#authM').classList.remove('on'); toast('लॉग आउट हो गया');
 }
-$('#authBtn').onclick = () => { if (!CLOUD.user) return authLogin(); $('#authWho').innerHTML = `${CLOUD.user.photoURL ? `<img src="${esc(CLOUD.user.photoURL)}" referrerpolicy="no-referrer" alt="">` : ''}<div><b>${esc(CLOUD.user.displayName || '')}</b><br><small>${esc(CLOUD.email)}</small></div>`; authUI(); $('#authM').classList.add('on'); };
+$('#authBtn').onclick = () => { if (!CLOUD.user) return authLogin(); authUI(); OFLIST = null; $('#authM').classList.add('on'); ofRender(); };
 $('#authClose').onclick = () => $('#authM').classList.remove('on');
 $('#authM').onclick = e => { if (e.target.id === 'authM') $('#authM').classList.remove('on'); };
-$('#authSync').onclick = async () => { await cloudSync(false); toast('☁ सिंक हो गया'); };
+$('#authSync').onclick = async () => { await cloudSync(false); OFLIST = null; ofRender(); toast('☁ सिंक हो गया'); };
 $('#authOut').onclick = () => authLogout();
 document.addEventListener('click', e => { if (e.target.closest('#libLogin')) authLogin(); });
 document.addEventListener('visibilitychange', () => { if (!cloudOn()) return; if (document.hidden) cloudFlush(); else if (Date.now() - LASTSYNC > 120000) cloudSync(true); });
@@ -25351,6 +25357,68 @@ document.addEventListener('click', e => {
   save(); syncInputs(); renderImgPickers(); try { renderSw(); } catch (err) {} changed(true); renderTpls();
   toast(`"${T.n}" लग गया — अब हेडर/टॉपिक में अपना लिखा भरें`);
 });
+
+/* ---------- my online files: every PDF / PPT / Word downloaded while logged in is also kept in the account (Firestore, in pieces) ---------- */
+const OFK = KEY + '_ofAuto', OFPART = 900000, OFMAX = 15 * 1024 * 1024;
+let OFTAB = 'dl', OFLIST = null;
+const ofOn = () => cloudOn() && localStorage.getItem(OFK) !== '0';
+const ofId = n => { let h = 0; for (const c of String(n)) h = (h * 31 + c.codePointAt(0)) >>> 0; return 'f' + h.toString(36) + String(n).length.toString(36); };
+const ofType = n => (/\.(\w+)$/.exec(n) || [, ''])[1].toLowerCase();
+const ofIcon = t => ({ pdf: '📕', pptx: '📊', docx: '📘' })[t] || '📄';
+const ofSize = b => b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
+const ofCol = () => CLOUD.db.collection('users').doc(CLOUD.uid).collection('dl');
+const b2s = async blob => { const r = new FileReader(); return new Promise(res => { r.onload = () => res(String(r.result).split(',')[1] || ''); r.readAsDataURL(blob); }); };
+async function cloudFileSave(blob, name) {
+  if (!ofOn() || !blob || !/\.(pdf|pptx|docx)$/i.test(name)) return;
+  if (blob.size > OFMAX) return toast('☁ फ़ाइल बहुत बड़ी है (' + ofSize(blob.size) + ') — सिर्फ़ कंप्यूटर में सेव हुई');
+  try {
+    const id = ofId(name), ref = ofCol().doc(id), s = await b2s(blob), parts = Math.max(1, Math.ceil(s.length / OFPART));
+    const old = await ref.get(), oldP = old.exists ? old.data().parts || 0 : 0;
+    for (let k = 0; k < parts; k++) await ref.collection('parts').doc(String(k)).set({ b: s.slice(k * OFPART, (k + 1) * OFPART) });
+    await ref.set({ name, type: ofType(name), mime: blob.type || '', size: blob.size, ts: Date.now(), parts });
+    for (let k = parts; k < oldP; k++) await ref.collection('parts').doc(String(k)).delete().catch(() => {});
+    OFLIST = null; toast('☁ "' + name + '" आपकी ऑनलाइन फ़ाइलों में भी सेव हो गई');
+    if ($('#authM').classList.contains('on')) ofRender();
+  } catch (e) { console.warn(e); toast('☁ ऑनलाइन सेव नहीं हो पाई — फ़ाइल कंप्यूटर में सेव है'); }
+}
+async function ofBlob(id) {
+  const ref = ofCol().doc(id), m = await ref.get(); if (!m.exists) throw new Error('फ़ाइल नहीं मिली');
+  const d = m.data(), ps = [];
+  for (let k = 0; k < (d.parts || 1); k++) { const p = await ref.collection('parts').doc(String(k)).get(); if (!p.exists) throw new Error('अधूरी फ़ाइल'); ps.push(p.data().b); }
+  const bin = atob(ps.join('')), a = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+  return { blob: new Blob([a], { type: d.mime || (d.type === 'pdf' ? 'application/pdf' : 'application/octet-stream') }), d };
+}
+async function ofRender() {
+  if (!CLOUD.user) return;
+  const u = CLOUD.user;
+  $('#authWho').innerHTML = `${u.photoURL ? `<img src="${esc(u.photoURL)}" referrerpolicy="no-referrer" alt="">` : ''}<div><b>${esc(u.displayName || '')}</b><br><small>${esc(CLOUD.email)}</small></div>`;
+  $('#ofAuto').checked = localStorage.getItem(OFK) !== '0';
+  $$('#ofTabs button').forEach(b => b.classList.toggle('on', b.dataset.of === OFTAB));
+  const box = $('#ofList');
+  const L = (await libIndex()).filter(x => x.uid === CLOUD.uid);
+  $('#ofTabs [data-of=ch] i').textContent = L.length;
+  if (!OFLIST) { if (OFTAB === 'dl') box.innerHTML = '<div class="libempty">ऑनलाइन फ़ाइलें आ रही हैं…</div>'; try { const sn = await ofCol().get(), A = []; sn.forEach(d => A.push(Object.assign({ id: d.id }, d.data()))); OFLIST = A.sort((a, b) => (b.ts || 0) - (a.ts || 0)); } catch (e) { OFLIST = null; box.innerHTML = '<div class="libempty">⚠ ऑनलाइन फ़ाइलें नहीं खुलीं — इंटरनेट देखें</div>'; return; } }
+  $('#ofTabs [data-of=dl] i').textContent = OFLIST.length;
+  const tot = OFLIST.reduce((a, f) => a + (f.size || 0), 0); $('#ofUse').textContent = OFLIST.length ? 'ऑनलाइन रखी फ़ाइलें: ' + OFLIST.length + ' • कुल ' + ofSize(tot) : '';
+  if (OFTAB === 'dl') box.innerHTML = OFLIST.length ? OFLIST.map(f => `<div class="libit" data-of="${f.id}"><b>${ofIcon(f.type)} ${esc(f.name)}</b>${f.type === 'pdf' ? '<button data-o="view">👁 देखें</button>' : ''}<button data-o="dl">⬇ डाउनलोड</button><button data-o="del" style="color:#b3261e">✕</button><small>${ofSize(f.size || 0)} · ${new Date(f.ts).toLocaleString('hi-IN')}</small></div>`).join('')
+    : '<div class="libempty">अभी कोई फ़ाइल नहीं है। लॉगिन रहते हुए जो भी PDF / PPT / Word डाउनलोड करेंगे, वो अपने-आप यहाँ भी सेव हो जाएगी।</div>';
+  else box.innerHTML = L.length ? L.map(x => `<div class="libit${LIBCUR && LIBCUR.id === x.id ? ' cur' : ''}" data-ch="${x.id}"><b>📝 ${esc(x.name)}</b><button data-o="open">📂 खोलें</button><small>${x.n || 0} सवाल · ${new Date(x.ts).toLocaleString('hi-IN')}</small></div>`).join('')
+    : '<div class="libempty">अभी कोई चैप्टर ऑनलाइन नहीं है। "📁 मेरी फ़ाइलें" में "💾 इस नाम से सेव करें" दबाएँ — चैप्टर अपने-आप यहाँ आ जाएगा।</div>';
+}
+$('#ofTabs').onclick = e => { const b = e.target.closest('[data-of]'); if (!b) return; OFTAB = b.dataset.of; ofRender(); };
+$('#ofAuto').onchange = e => { try { localStorage.setItem(OFK, e.target.checked ? '1' : '0'); } catch (er) {} toast(e.target.checked ? 'अब डाउनलोड की हर फ़ाइल ऑनलाइन भी सेव होगी' : 'अब डाउनलोड सिर्फ़ कंप्यूटर में सेव होंगे'); };
+$('#ofList').onclick = async e => {
+  const b = e.target.closest('button[data-o]'); if (!b) return; const a = b.dataset.o;
+  if (a === 'open') { const id = b.closest('[data-ch]').dataset.ch, it = (await libIndex()).find(x => x.id === id), d = await IDB.get('lib_' + id); if (!it || !d) return toast('फ़ाइल नहीं मिली'); if (LIBCUR && LIBCUR.id !== id) { const c0 = libSnap(); await libPut(LIBCUR.id, LIBCUR.name, c0.S, c0.Q); } libLoad(d, { id, name: it.name }); $('#authM').classList.remove('on'); toast('"' + it.name + '" खुल गया'); return; }
+  const id = b.closest('[data-of]').dataset.of, f = (OFLIST || []).find(x => x.id === id); if (!f) return;
+  if (a === 'del') { if (!confirm('"' + f.name + '" ऑनलाइन फ़ाइलों से हटा दें? (कंप्यूटर में जो सेव है वो नहीं हटेगी)')) return; try { const ref = ofCol().doc(id); for (let k = 0; k < (f.parts || 1); k++) await ref.collection('parts').doc(String(k)).delete(); await ref.delete(); } catch (er) { console.warn(er); } OFLIST = OFLIST.filter(x => x.id !== id); ofRender(); return; }
+  const win = a === 'view' ? window.open('', '_blank') : null;
+  if (win) try { win.document.write('<p style="font:18px sans-serif;padding:20px">फ़ाइल खुल रही है…</p>'); } catch (er) {}
+  b.disabled = true; const t0 = b.textContent; b.textContent = '…';
+  try { const { blob } = await ofBlob(id); if (win) win.location.href = URL.createObjectURL(blob); else saveBlob(blob, f.name); }
+  catch (er) { if (win) win.close(); toast('फ़ाइल नहीं खुली (' + (er.message || er) + ')'); }
+  b.disabled = false; b.textContent = t0;
+};
 
 /* ---------- my templates (Google login): make your own from the current design, delete ready-made ones ---------- */
 var MYT = { mine: [], hidden: [] }, TPLSEL = null;
