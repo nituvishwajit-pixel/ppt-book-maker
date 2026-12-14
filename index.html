@@ -25062,13 +25062,15 @@ async function authLogin() {
   if (!FBCFG) return toast('Google लॉगिन जल्द चालू होगा — तब तक फ़ाइलें इसी कंप्यूटर में सेव हो रही हैं');
   const bz = $('#busy');
   try {
-    bz.style.display = 'flex'; bz.textContent = 'Google लॉगिन खुल रहा है…';
-    const a = await fbInit(); const p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' });
+    // the login window must open straight from the click, so the Google files are loaded in advance (see below)
+    const ready = CLOUD.auth && window.firebase && firebase.auth;
+    if (!ready) { bz.style.display = 'flex'; bz.textContent = 'Google लॉगिन खुल रहा है…'; }
+    const a = ready ? CLOUD.auth : await fbInit(); const p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' });
     await a.signInWithPopup(p); bz.style.display = 'none';
   } catch (e) {
     bz.style.display = 'none'; console.warn(e);
     if (e && /popup-closed|cancelled-popup/.test(e.code || '')) return;
-    alertBox('लॉगिन नहीं हो पाया (' + ((e && (e.code || e.message)) || e) + ')' + (e && /popup-blocked/.test(e.code || '') ? ' — ब्राउज़र ने लॉगिन की खिड़की रोक दी, ऊपर पता-बार में "पॉप-अप की अनुमति दें" चुनें।' : '') + ' — यह संदेश दबाकर बंद करें।');
+    alertBox('लॉगिन नहीं हो पाया (' + ((e && (e.code || e.message)) || e) + ')' + (e && /popup-blocked/.test(e.code || '') ? ' — लॉगिन की खिड़की नहीं खुली। यह संदेश बंद करके "🔑 Google से लॉगिन" फिर दबाएँ; फिर भी न खुले तो ऊपर पता-बार में "पॉप-अप की अनुमति दें" चुनें।' : '') + ' — यह संदेश दबाकर बंद करें।');
   }
 }
 async function authLogout() {
@@ -25093,7 +25095,7 @@ $('#authOut').onclick = () => authLogout();
 document.addEventListener('click', e => { if (e.target.closest('#libLogin')) authLogin(); });
 document.addEventListener('visibilitychange', () => { if (!cloudOn()) return; if (document.hidden) cloudFlush(); else if (Date.now() - LASTSYNC > 120000) cloudSync(true); });
 authUI();
-try { if (FBCFG && localStorage.getItem(KEY + '_fb')) fbInit().catch(e => console.warn(e)); } catch (e) {}
+try { if (FBCFG) setTimeout(() => fbInit().catch(e => console.warn(e)), localStorage.getItem(KEY + '_fb') ? 0 : 2500); } catch (e) {}
 (() => {
   const names = ['drawBook', 'bookHTML', 'noteHTML', 'buildBookPages', 'makePDFImg', 'makeDOCX', 'liveBook', 'exTagsHTML', 'exBlock', 'qHTML', 'keyTitle', 'bookStrip', 'stripHTML', 'loadBookFont'];
   const src = names.map(n => { try { const f = eval('typeof ' + n + " === 'function' ? " + n + ' : null'); return f ? String(f) : ''; } catch (e) { return ''; } }).join('\n');
