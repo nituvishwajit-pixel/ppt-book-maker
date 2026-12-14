@@ -83,6 +83,9 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
 .pkpop .sw{width:30px;height:30px;border-radius:50%;border:2px solid #cfd8d3;cursor:pointer;padding:0;box-shadow:inset 0 0 0 2px #fff}
 .pkpop label.r{display:flex;align-items:center;gap:6px;margin:3px 0;cursor:pointer}
 .pkpop .pkx{float:right;border:0;background:none;font-size:18px;cursor:pointer;line-height:1}
+.foldh{cursor:pointer;user-select:none;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.foldh .foldt{font-size:13px;font-weight:600;background:#eef4f0;color:#0f3d2e;border:1px solid #cfe3d8;border-radius:16px;padding:3px 12px}.foldh .foldt::before{content:'▼ खोलें'}.foldh.open .foldt::before{content:'▲ बंद करें'}
+.tplbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 10px}
+.tplc{position:relative}.tplc .mytag{position:absolute;left:10px;top:10px;background:#6a1b9a;color:#fff;font-size:11px;border-radius:10px;padding:1px 8px}.tplc .selck{position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid #b3261e;color:#b3261e;font-weight:700;display:flex;align-items:center;justify-content:center}.tplc.sel{border-color:#b3261e;box-shadow:0 0 0 2px #b3261e55}.tplc.sel .selck{background:#b3261e;color:#fff}
 .tplgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
 .tplc{border:2px solid #d7e2dc;border-radius:10px;padding:6px;background:#fff;cursor:pointer;text-align:left}
 .tplc.on{border-color:#0f3d2e;box-shadow:0 0 0 2px #0f3d2e55}
@@ -103,7 +106,7 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
 </head>
 <body>
 <header class="top">
-  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v9.5</span></div>
+  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v9.6</span></div>
   <nav class="tabs" id="tabs">
     <button data-t="paste" class="on">1. पेस्ट</button>
     <button data-t="list">2. सवाल <i id="qcount">0</i></button>
@@ -330,11 +333,14 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
 </style>
 <section class="panel" id="ppt">
   <div class="card" style="border:2px solid #0f3d2e">
-    <h2>🧩 तैयार टेम्पलेट</h2>
+    <h2 class="foldh" data-fold="tplBox">🧩 तैयार टेम्पलेट <span class="foldt"></span></h2>
+    <div id="tplBox" hidden>
     <p class="hint" style="margin-top:0">किसी डिज़ाइन पर क्लिक करें, पूरी PPT उसी तरह बन जाएगी। आपका लिखा (हेडर, नाम) नहीं हटता, सिर्फ़ खाली जगह में नमूना भरता है। उसके बाद नीचे से कोई भी रंग या लिखा बदलें, और पसंद आए तो 🏫 इंस्टीट्यूट की सेटिंग में सेव कर लें।</p>
+    <div class="tplbar" id="tplBar"></div>
+    <div id="tplGrid" class="tplgrid"></div>
+    </div>
     <div class="row" style="margin-top:0;align-items:center"><button class="btn sm saveStyle" style="background:#1b5e20">💾 यह PPT स्टाइल सेव करें</button><span class="saveSt hint" style="margin:0"></span></div>
     <p class="hint" style="margin-top:2px">सेव करने के बाद नए सवाल पेस्ट करें — PPT इसी रंग-रूप में बनेगी। रिफ़्रेश या दोबारा खोलने पर भी यही रहेगा।</p>
-    <div id="tplGrid" class="tplgrid"></div>
     <details class="tplmore" id="tplMore" open><summary>✏️ इस टेम्पलेट की चीज़ें बदलें</summary>
       <div class="tfg" data-tf="hd">
       <label class="f">हेडर (ऊपर की पट्टी) में क्या लिखा हो — हर हिस्से के अक्षर अलग से छोटे-बड़े और ऊपर-नीचे करें</label>
@@ -496,8 +502,8 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
   <div class="card">
     <h2>थीम और रंग</h2>
     <div class="chips" id="themes"></div>
-    <label class="f">🧩 तैयार टेम्पलेट (पूरा डिज़ाइन: हेडर, पट्टियाँ, रंग)</label>
-    <div class="tplgrid tplgrid2"></div>
+    <label class="f foldh" data-fold="tplBox2">🧩 तैयार टेम्पलेट (पूरा डिज़ाइन: हेडर, पट्टियाँ, रंग) <span class="foldt"></span></label>
+    <div id="tplBox2" hidden><div class="tplgrid tplgrid2"></div></div>
     <div class="colors" style="margin-top:12px" id="colors"></div>
     <label class="f">बैकग्राउंड फ़ोटो (चाहें तो)</label><div class="imgpick" data-img="bgImg"></div>
     <label class="f">बैकग्राउंड फ़ोटो कितनी गहरी दिखे: <span id="bgov"></span>% <small>(कम करें = हल्की, वॉटरमार्क जैसी)</small></label><input type="range" min="5" max="100" data-k="bgOp" style="width:100%">
@@ -623,7 +629,8 @@ body.edmode .edbar.help .edhint{display:block}
 <section class="panel" id="book">
   <div class="applybar" id="applybar"><button class="btn" id="applyBook">✔ बदलाव लागू करें (प्रीव्यू देखें)</button></div>
   <div class="card">
-    <h2>🎨 एक क्लिक में रंग</h2>
+    <h2 class="foldh" data-fold="bkColBox">🎨 एक क्लिक में रंग <span class="foldt"></span></h2>
+    <div id="bkColBox" hidden>
     <div class="pickbar"><button class="btn sm" id="pickOn" style="background:#0f3d2e">👆 बुक में क्लिक करके रंग बदलें</button><span class="hint" style="margin:0">चालू करके बुक में किसी भी चीज़ (ऑप्शन, सवाल, एग्ज़ाम लाइन, नंबर, हेडिंग) पर क्लिक करें → रंग चुनें → "सिर्फ़ यह" या "ऐसे सारे"</span></div>
     <div class="row" style="margin-top:0"><button class="btn sm" id="presetBook" style="background:#1a237e">📘 टीचर असाइनमेंट जैसा स्टाइल लगाएँ</button></div>
     <p class="hint" style="margin-top:2px">एक क्लिक में: नीले पट्टे वाली हेडिंग, बॉक्स वाले हेडर-फ़ुटर, English काला, हिंदी लाल, ऑप्शन नीले, एग्ज़ाम बॉक्स में, सिर्फ़ 1. 2. 3. — फिर नीचे से कोई भी रंग बदलें।</p>
@@ -646,6 +653,7 @@ body.edmode .edbar.help .edhint{display:block}
     <p class="hint" style="margin-top:0">रंग तुरंत पूरी बुक पर लग जाता है, हाथ से किए बदलाव नहीं हटते। <b>सिर्फ़ एक चीज़ का रंग</b> (एक सवाल, एक ऑप्शन, एक लाइन): ✏️ एडिट चालू करें, उस लाइन पर क्लिक करें (या शब्द चुनें) और ऊपर "अक्षर" वाले रंग से बदलें।</p>
     <label class="f">दोनों भाषा वाले सवाल में कौन ऊपर</label>
     <div class="chips" data-chip="biOrder"><button data-v="asis">जैसा पेस्ट किया</button><button data-v="hi">हिंदी ऊपर, English नीचे</button><button data-v="en">English ऊपर, हिंदी नीचे</button></div>
+      </div>
   </div>
   <div class="card">
     <h2>बुक प्रीव्यू</h2>
@@ -25040,6 +25048,7 @@ function cloudUser(u) {
   CLOUD.user = u; CLOUD.uid = u ? u.uid : null; CLOUD.email = u ? u.email : '';
   try { if (u) localStorage.setItem(KEY + '_fb', '1'); else localStorage.removeItem(KEY + '_fb'); } catch (e) {}
   authUI();
+  if ((u ? u.uid : null) !== was) mytLoad().then(() => { if (u) mytPull(); });
   if (u && u.uid !== was) {
     CLOUD.db.collection('users').doc(u.uid).set({ name: u.displayName || '', email: u.email || '', last: Date.now() }, { merge: true }).catch(() => {});
     cloudSync(false);
@@ -25305,22 +25314,29 @@ function renderTpls() {
   try { tfShow(); } catch (e) {}
   const g = $('#tplGrid'); if (!g) return;
   const [W, H] = SIZES[S.size] || SIZES['16:9'], s = 200 / W, old = S;
-  g.innerHTML = TPLS.map(T => {
+  tplBar(); const L = allTpls();
+  let plain = '';
+  g.innerHTML = L.map(T => {
     let html = '';
     try {
-      S = Object.assign({}, old, T.set); Object.entries(T.demo || {}).forEach(([k, v]) => { if (!old[k] || ['sub2', 'topic'].includes(k)) S[k] = v; });
+      S = Object.assign({}, old, T.set); if (T.my) S.size = old.size; Object.entries(T.demo || {}).forEach(([k, v]) => { if (!old[k] || ['sub2', 'topic'].includes(k)) S[k] = v; });
       html = slideHTML(slideEls(TPLQ, 0, 2), s);
       html = `<div class="prev" style="width:${W * s}px;height:${H * s}px;background:${S.bg}">${html}</div>`;
     } catch (e) { html = '<div class="hint">नमूना नहीं बन पाया</div>'; }
     finally { S = old; }
-    return `<button class="tplc${S.tpl === T.id ? ' on' : ''}" data-tpl="${T.id}">${html}<b>${T.n}</b></button>`;
-  }).join('');
-  $$('.tplgrid2').forEach(x => x.innerHTML = g.innerHTML);
+    const tag = T.my ? '<span class="mytag">⭐ मेरा</span>' : '';
+    plain += `<button class="tplc${S.tpl === T.id ? ' on' : ''}" data-tpl="${T.id}">${html}${tag}<b>${esc(T.n)}</b></button>`;
+    const sel = TPLSEL && TPLSEL.has(T.id);
+    return `<button class="tplc${S.tpl === T.id ? ' on' : ''}${sel ? ' sel' : ''}" data-tpl="${T.id}">${html}${tag}${TPLSEL ? `<span class="selck">${sel ? '✔' : ''}</span>` : ''}<b>${esc(T.n)}</b></button>`;
+  }).join('') || '<div class="hint">सारे टेम्पलेट हटा दिए गए हैं — "↺ वापस लाएँ" दबाएँ या अपना टेम्पलेट बनाएँ।</div>';
+  $$('.tplgrid2').forEach(x => x.innerHTML = plain);
 }
 document.addEventListener('click', e => {
   if (!e.target.closest('#tplGrid, .tplgrid2')) return;
   const b = e.target.closest('[data-tpl]'); if (!b) return;
-  const T = TPLS.find(t => t.id === b.dataset.tpl); if (!T) return;
+  if (TPLSEL && b.closest('#tplGrid')) { const id = b.dataset.tpl; if (TPLSEL.has(id)) TPLSEL.delete(id); else TPLSEL.add(id); renderTpls(); return; }
+  const T = allTpls().find(t => t.id === b.dataset.tpl); if (!T) return;
+  if (T.my) { const keep = { title: S.title, subtitle: S.subtitle, titleAuto: S.titleAuto, mode: S.mode }; Object.assign(S, JSON.parse(JSON.stringify(T.set)), keep); S.tpl = T.id; Q.forEach(q => { delete q.oc; delete q.ec; delete q.area; }); tfShow(); save(); syncInputs(); renderImgPickers(); try { renderSw(); } catch (err) {} changed(true); renderTpls(); toast(`"${T.n}" लग गया — PPT और बुक इसी डिज़ाइन में बनेंगी`); return; }
   Object.assign(S, JSON.parse(JSON.stringify(T.set)));
   Object.entries(T.demo || {}).forEach(([k, v]) => { if (!S[k]) S[k] = v; });
   S.tpl = T.id; Q.forEach(q => { delete q.oc; delete q.ec; delete q.area; });
@@ -25328,6 +25344,82 @@ document.addEventListener('click', e => {
   tfShow(); const dm = $('#tplMore'); if (dm) dm.open = true;
   save(); syncInputs(); renderImgPickers(); try { renderSw(); } catch (err) {} changed(true); renderTpls();
   toast(`"${T.n}" लग गया — अब हेडर/टॉपिक में अपना लिखा भरें`);
+});
+
+/* ---------- my templates (Google login): make your own from the current design, delete ready-made ones ---------- */
+var MYT = { mine: [], hidden: [] }, TPLSEL = null;
+const MYT_SKIP = ['title', 'subtitle', 'titleAuto', 'bookOv', 'prof', 'cv', 'scope', 'pv', 'mode', 'tpl'];
+const mytKey = () => 'mytpl_' + (CLOUD.uid || '');
+function allTpls() { const M = MYT || {}; return (M.mine || []).map(t => Object.assign({ my: true }, t)).concat(TPLS.filter(t => !(M.hidden || []).includes(t.id))); }
+async function mytLoad() {
+  MYT = { mine: [], hidden: [] }; TPLSEL = null;
+  if (CLOUD.uid) { const d = await IDB.get(mytKey()); if (d) MYT = Object.assign({ mine: [], hidden: [] }, d); }
+  renderTpls();
+}
+async function mytStore() { if (CLOUD.uid) await IDB.set(mytKey(), JSON.parse(JSON.stringify(MYT))); }
+async function mytPush(put, del) {
+  if (!cloudOn()) return; const u = CLOUD.db.collection('users').doc(CLOUD.uid);
+  try {
+    for (const id of put || []) { const t = MYT.mine.find(x => x.id === id); if (!t) continue; let js = JSON.stringify(t); if (js.length > 900000) { const t2 = JSON.parse(js); t2.set.bgImg = null; js = JSON.stringify(t2); } if (js.length < 1000000) await u.collection('tpls').doc(id).set({ d: js }); }
+    for (const id of del || []) await u.collection('tpls').doc(id).delete();
+    await u.collection('meta').doc('templates').set({ hidden: MYT.hidden, order: MYT.mine.map(t => t.id), ts: Date.now() });
+  } catch (e) { console.warn(e); cloudSt('err', e); }
+}
+async function mytPull() {
+  if (!cloudOn()) return; const u = CLOUD.db.collection('users').doc(CLOUD.uid);
+  try {
+    const m = await u.collection('meta').doc('templates').get(), snap = await u.collection('tpls').get(), R = {};
+    snap.forEach(d => { try { R[d.id] = JSON.parse(d.data().d); } catch (e) {} });
+    const meta = m.exists ? m.data() : null, local = MYT.mine.filter(t => !R[t.id]);
+    if (meta) {
+      MYT.hidden = [...new Set((meta.hidden || []).concat(meta.ts ? [] : MYT.hidden))];
+      const ord = meta.order || [];
+      MYT.mine = ord.filter(id => R[id]).map(id => R[id]).concat(Object.keys(R).filter(id => !ord.includes(id)).map(id => R[id]));
+    } else MYT.mine = Object.values(R);
+    const lone = local.filter(t => !(meta && (meta.order || []).includes(t.id)));
+    MYT.mine = MYT.mine.concat(lone);
+    await mytStore(); if (lone.length || !meta) await mytPush(lone.map(t => t.id));
+    renderTpls();
+  } catch (e) { console.warn(e); }
+}
+function tplNeedLogin() { if (CLOUD.user) return false; toast('पहले "🔑 Google से लॉगिन" करें — आपके टेम्पलेट आपके खाते में सेव रहेंगे'); authLogin(); return true; }
+function tplBar() {
+  const b = $('#tplBar'); if (!b) return;
+  if (!CLOUD.user) { b.innerHTML = `<button class="btn sm" data-tb="login" style="background:#6a1b9a">🔑 लॉगिन करके अपना टेम्पलेट बनाएँ / रेडीमेड हटाएँ</button>`; return; }
+  if (TPLSEL) { b.innerHTML = `<b style="font-size:14px">हटाने के लिए टेम्पलेट पर क्लिक करके ✔ लगाएँ</b><button class="btn warn sm" data-tb="delgo">🗑 चुने हुए ${TPLSEL.size} हटाएँ</button><button class="btn alt sm" data-tb="selall">सब चुनें</button><button class="btn alt sm" data-tb="cancel">रद्द</button>`; return; }
+  const nh = ((MYT || {}).hidden || []).length;
+  b.innerHTML = `<button class="btn sm" data-tb="new" style="background:#0f3d2e">➕ अभी वाला डिज़ाइन "मेरा टेम्पलेट" बनाएँ</button><button class="btn alt sm" data-tb="del">🗑 टेम्पलेट हटाएँ</button>${nh ? `<button class="btn alt sm" data-tb="back">↺ हटाए हुए ${nh} रेडीमेड वापस लाएँ</button>` : ''}`;
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-tb]'); if (!b) return; const a = b.dataset.tb;
+  if (a === 'login') return authLogin();
+  if (tplNeedLogin()) return;
+  if (a === 'new') {
+    const n = prompt('अपने टेम्पलेट का नाम (जैसे: Singhaniya Sir – सफ़ेद बॉक्स):\n\nअभी PPT का जो पूरा डिज़ाइन है — हेडर-फ़ुटर का लिखा, लोगो, फ़ोटो, रंग, ऑप्शन का तरीका, बुक की सेटिंग — सब इसी नाम से सेव होगा।', 'मेरा टेम्पलेट ' + (MYT.mine.length + 1)); if (!n || !n.trim()) return;
+    const set = {}; Object.keys(S).forEach(k => { if (!MYT_SKIP.includes(k)) set[k] = S[k]; });
+    const same = MYT.mine.find(t => t.n === n.trim());
+    if (same && !confirm('"' + same.n + '" नाम का टेम्पलेट पहले से है। उसे अभी वाले डिज़ाइन से बदल दूँ?')) return;
+    const t = same || { id: 'my_' + libId(), n: n.trim() }; t.set = JSON.parse(JSON.stringify(set)); t.ts = Date.now();
+    if (!same) MYT.mine.unshift(t);
+    S.tpl = t.id; save(); await mytStore(); renderTpls(); toast('"' + t.n + '" बन गया — किसी भी चैप्टर में इस पर क्लिक करते ही यही डिज़ाइन लगेगा'); mytPush([t.id]); return;
+  }
+  if (a === 'del') { TPLSEL = new Set(); renderTpls(); return; }
+  if (a === 'cancel') { TPLSEL = null; renderTpls(); return; }
+  if (a === 'selall') { TPLSEL = new Set(allTpls().map(t => t.id)); renderTpls(); return; }
+  if (a === 'back') { if (!confirm('हटाए हुए सारे रेडीमेड टेम्पलेट वापस दिखाऊँ?')) return; MYT.hidden = []; await mytStore(); renderTpls(); mytPush(); toast('रेडीमेड टेम्पलेट वापस आ गए'); return; }
+  if (a === 'delgo') {
+    if (!TPLSEL.size) return toast('पहले टेम्पलेट पर क्लिक करके ✔ लगाएँ');
+    const ids = [...TPLSEL], mine = ids.filter(id => MYT.mine.some(t => t.id === id)), ready = ids.filter(id => !mine.includes(id));
+    if (!confirm(`${ids.length} टेम्पलेट हटा दूँ?` + (mine.length ? `\n\nआपके अपने ${mine.length} टेम्पलेट हमेशा के लिए हट जाएँगे।` : '') + (ready.length ? `\nरेडीमेड ${ready.length} सिर्फ़ आपकी लिस्ट से छिपेंगे ("↺ वापस लाएँ" से फिर आ सकते हैं)।` : ''))) return;
+    MYT.mine = MYT.mine.filter(t => !mine.includes(t.id)); MYT.hidden = [...new Set(MYT.hidden.concat(ready))];
+    TPLSEL = null; await mytStore(); renderTpls(); toast(ids.length + ' टेम्पलेट हट गए'); mytPush([], mine); return;
+  }
+});
+// fold / unfold boxes (ready templates, one-click colours) — closed until clicked
+document.addEventListener('click', e => {
+  const h = e.target.closest('[data-fold]'); if (!h) return; const box = document.getElementById(h.dataset.fold); if (!box) return;
+  box.hidden = !box.hidden; h.classList.toggle('open', !box.hidden);
+  if (!box.hidden && box.querySelector('.tplgrid')) renderTpls();
 });
 
 /* ---------- template editor: show what the chosen template uses; per-part size / up-down ---------- */
