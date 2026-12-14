@@ -106,7 +106,7 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
 </head>
 <body>
 <header class="top">
-  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v9.6</span></div>
+  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v9.7</span></div>
   <nav class="tabs" id="tabs">
     <button data-t="paste" class="on">1. पेस्ट</button>
     <button data-t="list">2. सवाल <i id="qcount">0</i></button>
@@ -579,6 +579,12 @@ body.edmode .edbar.help .edhint{display:block}
   body.edmode .edtools .clr{flex:1}
   body.edmode .edtools button.hd,body.edmode .edtools .btnimg{flex:1;justify-content:center}
 }
+@media (min-width:900px){
+  body.bkcol main{max-width:none;margin:0 0 0 342px;padding-right:14px}
+  body.bkcol .bkcolcard{position:fixed;left:8px;top:calc(var(--hdh,104px) + 8px);bottom:10px;width:322px;overflow-y:auto;margin:0;z-index:21;box-shadow:0 4px 18px #0003}
+  body.bkcol.edmode main{margin-left:586px}
+  body.bkcol.edmode .bkcolcard{left:252px}
+}
 @media (max-width:899px){
   body.edmode .edtools{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
   body.edmode .edtools > *{flex:0 0 auto}
@@ -628,7 +634,7 @@ body.edmode .edbar.help .edhint{display:block}
 </style>
 <section class="panel" id="book">
   <div class="applybar" id="applybar"><button class="btn" id="applyBook">✔ बदलाव लागू करें (प्रीव्यू देखें)</button></div>
-  <div class="card">
+  <div class="card bkcolcard">
     <h2 class="foldh" data-fold="bkColBox">🎨 एक क्लिक में रंग <span class="foldt"></span></h2>
     <div id="bkColBox" hidden>
     <div class="pickbar"><button class="btn sm" id="pickOn" style="background:#0f3d2e">👆 बुक में क्लिक करके रंग बदलें</button><span class="hint" style="margin:0">चालू करके बुक में किसी भी चीज़ (ऑप्शन, सवाल, एग्ज़ाम लाइन, नंबर, हेडिंग) पर क्लिक करें → रंग चुनें → "सिर्फ़ यह" या "ऐसे सारे"</span></div>
@@ -25415,10 +25421,18 @@ document.addEventListener('click', async e => {
     TPLSEL = null; await mytStore(); renderTpls(); toast(ids.length + ' टेम्पलेट हट गए'); mytPush([], mine); return;
   }
 });
+// book tab: "one-click colours" opens as a panel on the left, book preview stays in view on the right
+function bkColSide() {
+  const box = $('#bkColBox'), on = !!box && !box.hidden && CURTAB === 'book', was = document.body.classList.contains('bkcol');
+  const hdr = document.querySelector('header'); if (hdr) document.documentElement.style.setProperty('--hdh', hdr.offsetHeight + 'px');
+  document.body.classList.toggle('bkcol', on);
+  if (was !== on && CURTAB === 'book') setTimeout(() => { try { if (ED.edited) ED.rescale(); else applyBook(true); } catch (e) {} }, 40);
+}
 // fold / unfold boxes (ready templates, one-click colours) — closed until clicked
 document.addEventListener('click', e => {
   const h = e.target.closest('[data-fold]'); if (!h) return; const box = document.getElementById(h.dataset.fold); if (!box) return;
   box.hidden = !box.hidden; h.classList.toggle('open', !box.hidden);
+  if (h.dataset.fold === 'bkColBox') bkColSide();
   if (!box.hidden && box.querySelector('.tplgrid')) renderTpls();
 });
 
@@ -25506,7 +25520,7 @@ document.addEventListener('input', e => { const k = e.target.dataset.c; if (k) {
 
 /* ---------- tabs, actions ---------- */
 let tab = 'paste';
-$('#tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; bkDiff(); tab = b.dataset.t; CURTAB = tab; bkAskShow(); setTimeout(() => { try { syncInputs(); } catch (er) {} }, 0); if (tab !== 'book') ED.off(); $$('#tabs button').forEach(x => x.classList.toggle('on', x === b)); $$('.panel').forEach(p => p.classList.toggle('on', p.id === tab)); window.scrollTo(0, 0); redraw(true); };
+$('#tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; bkDiff(); tab = b.dataset.t; CURTAB = tab; bkAskShow(); try { bkColSide(); } catch (er) {} setTimeout(() => { try { syncInputs(); } catch (er) {} }, 0); if (tab !== 'book') ED.off(); $$('#tabs button').forEach(x => x.classList.toggle('on', x === b)); $$('.panel').forEach(p => p.classList.toggle('on', p.id === tab)); window.scrollTo(0, 0); redraw(true); };
 function goTab(t) { $(`#tabs button[data-t="${t}"]`).click(); }
 let rT;
 function changed(full) { bkDiff(); save(); if (full) renderQs(); clearTimeout(rT); rT = setTimeout(redraw, 120); }
