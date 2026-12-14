@@ -24938,7 +24938,7 @@ async function mrgBuild() {
 }
 /* ---------- Google (Gmail) login + my files online (Firebase Auth + Firestore, free plan) ---------- */
 // files stay in this browser as before; when logged in, every chapter is also kept in the person's account: users/{uid}/files/{id} (+ parts/{k})
-const FBCFG = null; // Firebase web config of the pptbook project (filled once the project is made)
+const FBCFG = { apiKey: 'AIzaSyD3N7u3ALn3OtaFm8w2DjeNymtqxAY0cBQ', authDomain: 'pptbook.firebaseapp.com', projectId: 'pptbook', storageBucket: 'pptbook.firebasestorage.app', messagingSenderId: '1073045129561', appId: '1:1073045129561:web:89a11892c8825069432448' }; // Firebase web config of the pptbook project (public, not a secret)
 const FBV = '10.14.1', CHUNK = 300000;
 const libVis = L => L.filter(x => !x.uid || (CLOUD.uid && x.uid === CLOUD.uid));
 const cloudOn = () => !!(CLOUD.uid && CLOUD.db);
