@@ -106,7 +106,7 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
 </head>
 <body>
 <header class="top">
-  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v10.4</span></div>
+  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v10.5</span></div>
   <nav class="tabs" id="tabs">
     <button data-t="paste" class="on">1. पेस्ट</button>
     <button data-t="list">2. सवाल <i id="qcount">0</i></button>
@@ -115,6 +115,7 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
     <button data-t="book">5. बुक</button>
   </nav>
   <div class="hbtns"><button class="libbtn" id="authBtn" title="Google (Gmail) से लॉगिन — आपकी फ़ाइलें ऑनलाइन सेव रहेंगी">🔑 Google से लॉगिन<small>फ़ाइलें ऑनलाइन सेव करें</small></button>
+  <button class="libbtn" id="rstBtn" title="इस कंप्यूटर की सारी सेटिंग, खुली फ़ाइल, पेस्ट बॉक्स और हाथ के एडिट साफ़ करें — सेव की हुई फ़ाइलें सुरक्षित रहती हैं">🔄 रीसेट<small>फ़ाइलें सुरक्षित</small></button>
   <button class="libbtn" id="libOpen" title="चैप्टर वाइज़ अपनी फ़ाइलें सेव करें, खोलें, कॉपी करें, कंप्यूटर में बैकअप लें">📁 मेरी फ़ाइलें<small id="libCur"></small></button></div>
 </header>
 <div class="libm" id="authM"><div class="libbox" style="max-width:720px">
@@ -22473,7 +22474,7 @@ var BOOKKEEP = null, CURTAB = 'paste', LIBCUR = null, LIBRAW0 = ''; var BOOKPGOF
 function getS() { return S; }
 function syncS() { return CURTAB === 'book' && S.bookOv && Object.keys(S.bookOv).length ? Object.assign({}, S, S.bookOv) : S; }
 function save(now) {
-  clearTimeout(saveT); if (MERGING) return;
+  clearTimeout(saveT); if (MERGING || window.__rst) return;
   const go = () => {
     const ts = Date.now(); let ok = true; const S = BOOKKEEP || window.__noS || getS();
     try { localStorage.setItem(KEY, JSON.stringify({ S, Q, ts })); } catch (e) { ok = false; try { localStorage.setItem(KEY, JSON.stringify({ S: Object.assign({}, S, { bgImg: null }), Q: Q.map(q => Object.assign({}, q, { img: null })), ts: 0 })); } catch (e2) {} }
@@ -24811,6 +24812,17 @@ async function libEdit(id, name) {
   $('#libM').classList.remove('on'); $('#authM').classList.remove('on'); libShow(name);
 }
 $('#dlSave').onclick = () => saveToFiles();
+// 🔄 reset this computer: settings, open file, paste box, hand edits -> fresh start; saved files / online files / institute settings / own templates stay
+$('#rstBtn').onclick = async () => {
+  if (!confirm('🔄 इस कंप्यूटर पर सब नए सिरे से शुरू करें?\n\nसाफ़ होगा: सारी सेटिंग (रंग, ऑप्शन, मोड, हेडर-फ़ुटर), अभी खुली फ़ाइल, पेस्ट बॉक्स, बुक के हाथ वाले एडिट।\n\nसुरक्षित रहेगा: "📁 मेरी फ़ाइलें" की सारी फ़ाइलें, ऑनलाइन फ़ाइलें, Google लॉगिन, 🏫 इंस्टीट्यूट की सेटिंग, अपने टेम्पलेट।\n\nअभी खुली फ़ाइल का आख़िरी बदलाव पहले उसी फ़ाइल में सेव हो जाएगा।')) return;
+  const bz = $('#busy'); bz.style.display = 'flex'; bz.textContent = 'रीसेट हो रहा है…';
+  try { if (LIBCUR) { const d = libSnap(); await libPut(LIBCUR.id, LIBCUR.name, d.S, d.Q); } } catch (e) {}
+  try { if (typeof cloudFlush === 'function') await cloudFlush(); } catch (e) {}
+  window.__rst = true; clearTimeout(saveT);
+  try { [KEY, KEY + '_raw', KEY + '_cur', KEY + '_bkr', KEY + '_openAs'].forEach(k => localStorage.removeItem(k)); } catch (e) {}
+  try { await IDB.set(KEY, null); } catch (e) {}
+  location.replace(location.pathname + '?r=' + Date.now());
+};
 let PVURL = [];
 function pvShow(title, items) {
   PVURL.forEach(u => URL.revokeObjectURL(u)); PVURL = [];
