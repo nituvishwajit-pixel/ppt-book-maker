@@ -106,7 +106,7 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
 </head>
 <body>
 <header class="top">
-  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v9.8</span></div>
+  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v9.9</span></div>
   <nav class="tabs" id="tabs">
     <button data-t="paste" class="on">1. पेस्ट</button>
     <button data-t="list">2. सवाल <i id="qcount">0</i></button>
@@ -122,17 +122,22 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
   <div class="authwho" id="authWho"></div>
   <p class="cloudSt" style="margin:6px 0 4px;font-size:14px"></p>
   <p class="libnote" style="margin:0 0 10px">ये फ़ाइलें आपके Google खाते में ऑनलाइन रखी हैं — सिर्फ़ आप इन्हें देख सकते हैं। किसी भी कंप्यूटर या मोबाइल पर इसी Gmail से लॉगिन करें, सब यहीं मिलेगा। सेव अपने-आप होता है, कोई बटन नहीं दबाना पड़ता।</p>
-  <div class="oftabs" id="ofTabs"><button data-of="dl">📄 PDF / PPT / Word <i>0</i></button><button data-of="ch">📝 चैप्टर (एडिट वाले) <i>0</i></button></div>
+  <div class="openas" data-openas><b>📂 फ़ाइल खोलने पर दिखाएँ:</b><button data-oa="book">📕 बुक / PDF</button><button data-oa="ppt">📊 PPT</button><button data-oa="both">📕+📊 PDF और PPT दोनों साथ</button></div><div class="oftabs" id="ofTabs"><button data-of="dl">📄 PDF / PPT / Word <i>0</i></button><button data-of="ch">📝 चैप्टर (एडिट वाले) <i>0</i></button></div>
   <div class="liblist" id="ofList"></div>
   <div class="ofuse" id="ofUse"></div>
   <label class="ck" style="margin:8px 0"><input type="checkbox" id="ofAuto" checked> PDF / PPT / Word डाउनलोड करते ही यहाँ भी सेव हो</label>
   <div class="librow1"><button class="btn alt sm" id="authSync" title="ज़रूरत नहीं — सब अपने-आप सेव होता है; दूसरे कंप्यूटर का ताज़ा बदलाव तुरंत लाना हो तो दबाएँ">☁ अभी सिंक करें</button><button class="btn alt sm" id="authOut">लॉग आउट</button></div>
 </div></div>
+<div class="libm" id="pvM"><div class="pvbox">
+  <div class="libhd"><b id="pvT">👁 देखें</b><button class="libx" id="pvClose">✕</button></div>
+  <div class="pvgrid" id="pvGrid"></div>
+  <p class="libnote" style="margin:8px 0 0">यह सिर्फ़ देखने के लिए है। बदलाव करने हों तो ✕ दबाकर बंद करें — फ़ाइल पीछे एडिट के लिए खुली है।</p>
+</div></div>
 <div class="libm" id="libM"><div class="libbox">
   <div class="libhd"><b>📁 मेरी फ़ाइलें (चैप्टर)</b><button class="libx" id="libClose">✕</button></div>
   <div class="libcloud" id="libCloud"></div><div class="libnow" id="libNow"></div>
   <div class="librow1"><button class="btn sm" id="libSave">💾 इस नाम से सेव करें</button><button class="btn sm" id="libNew" style="background:#0f3d2e">➕ नया चैप्टर (इसी फ़ॉर्मेट में)</button><button class="btn sm" id="libMerge" style="background:#6a1b9a">📚 कई चैप्टर जोड़कर एक बुक PDF</button></div>
-  <div class="liblist" id="libList"></div>
+  <div class="openas" data-openas><b>📂 फ़ाइल खोलने पर दिखाएँ:</b><button data-oa="book">📕 बुक / PDF</button><button data-oa="ppt">📊 PPT</button><button data-oa="both">📕+📊 PDF और PPT दोनों साथ</button></div><div class="liblist" id="libList"></div>
   <div class="libfoot"><button class="btn alt sm" id="libExp">⬇ सारी फ़ाइलें कंप्यूटर में सेव करें (बैकअप)</button><label class="btn alt sm file">⬆ बैकअप फ़ाइल खोलें<input type="file" id="libImp" accept=".pptbook,.json,application/json"></label></div>
   <p class="libnote">ये फ़ाइलें इसी कंप्यूटर के इसी ब्राउज़र में सेव रहती हैं। ब्राउज़र की हिस्ट्री/डेटा साफ़ करने या दूसरे कंप्यूटर पर ले जाने से पहले "⬇ कंप्यूटर में सेव करें" से बैकअप फ़ाइल बना लें, फिर वहाँ "⬆ बैकअप फ़ाइल खोलें" से सब वापस आ जाएगा।</p>
 </div></div>
@@ -181,6 +186,8 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
 .mrgcol{width:26px;height:26px;border-radius:50%;border:2px solid #fff;outline:1.5px solid #ccc;cursor:pointer}.mrgcol.on{outline:3px solid #111}
 .hbtns{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}.hbtns .libbtn{margin-left:0}
 #authBtn.in{flex-direction:row;gap:7px;text-align:left}#authBtn img{width:30px;height:30px;border-radius:50%}#authBtn span{display:flex;flex-direction:column;line-height:1.15}#authBtn .cloudSt{max-width:150px}
+.openas{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 10px;padding:8px 10px;background:#f3f8f5;border-radius:10px;font-size:14px}.openas b{margin-right:4px}.openas button{border:1.5px solid #cfe3d8;background:#fff;border-radius:18px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer}.openas button.on{background:#0f3d2e;color:#fff;border-color:#0f3d2e}
+.pvbox{background:#fff;border-radius:14px;width:100%;max-width:1500px;padding:12px 14px;box-shadow:0 10px 40px #0005}.pvgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pvgrid.one{grid-template-columns:1fr}.pvcol{display:flex;flex-direction:column;min-width:0}.pvcol h3{margin:0 0 6px;font-size:16px;display:flex;align-items:center;gap:8px;justify-content:space-between}.pvcol iframe{width:100%;height:78vh;border:1px solid #ccd;border-radius:8px;background:#eee}@media(max-width:900px){.pvgrid{grid-template-columns:1fr}.pvcol iframe{height:70vh}}
 .oftabs{display:flex;gap:6px;margin:4px 0 8px;flex-wrap:wrap}.oftabs button{border:1.5px solid #cfe3d8;background:#fff;border-radius:18px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}.oftabs button.on{background:#0f3d2e;color:#fff;border-color:#0f3d2e}.oftabs i{font-style:normal;background:#ffd43b;color:#222;border-radius:10px;padding:0 7px;margin-left:4px;font-size:12px}.ofuse{font-size:12.5px;color:#666;margin-top:6px}
 .authwho{display:flex;gap:12px;align-items:center;font-size:15px}.authwho img{width:48px;height:48px;border-radius:50%}
 .libcloud{background:#eef4ff;border:1px solid #cfdcf5;border-radius:10px;padding:8px 12px;margin-bottom:10px;font-size:13.5px;line-height:1.5}.libcloud .cloudSt{display:block;font-size:12.5px}
@@ -233,7 +240,7 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
     <label class="f">सवाल-ऑप्शन में स्लैश ( / या \ )</label>
     <select data-k="slash"><option value="remove">हटा दें</option><option value="line">हटाकर अगली लाइन में (दोनों भाषा अलग-अलग लाइन में)</option><option value="keep">जैसा है वैसा रहने दें</option></select>
     </div>
-    <p class="hint" id="qhint">Q1. / 1. / प्रश्न 1 जैसे नंबर, और (A) / A) / (a) / (1) / (क) जैसे ऑप्शन अपने-आप पहचाने जाते हैं। ऑप्शन एक ही लाइन में हों तब भी चलेगा। जिस सवाल में ऑप्शन नहीं हैं, वह सिर्फ़ सवाल की तरह आएगा। जो लिखा है वही आएगा।</p>
+    <p class="hint" id="qhint">Q1. / 1. / प्रश्न 1 जैसे नंबर, और (A) / A) / (a) / (1) / (क) जैसे ऑप्शन अपने-आप पहचाने जाते हैं। ऑप्शन एक ही लाइन में हों तब भी चलेगा। जिस सवाल में ऑप्शन नहीं हैं, वह सिर्फ़ सवाल की तरह आएगा। जो लिखा है वही आएगा।<br><b>हेडिंग:</b> सबसे ऊपर <b># चैप्टर का नाम</b> = बुक का बड़ा टाइटल। बीच में कहीं भी <b># हेडिंग</b> लिखें = रंगीन पट्टी वाली हेडिंग (सवाल से अलग)। <b>Type 1 समबाहु त्रिभुज</b> = टाइप-हेडिंग। बिना # वाली लाइन पिछले सवाल का हिस्सा मानी जाती है।</p>
   </div>
 </section>
 
@@ -22495,9 +22502,9 @@ function splitInline(s) {
   const opts = pos.map((p, j) => ({ label: p.lab.replace(/\s+/g, ''), text: s.slice(p.en, j + 1 < pos.length ? pos[j + 1].st : s.length).trim() }));
   return { head: s.slice(0, pos[0].st).trim(), opts };
 }
-function cleanText(raw) {
+function cleanText(raw, keepH) {
   return mathFix(raw).replace(/\r/g, '').replace(/\\([\\`*_{}\[\]()#+\-.!|>~:\/"'=])/g, '$1').replace(/[ \t]*\\[ \t]*$/gm, '').replace(/ /g, ' ').replace(/\*\*(.+?)\*\*/g, '$1').replace(/__(.+?)__/g, '$1').replace(/(^|[\s(\[])\*([^*\s][^*\n]*?)\*(?=$|[\s).,;:\]।])/gm, '$1$2')
-    .replace(/^[ \t]*#{1,6}[ \t]*/gm, '').replace(/^[ \t]*([-–—_*=][ \t]*){3,}$/gm, '').replace(/`/g, '').replace(/^[ \t]*>[ \t]?/gm, '').replace(/^([ \t]*)[*\-•][ \t]+/gm, '$1• ');
+    .replace(/^[ \t]*#{1,6}[ \t]*/gm, keepH ? '\u0001' : '').replace(/^[ \t]*([-–—_*=][ \t]*){3,}$/gm, '').replace(/`/g, '').replace(/^[ \t]*>[ \t]?/gm, '').replace(/^([ \t]*)[*\-•][ \t]+/gm, '$1• ');
 }
 const TYPE_RE0 = /^[\s*#_`\[(]*(?:type|टाइप|प्रकार|pattern|पैटर्न|level|लेवल)\s*[-–:.]?\s*[0-9०-९]{1,3}\s*[\])*_`:.]*\s*$/i;
 // "Type 1 समबाहु त्रिभुज" / "Type-2: Isosceles Triangle" / "**टाइप 3 – विषमबाहु त्रिभुज**" — a type line with its own heading
@@ -22505,7 +22512,7 @@ const TYPE_RE = { test: L => { L = String(L || ''); if (TYPE_RE0.test(L)) return
 const typeParts = t => { const m = String(t || '').match(/^[\s\[(]*((?:type|टाइप|प्रकार|pattern|पैटर्न|level|लेवल)\s*[-–:.]?\s*[0-9०-९]{1,3})\s*[\]):.\-–—|]*\s*(.*)$/i); return m ? { n: m[1].trim(), t: m[2].trim() } : { n: '', t: String(t || '') }; };
 const tagItem = L => ({ id: uid++, kind: 'tag', prefix: '', text: L.replace(/[*_`#\[\]]/g, '').replace(/^\((.*)\)$/, '$1').trim(), opts: [], extra: [], img: null });
 function parse(raw) {
-  const lines = cleanText(raw).split('\n');
+  const lines = cleanText(raw, true).split('\n');
   const qs = [], pre = []; let cur = null, lastNum = 0;
   const newQ = (prefix, num, text) => {
     if (cur && !cur.text && !cur.opts.length && !cur.extra.length) qs.pop();
@@ -22530,9 +22537,12 @@ function parse(raw) {
     if (sp) sp.opts.forEach(o => cur.opts.push(o));
   };
   for (const line of lines) {
-    const L = line.trim().replace(/^[•*\-–]\s+(?=[\(\[]?\s*(?:[A-Ha-h]|[कखगघङच]|[0-9०-९])\s*[\)\].:])/, ''); if (!L) continue;
+    let L = line.trim(); const isH = L.charAt(0) === '\u0001'; L = L.replace(/\u0001/g, '').trim();
+    L = L.replace(/^[•*\-–]\s+(?=[\(\[]?\s*(?:[A-Ha-h]|[कखगघङच]|[0-9०-९])\s*[\)\].:])/, ''); if (!L) continue;
     let m;
     if (TYPE_RE.test(L)) { if (cur && !cur.text && !cur.opts.length && !cur.extra.length) qs.pop(); qs.push(tagItem(L)); cur = null; continue; }
+    // "# …" line = heading (the very first one, before any question, stays the book's top title)
+    if (isH && !/^(Q|प्र)/i.test(L) && (cur || qs.length || pre.length)) { if (cur && !cur.text && !cur.opts.length && !cur.extra.length) qs.pop(); qs.push({ id: uid++, kind: 'h3', qh: 1, prefix: '', text: L, opts: [], extra: [], img: null }); cur = null; continue; }
     if (ansRe.test(L)) { if (cur) cur.extra.push({ t: L, ans: true }); else pre.push(L); continue; }
     if ((m = L.match(oBr)) && cur && !(/^[\(\[]\s*[0-9०-९]/.test(L) && cur.opts.length === 0 && !cur.text)) { addOpt(m[1], m[2]); continue; }
     if (/^(Q|प्र)/i.test(L) && (m = L.match(qRe1))) { newQ(L.slice(0, L.length - m[2].length), DIG(m[1]), m[2]); continue; }
@@ -22978,7 +22988,7 @@ function slideList() {
   const flushG = () => { if (grp && (grp.items.length || grp.head != null)) L.push(grp); grp = null; };
   let lastHead = null;
   Q.forEach((q, i) => {
-    if (q.kind === 'tag') { flushG(); return; }
+    if (q.kind === 'tag' || q.qh) { flushG(); return; }
     if (q.kind === 'table') {
       const h = grp ? grp.head : lastHead; flushG();
       const per = port() ? 9 : 6, body = Math.max(1, (q.rows || []).length - 1);
@@ -23044,7 +23054,7 @@ function slideEls(q, i, sn, noAns) {
     return E;
   }
   const lab = qLabel(q, i), opts = qOpts(q), img = q.img; let ex = qExtra(q, !noAns), qT = qText(q);
-  const tags = [], prevQ = Q[i - 1], tagT = prevQ && prevQ === Q[i - 1] && prevQ.kind === 'tag' && Q[i] === q ? fmt(prevQ.text) : '';
+  const tags = [], prevQ = Q[i - 1], tagT = prevQ && prevQ === Q[i - 1] && (prevQ.kind === 'tag' || prevQ.qh) && Q[i] === q ? fmt(prevQ.text) : '';
   if (['pill', 'box', 'badge'].includes(S.exStyle) || S.exPlace === 'afterQ') { const pick = t => examSegs(t).map(g => { if (g.ex) { tags.push(g.t.trim()); return ''; } return g.t; }).join('').replace(/\n{2,}/g, '\n').replace(/^\n+|\n+$/g, ''); qT = pick(qT); ex = ex ? pick(ex) : ex; }
   const allRuns = qRunsOf(qT, { b: S.bold, c: S.qFg }, q.ec || S.examFg, S.hiFg, S.enFg);
   const labRun = lab ? { t: lab + ' ', b: true, c: S.qNum, _k: '' } : null;
@@ -24621,6 +24631,7 @@ async function makeDOCX() {
   await saveFile(blob, fname() + '.docx');
 }
 async function saveFile(blob, name) {
+  if (window.__cap) { window.__cap.push({ blob, name }); return; }
   try { if (typeof cloudFileSave === 'function') cloudFileSave(blob, name); } catch (e) {}
   let dl = null;
   if (window.claude && window.claude.use) { try { dl = await window.claude.use('downloads'); } catch (e) {} }
@@ -24744,19 +24755,46 @@ $('#fillBk').onclick = () => { if (!$('#bwrap').children.length) return toast('�
 /* ---------- my files (chapter-wise library) — kept in this browser (IndexedDB) + backup file on the computer ---------- */
 const LIBK = 'lib_index';
 async function libIndex() { return (await IDB.get(LIBK)) || []; }
-async function libPut(id, name, S1, Q1) { const L = await libIndex(); const it = L.find(x => x.id === id); const meta = { id, name, ts: Date.now(), n: (Q1 || []).filter(q => !q.kind).length }; if (!it && CLOUD.uid) meta.uid = CLOUD.uid; if (it) Object.assign(it, meta); else L.unshift(meta); await IDB.set('lib_' + id, { S: S1, Q: Q1 }); await IDB.set(LIBK, L); if (CLOUD.uid && (it || meta).uid === CLOUD.uid) cloudQ(id); }
+async function libPut(id, name, S1, Q1, raw) { if (raw === undefined) { if (LIBCUR && LIBCUR.id === id) raw = $('#raw').value; else { const o = await IDB.get('lib_' + id); raw = o && o.raw || ''; } } const L = await libIndex(); const it = L.find(x => x.id === id); const meta = { id, name, ts: Date.now(), n: (Q1 || []).filter(q => !q.kind).length }; if (!it && CLOUD.uid) meta.uid = CLOUD.uid; if (it) Object.assign(it, meta); else L.unshift(meta); await IDB.set('lib_' + id, { S: S1, Q: Q1, raw: raw || '' }); await IDB.set(LIBK, L); if (CLOUD.uid && (it || meta).uid === CLOUD.uid) cloudQ(id); }
 function libSetCur(c) { LIBCUR = c; try { localStorage.setItem(KEY + '_cur', JSON.stringify(c || null)); } catch (e) {} $('#libCur').textContent = c ? c.name : ''; }
 try { const c = JSON.parse(localStorage.getItem(KEY + '_cur') || 'null'); if (c && c.id) libSetCur(c); } catch (e) {}
-const libSnap = () => JSON.parse(JSON.stringify({ S, Q }));
+const libSnap = () => JSON.parse(JSON.stringify({ S, Q, raw: $('#raw').value }));
 const libId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-function libLoad(d, c) { S = Object.assign({}, DEF, d.S); migS(); try { fixImgs(S, 'titleImgs'); } catch (e) {} Q = d.Q || []; BKSNAP = null; BKPEND = {}; libSetCur(c); syncInputs(); try { renderTpls(); } catch (e) {} ED.edited = false; changed(true); if (tab === 'book') applyBook(true); }
+function libLoad(d, c) { S = Object.assign({}, DEF, d.S); migS(); try { fixImgs(S, 'titleImgs'); } catch (e) {} Q = d.Q || []; try { clearTimeout(rawT); $('#raw').value = d.raw || ''; lastRaw = d.raw || ''; saveRaw(); } catch (e) {} BKSNAP = null; BKPEND = {}; libSetCur(c); syncInputs(); try { renderTpls(); } catch (e) {} ED.edited = false; changed(true); if (tab === 'book') applyBook(true); }
+// how a saved file opens: book/PDF (default), PPT, or PDF + PPT side by side
+const OAK = KEY + '_openAs', openAs = () => { try { return localStorage.getItem(OAK) || 'book'; } catch (e) { return 'book'; } };
+function oaUI() { const v = openAs(); $$('[data-openas] button').forEach(b => b.classList.toggle('on', b.dataset.oa === v)); }
+document.addEventListener('click', e => { const b = e.target.closest('[data-openas] button'); if (!b) return; try { localStorage.setItem(OAK, b.dataset.oa); } catch (er) {} oaUI(); toast({ book: 'अब फ़ाइल खुलते ही बुक / PDF दिखेगी', ppt: 'अब फ़ाइल खुलते ही PPT दिखेगी', both: 'अब फ़ाइल खुलते ही PDF और PPT दोनों साथ दिखेंगी' }[b.dataset.oa]); });
+function libShow(name) {
+  const v = openAs(); toast('"' + name + '" खुल गया');
+  goTab(v === 'ppt' ? 'ppt' : 'book');
+  if (v === 'both') setTimeout(() => pvBoth(name), 300);
+}
+let PVURL = [];
+function pvShow(title, items) {
+  PVURL.forEach(u => URL.revokeObjectURL(u)); PVURL = [];
+  $('#pvT').textContent = title; $('#pvGrid').classList.toggle('one', items.length < 2);
+  $('#pvGrid').innerHTML = items.map((x, k) => { const u = URL.createObjectURL(x.blob); PVURL.push(u); return `<div class="pvcol"><h3><span>${esc(x.t)}</span><button class="btn alt sm" data-pvdl="${k}">⬇ डाउनलोड</button></h3><iframe src="${u}" title="${esc(x.t)}"></iframe></div>`; }).join('');
+  $('#pvGrid').onclick = e => { const b = e.target.closest('[data-pvdl]'); if (b) { const x = items[+b.dataset.pvdl]; saveBlob(x.blob, x.name); } };
+  $('#pvM').classList.add('on');
+}
+async function pvBoth(name) {
+  if (!Q.length) return toast('इस फ़ाइल में अभी सवाल नहीं हैं');
+  const cap = window.__cap = [];
+  try { await run(makeSlidePDF); await run(makePDF); } finally { window.__cap = null; }
+  const sl = cap.find(x => / slides\.pdf$/.test(x.name)), bk = cap.find(x => x !== sl && /\.pdf$/.test(x.name));
+  const it = []; if (sl) it.push({ t: '📊 PPT (सारी स्लाइड)', blob: sl.blob, name: sl.name }); if (bk) it.push({ t: '📕 बुक PDF', blob: bk.blob, name: bk.name });
+  if (it.length) pvShow('📕+📊 ' + (name || ''), it);
+}
+$('#pvClose').onclick = () => $('#pvM').classList.remove('on');
+$('#pvM').onclick = e => { if (e.target.id === 'pvM') $('#pvM').classList.remove('on'); };
 async function libRender() {
   const L = libVis(await libIndex()); authUI();
   $('#libNow').innerHTML = LIBCUR ? `अभी खुला चैप्टर: <b>${esc(LIBCUR.name)}</b> — इसमें जो भी बदलाव करेंगे, अपने-आप इसी नाम में सेव होता रहेगा।` : 'अभी जो खुला है उसका कोई नाम नहीं है — "💾 इस नाम से सेव करें" दबाकर चैप्टर का नाम दें।';
   $('#libList').innerHTML = L.length ? L.map(x => `<div class="libit${LIBCUR && LIBCUR.id === x.id ? ' cur' : ''}" data-id="${x.id}"><b>${esc(x.name)}</b><button data-l="open">📂 खोलें</button><button data-l="copy">⧉ कॉपी</button><button data-l="ren">✎ नाम</button><button data-l="dl">⬇</button><button data-l="del" style="color:#b3261e">✕</button><small>${x.n} सवाल · ${new Date(x.ts).toLocaleString('hi-IN')}</small></div>`).join('') : '<div class="libempty">अभी कोई फ़ाइल सेव नहीं है।</div>';
 }
 function dlJSON(obj, name) { const b = new Blob([JSON.stringify(obj)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
-$('#libOpen').onclick = () => { $('#libM').classList.add('on'); libRender(); };
+$('#libOpen').onclick = () => { $('#libM').classList.add('on'); oaUI(); libRender(); };
 $('#libClose').onclick = () => $('#libM').classList.remove('on');
 $('#libM').onclick = e => { if (e.target.id === 'libM') $('#libM').classList.remove('on'); };
 $('#libSave').onclick = async () => {
@@ -24769,21 +24807,21 @@ $('#libNew').onclick = async () => {
   const n = prompt('नए चैप्टर का नाम (PPT/बुक का पूरा फ़ॉर्मेट इसी जैसा रहेगा, सवाल खाली):', ''); if (!n || !n.trim()) return;
   if (LIBCUR) { const d = libSnap(); await libPut(LIBCUR.id, LIBCUR.name, d.S, d.Q); }
   const c = { id: libId(), name: n.trim() }, S1 = JSON.parse(JSON.stringify(S));
-  S1.title = n.trim(); await libPut(c.id, c.name, S1, []); libLoad({ S: S1, Q: [] }, c); libRender(); $('#libM').classList.remove('on'); goTab('paste'); toast('नया चैप्टर "' + c.name + '" — अब सवाल पेस्ट करें');
+  S1.title = n.trim(); await libPut(c.id, c.name, S1, [], ''); libLoad({ S: S1, Q: [], raw: '' }, c); libRender(); $('#libM').classList.remove('on'); goTab('paste'); toast('नया चैप्टर "' + c.name + '" — अब सवाल पेस्ट करें');
 };
 $('#libList').onclick = async e => {
   const b = e.target.closest('button[data-l]'); if (!b) return; const id = b.closest('.libit').dataset.id, L = await libIndex(), it = L.find(x => x.id === id); if (!it) return;
   const d = await IDB.get('lib_' + id); const a = b.dataset.l;
-  if (a === 'open') { if (!d) return toast('फ़ाइल नहीं मिली'); if (LIBCUR && LIBCUR.id !== id) { const c0 = libSnap(); await libPut(LIBCUR.id, LIBCUR.name, c0.S, c0.Q); } libLoad(d, { id, name: it.name }); $('#libM').classList.remove('on'); toast('"' + it.name + '" खुल गया'); return; }
-  if (a === 'copy') { const n = prompt('कॉपी का नाम:', it.name + ' (कॉपी)'); if (!n || !n.trim()) return; await libPut(libId(), n.trim(), d.S, d.Q); }
+  if (a === 'open') { if (!d) return toast('फ़ाइल नहीं मिली'); if (LIBCUR && LIBCUR.id !== id) { const c0 = libSnap(); await libPut(LIBCUR.id, LIBCUR.name, c0.S, c0.Q); } libLoad(d, { id, name: it.name }); $('#libM').classList.remove('on'); libShow(it.name); return; }
+  if (a === 'copy') { const n = prompt('कॉपी का नाम:', it.name + ' (कॉपी)'); if (!n || !n.trim()) return; await libPut(libId(), n.trim(), d.S, d.Q, d.raw || ''); }
   if (a === 'ren') { const n = prompt('नया नाम:', it.name); if (!n || !n.trim()) return; it.name = n.trim(); await IDB.set(LIBK, L); if (CLOUD.uid && it.uid === CLOUD.uid) cloudQ(id, true); if (LIBCUR && LIBCUR.id === id) libSetCur({ id, name: it.name }); }
-  if (a === 'dl') { dlJSON({ app: 'pptbook', v: 1, files: [{ name: it.name, ts: it.ts, S: d.S, Q: d.Q }] }, it.name + '.pptbook'); return; }
+  if (a === 'dl') { dlJSON({ app: 'pptbook', v: 1, files: [{ name: it.name, ts: it.ts, S: d.S, Q: d.Q, raw: d.raw || '' }] }, it.name + '.pptbook'); return; }
   if (a === 'del') { if (!confirm('"' + it.name + '" हमेशा के लिए हटा दें? (पहले ⬇ से कंप्यूटर में सेव कर सकते हैं)')) return; await IDB.set(LIBK, L.filter(x => x.id !== id)); await IDB.set('lib_' + id, null); if (CLOUD.uid && it.uid === CLOUD.uid) cloudDel(id); if (LIBCUR && LIBCUR.id === id) libSetCur(null); }
   libRender();
 };
 $('#libExp').onclick = async () => {
   const L = libVis(await libIndex()), files = [];
-  for (const x of L) { const d = await IDB.get('lib_' + x.id); if (d) files.push({ name: x.name, ts: x.ts, S: d.S, Q: d.Q }); }
+  for (const x of L) { const d = await IDB.get('lib_' + x.id); if (d) files.push({ name: x.name, ts: x.ts, S: d.S, Q: d.Q, raw: d.raw || '' }); }
   if (!LIBCUR) files.push(Object.assign({ name: 'बिना नाम (अभी खुला)', ts: Date.now() }, libSnap()));
   let prof = null; try { prof = JSON.parse(localStorage.getItem(KEY + '_profiles') || 'null'); } catch (e) {}
   const t = new Date(); dlJSON({ app: 'pptbook', v: 1, files, profiles: prof }, 'PPT-Book backup ' + t.getDate() + '-' + (t.getMonth() + 1) + '-' + t.getFullYear() + '.pptbook');
@@ -24795,7 +24833,7 @@ $('#libImp').onchange = async e => {
   const files = d && Array.isArray(d.files) ? d.files : (d && d.S ? [{ name: f.name.replace(/\.[^.]+$/, ''), S: d.S, Q: d.Q }] : null);
   if (!files) return toast('यह बैकअप फ़ाइल नहीं है');
   const L = await libIndex(); let n = 0;
-  for (const x of files) { if (!x || !x.S) continue; let nm = String(x.name || 'फ़ाइल'); if (L.some(y => y.name === nm)) nm += ' (बैकअप)'; await libPut(libId(), nm, x.S, x.Q || []); n++; L.unshift({ name: nm }); }
+  for (const x of files) { if (!x || !x.S) continue; let nm = String(x.name || 'फ़ाइल'); if (L.some(y => y.name === nm)) nm += ' (बैकअप)'; await libPut(libId(), nm, x.S, x.Q || [], x.raw || ''); n++; L.unshift({ name: nm }); }
   if (d.profiles && !localStorage.getItem(KEY + '_profiles')) try { localStorage.setItem(KEY + '_profiles', JSON.stringify(d.profiles)); } catch (er) {}
   libRender(); toast(n + ' फ़ाइलें वापस आ गईं — "📂 खोलें" दबाएँ');
 };
@@ -25108,7 +25146,7 @@ async function authLogout() {
   } else if (LIBCUR) { const L = await libIndex(), it = L.find(x => x.id === LIBCUR.id); if (it && it.uid === uid) libSetCur(null); }
   await CLOUD.auth.signOut(); $('#authM').classList.remove('on'); toast('लॉग आउट हो गया');
 }
-$('#authBtn').onclick = () => { if (!CLOUD.user) return authLogin(); authUI(); OFLIST = null; $('#authM').classList.add('on'); ofRender(); };
+$('#authBtn').onclick = () => { if (!CLOUD.user) return authLogin(); authUI(); OFLIST = null; $('#authM').classList.add('on'); oaUI(); ofRender(); };
 $('#authClose').onclick = () => $('#authM').classList.remove('on');
 $('#authM').onclick = e => { if (e.target.id === 'authM') $('#authM').classList.remove('on'); };
 $('#authSync').onclick = async () => { await cloudSync(false); OFLIST = null; ofRender(); toast('☁ सिंक हो गया'); };
@@ -25409,14 +25447,12 @@ $('#ofTabs').onclick = e => { const b = e.target.closest('[data-of]'); if (!b) r
 $('#ofAuto').onchange = e => { try { localStorage.setItem(OFK, e.target.checked ? '1' : '0'); } catch (er) {} toast(e.target.checked ? 'अब डाउनलोड की हर फ़ाइल ऑनलाइन भी सेव होगी' : 'अब डाउनलोड सिर्फ़ कंप्यूटर में सेव होंगे'); };
 $('#ofList').onclick = async e => {
   const b = e.target.closest('button[data-o]'); if (!b) return; const a = b.dataset.o;
-  if (a === 'open') { const id = b.closest('[data-ch]').dataset.ch, it = (await libIndex()).find(x => x.id === id), d = await IDB.get('lib_' + id); if (!it || !d) return toast('फ़ाइल नहीं मिली'); if (LIBCUR && LIBCUR.id !== id) { const c0 = libSnap(); await libPut(LIBCUR.id, LIBCUR.name, c0.S, c0.Q); } libLoad(d, { id, name: it.name }); $('#authM').classList.remove('on'); toast('"' + it.name + '" खुल गया'); return; }
+  if (a === 'open') { const id = b.closest('[data-ch]').dataset.ch, it = (await libIndex()).find(x => x.id === id), d = await IDB.get('lib_' + id); if (!it || !d) return toast('फ़ाइल नहीं मिली'); if (LIBCUR && LIBCUR.id !== id) { const c0 = libSnap(); await libPut(LIBCUR.id, LIBCUR.name, c0.S, c0.Q); } libLoad(d, { id, name: it.name }); $('#authM').classList.remove('on'); libShow(it.name); return; }
   const id = b.closest('[data-of]').dataset.of, f = (OFLIST || []).find(x => x.id === id); if (!f) return;
   if (a === 'del') { if (!confirm('"' + f.name + '" ऑनलाइन फ़ाइलों से हटा दें? (कंप्यूटर में जो सेव है वो नहीं हटेगी)')) return; try { const ref = ofCol().doc(id); for (let k = 0; k < (f.parts || 1); k++) await ref.collection('parts').doc(String(k)).delete(); await ref.delete(); } catch (er) { console.warn(er); } OFLIST = OFLIST.filter(x => x.id !== id); ofRender(); return; }
-  const win = a === 'view' ? window.open('', '_blank') : null;
-  if (win) try { win.document.write('<p style="font:18px sans-serif;padding:20px">फ़ाइल खुल रही है…</p>'); } catch (er) {}
   b.disabled = true; const t0 = b.textContent; b.textContent = '…';
-  try { const { blob } = await ofBlob(id); if (win) win.location.href = URL.createObjectURL(blob); else saveBlob(blob, f.name); }
-  catch (er) { if (win) win.close(); toast('फ़ाइल नहीं खुली (' + (er.message || er) + ')'); }
+  try { const { blob } = await ofBlob(id); if (a === 'view') pvShow('👁 ' + f.name, [{ t: '📕 ' + f.name, blob, name: f.name }]); else saveBlob(blob, f.name); }
+  catch (er) { toast('फ़ाइल नहीं खुली (' + (er.message || er) + ')'); }
   b.disabled = false; b.textContent = t0;
 };
 
