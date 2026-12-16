@@ -106,7 +106,7 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
 </head>
 <body>
 <header class="top">
-  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v10.0</span></div>
+  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v10.1</span></div>
   <nav class="tabs" id="tabs">
     <button data-t="paste" class="on">1. पेस्ट</button>
     <button data-t="list">2. सवाल <i id="qcount">0</i></button>
@@ -560,6 +560,7 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
 .bkey{font-weight:700;font-size:1.25em;justify-content:center;border-bottom:1.5px solid currentColor;padding-bottom:2px}
 .bkk{margin:0 0 .25em}
 .bq.bkrow{display:grid;gap:2px 10px;margin:0 0 .3em}
+.bq.bkrow.kgrid{gap:0;margin:0;border-left:1px solid #bdbdbd}.bq.bkrow.kgrid:not(.bkey+.kgrid){border-top:0}.bkey+.bq.kgrid{border-top:1px solid #bdbdbd;margin-top:1.5mm}.kgrid>div{display:flex;align-items:stretch;border-right:1px solid #bdbdbd;border-bottom:1px solid #bdbdbd;min-height:6.5mm}.kgrid>div>b{display:flex;align-items:center;justify-content:center;min-width:7mm;padding:0 1mm;background:#f3f3f3;border-right:1px solid #bdbdbd;font-size:.92em}.kgrid .kans{display:flex;align-items:center;padding:0 1.5mm;flex:1}
 .blank{display:inline-block;width:65%;border-bottom:1px solid #444;height:.95em;vertical-align:baseline}
 .bq.split{break-inside:auto}
 .bq.tbl{display:block;margin:2px 0 .6em}.btbl{width:100%;border-collapse:collapse;font-size:.92em;line-height:1.35}.btbl th,.btbl td{border:.6pt solid #9a9a9a;padding:2px 6px;text-align:left;vertical-align:top}.btbl th{color:#fff;font-weight:700}.btbl tbody tr:nth-child(even) td{background:#f4f4f4}
@@ -22684,6 +22685,12 @@ function parseNotes(raw) {
       const lab = om[1].replace(/[()\[\].:\s]/g, '');
       if (isQ(last) && !para.length) { addOpts(last, L); continue; }
       if (/^[Aa1१क]$/.test(lab)) {
+        // "1. English question" + its Hindi line(s) / exam line + options -> ONE numbered question (not a separate un-numbered one)
+        if (para.length && para.length <= 6 && last && last.kind === 'li' && /^[0-9०-९]{1,3}[.)]$/.test(last.prefix || '')) {
+          para.forEach(x => { if (isExLine(x)) last.extra.push({ t: x, ans: false }); else last.text = (last.text ? last.text + '\n' : '') + x; }); para = [];
+          toQ(last); last._n = DIG((last.prefix.match(/[0-9०-९]+/) || ['0'])[0]); addOpts(last, L); continue;
+        }
+        if (!para.length && last && last.kind === 'li' && /^[0-9०-९]{1,3}[.)]$/.test(last.prefix || '') && !looksQ(last.text)) { toQ(last); addOpts(last, L); continue; }
         if (para.length && looksQ(para[para.length - 1])) { const q = { id: uid++, prefix: '', text: para.join('\n'), opts: [], extra: [], img: null }; para = []; out.push(q); addOpts(q, L); continue; }
         if (!para.length && last && (last.kind === 'li' || last.kind === 'p') && looksQ(last.text)) { toQ(last); if (last.prefix === '•') last.prefix = ''; addOpts(last, L); continue; }
       }
@@ -23527,7 +23534,8 @@ function bookHTML() {
   let akey = '';
   if (kl.length) {
     akey = `<div class="bq bkey keep" style="color:${S.bookHead}">${esc(S.lang === 'en' ? 'Answer Key' : 'उत्तरमाला')}</div>`;
-    for (let r = 0; r < kl.length; r += KC) akey += `<div class="bq bkrow" style="grid-template-columns:repeat(${KC},minmax(0,1fr))">${kl.slice(r, r + KC).map(x => `<div><b style="color:${S.bookHead}">${esc(x.n)}.</b> ${x.a ? esc(x.a) : '<span class="blank"></span>'}</div>`).join('')}</div>`;
+    const cwp = colWmm() / 25.4 * 72, KB = kl.some(x => x.a) ? KC : (cwp / 5 >= 40 ? 5 : cwp / 4 >= 40 ? 4 : 2);
+    for (let r = 0; r < kl.length; r += KB) akey += `<div class="bq bkrow kgrid" style="grid-template-columns:repeat(${KB},minmax(0,1fr))">${kl.slice(r, r + KB).map(x => `<div><b style="color:${S.bookHead}">${esc(x.n)}</b><span class="kans">${x.a ? esc(x.a) : ''}</span></div>`).join('')}</div>`;
   }
   const k = keyEntries();
   const key = akey + (k.length ? `<div class="bq bkey" style="color:${S.bookHead}">${esc(keyTitle())}</div>` + k.map(t => `<div class="bq bkk">${esc(t)}</div>`).join('') : '');
@@ -24142,7 +24150,7 @@ const ED = (() => {
     });
     if (!blocks.length) return;
     const y = scrollY;
-    const R = buildBookPages({ title, blocks });
+    let R; try { R = buildBookPages({ title, blocks }); } catch (er) { console.error(er); restore(before); mark(); return toast('जमाना नहीं हो पाया — बुक पहले जैसी रखी है'); }
     const s = Math.min(1, (wrap().clientWidth - 4) / R.PW);
     wrap().innerHTML = '';
     R.pages.forEach((pg, i) => {
@@ -24290,10 +24298,11 @@ function buildBookPages(ov) {
   };
   let cs = mkCols(), ci = 0;
   const splitRich = (col, bl, st) => {
+    st.innerHTML = st.innerHTML; // re-parse first so text nodes match every cut below
     const html = st.innerHTML, texts = () => { const tw = document.createTreeWalker(st, NodeFilter.SHOW_TEXT), a = []; let n; while ((n = tw.nextNode())) a.push(n); return a; };
     const bnd = []; texts().forEach((n, ni) => { const re = /\s+/g; let m; while ((m = re.exec(n.data))) bnd.push([ni, m.index]); });
     if (bnd.length < 4) return null;
-    const cut = k => { st.innerHTML = html; const [ni, o] = bnd[k], r = document.createRange(); r.setStart(texts()[ni], o); r.setEnd(st, st.childNodes.length); return r; };
+    const cut = k => { st.innerHTML = html; const [ni, o] = bnd[k], r = document.createRange(), tn = texts()[ni]; if (!tn) throw new Error('cut'); r.setStart(tn, Math.min(o, tn.data.length)); r.setEnd(st, st.childNodes.length); return r; };
     let lo = -1, hi = bnd.length - 1;
     while (lo < hi) { const mid = Math.ceil((lo + hi) / 2); cut(mid).deleteContents(); if (col.scrollHeight <= avail + 1) lo = mid; else hi = mid - 1; }
     if (lo < 3) { st.innerHTML = html; return null; }
@@ -24321,10 +24330,11 @@ function buildBookPages(ov) {
   };
   // a question that does not fit: keep its first lines here, rest (lines / options / note) goes on
   const cutTail = (col, el) => {
+    el.innerHTML = el.innerHTML; // re-parse first so text nodes match every cut below (hand edits can leave split text nodes)
     const html = el.innerHTML, texts = () => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), a = []; let n; while ((n = w.nextNode())) a.push(n); return a; };
     const bnd = []; texts().forEach((n, ni) => { const re = /\s+/g; let m; while ((m = re.exec(n.data))) bnd.push([ni, m.index]); });
     if (bnd.length < 4) return null;
-    const cut = k => { el.innerHTML = html; const [ni, o] = bnd[k], r = document.createRange(); r.setStart(texts()[ni], o); r.setEnd(el, el.childNodes.length); return r; };
+    const cut = k => { el.innerHTML = html; const [ni, o] = bnd[k], r = document.createRange(), tn = texts()[ni]; if (!tn) throw new Error('cut'); r.setStart(tn, Math.min(o, tn.data.length)); r.setEnd(el, el.childNodes.length); return r; };
     let lo = -1, hi = bnd.length - 1;
     while (lo < hi) { const mid = Math.ceil((lo + hi) / 2); cut(mid).deleteContents(); if (col.scrollHeight <= avail + 1) lo = mid; else hi = mid - 1; }
     if (lo < 3) { el.innerHTML = html; return null; }
@@ -24338,7 +24348,7 @@ function buildBookPages(ov) {
     const moved = [];
     while (!fits() && units.length > 1) { const u = units.pop(); u.el.remove(); moved.unshift(u); }
     let tail = null;
-    if (!fits()) { const u0 = units[0]; tail = u0 && !u0.opt && u0.el.matches('.bqt') ? cutTail(col, u0.el) : null; if (!tail) { bl.innerHTML = orig; return null; } }
+    if (!fits()) { const u0 = units[0]; try { tail = u0 && !u0.opt && u0.el.matches('.bqt') ? cutTail(col, u0.el) : null; } catch (er) { console.warn(er); tail = null; } if (!tail) { bl.innerHTML = orig; return null; } }
     if (!moved.length && !tail) return null;
     const lh = parseFloat(getComputedStyle(qb).lineHeight) || 18;
     if (qb.offsetHeight < lh * 1.8) { bl.innerHTML = orig; return null; }
@@ -25270,6 +25280,8 @@ document.addEventListener('input', e => {
   if (k === 'offHi' || k === 'wordHi') { $('#krnote').style.display = S.offHi === 'Kruti Dev 010' ? 'block' : 'none'; $('#krnote2').style.display = S.wordHi === 'Kruti Dev 010' ? 'block' : 'none'; }
   if (k === 'numStyle') renderQs();
   if (k === 'bookOptBold') { liveBook(); save(); return; }
+  // book already hand-edited: apply the option layout to EVERY question at once, then re-arrange the pages
+  if (k === 'bookOpt' && tab === 'book' && ED.edited && S.bookOpt !== 'auto') { $$('#bwrap .bo').forEach(el => { const n = Math.min(+S.bookOpt, Math.max(1, el.children.length)); el.classList.remove('c1', 'c2', 'c4'); el.classList.add('c' + n); }); save(); try { ED.reflow(); } catch (er) {} $('#applybar').classList.remove('on'); toast('सारे सवालों के ऑप्शन बदल गए'); return; }
   if (k === 'title' || k === 'subtitle') S.titleAuto = false;
   changed(false);
 });
