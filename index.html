@@ -106,7 +106,7 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
 </head>
 <body>
 <header class="top">
-  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v10.1</span></div>
+  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v10.2</span></div>
   <nav class="tabs" id="tabs">
     <button data-t="paste" class="on">1. पेस्ट</button>
     <button data-t="list">2. सवाल <i id="qcount">0</i></button>
@@ -22657,7 +22657,10 @@ function parseNotes(raw) {
     if (/^([-–—_*=]\s*){3,}$/.test(L)) { flush(); continue; }
     L = L.replace(/^[•*\-–]\s+(?=(?:\*\*)?[\(\[]?\s*(?:[A-Ha-h]|[कखगघङच])\s*[\)\].:])/, '');
     let m;
-    L = stripMd(L) === L ? L : (/^(\*\*|__)[^*_]+(\*\*|__)\s*[:：—–-]?$/.test(L) ? L : stripMd(L));
+    { // a fully bold line is a heading — except a numbered question ("**1. The area …?**") or the question's own next line (its Hindi, while no options yet)
+      const lb = out[out.length - 1], numL = /^(?:Q\s*\.?\s*)?[0-9०-९]{1,3}\s*[.)]\s+\S/i.test(stripMd(L)), contL = !para.length && lb && ((lb.kind === 'li' && /^[0-9०-९]{1,3}[.)]$/.test(lb.prefix || '')) || (!lb.kind && !(lb.opts || []).length)) && hasDeva(stripMd(L)) !== hasDeva((lb._to || lb).text || '');
+      L = stripMd(L) === L ? L : (/^(\*\*|__)[^*_]+(\*\*|__)\s*[:：—–-]?$/.test(L) && !numL && !contL ? L : stripMd(L));
+    }
     const last = out[out.length - 1];
     const isQ = it => it && !it.kind;
     const looksQ = t => /[?？]\s*$|_{3,}|\.{4,}/.test(t);
