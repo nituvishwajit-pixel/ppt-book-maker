@@ -106,7 +106,7 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
 </head>
 <body>
 <header class="top">
-  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v10.2</span></div>
+  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v10.3</span></div>
   <nav class="tabs" id="tabs">
     <button data-t="paste" class="on">1. पेस्ट</button>
     <button data-t="list">2. सवाल <i id="qcount">0</i></button>
@@ -24797,7 +24797,7 @@ async function saveToFiles() {
 }
 async function libPdf(id, name) {
   let p = await IDB.get('pdf_' + id); const it = (await libIndex()).find(x => x.id === id);
-  if (!p || !p.blob || (LIBCUR && LIBCUR.id === id && it && it.ts > p.ts + 3000)) {
+  if (!p || !p.blob || (it && it.ts > p.ts + 3000)) {
     if (!LIBCUR || LIBCUR.id !== id) { const d = await IDB.get('lib_' + id); if (!d) return toast('फ़ाइल नहीं मिली'); if (LIBCUR) { const c0 = libSnap(); await libPut(LIBCUR.id, LIBCUR.name, c0.S, c0.Q); } libLoad(d, { id, name }); await new Promise(r => setTimeout(r, 400)); }
     const blob = await buildPDFBlob(); if (!blob) return; p = { blob, ts: Date.now() }; await IDB.set('pdf_' + id, p);
   }
@@ -25702,7 +25702,6 @@ function doParse(append, auto) {
     else if (S.titleAuto) { S.title = ''; S.subtitle = ''; S.titleAuto = false; }
   }
   let detached = '';
-  if (!append && LIBCUR) { const h = (LIBRAW0 || '').trim().slice(0, 40); if (h ? !raw.includes(h) : Q.some(q => !q.kind)) { detached = LIBCUR.name; libSetCur(null); LIBRAW0 = ''; } }
   Q = append ? Q.concat(r.qs) : r.qs;
   const wo = r.qs.filter(q => !q.opts.length).length;
   msg(S.mode === 'notes' ? `${r.qs.length} हिस्से ${append ? 'जोड़े गए' : 'बने'}। अब "2. सवाल" में जाँच लें या सीधे फ़ाइल डाउनलोड करें।` : `${r.qs.length} सवाल ${append ? 'जोड़े गए' : 'मिले'}${wo ? ` (${wo} बिना ऑप्शन के)` : ''}। अब "2. सवाल" में जाँच लें या सीधे फ़ाइल डाउनलोड करें।`);
