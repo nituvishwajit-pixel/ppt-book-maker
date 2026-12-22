@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0f3d2e">
 <script src="app.js"></script>
-<style>#authBtn,#libCloud,#tplBar [data-tb="login"]{display:none!important}</style>
+<style>#authBtn,#libCloud,#tplBar [data-tb="login"]{display:none!important}@media(orientation:portrait) and (max-height:560px){.dock{display:none!important}}</style>
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>PPT और बुक मेकर</title>
@@ -160,7 +160,7 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
   <div class="librow1"><button class="btn sm" id="libSave">💾 अभी वाला काम सेव करें</button><button class="btn sm" id="libNew" style="background:#0f3d2e">➕ नया चैप्टर (इसी फ़ॉर्मेट में)</button><button class="btn sm" id="libMerge" style="background:#6a1b9a">📚 कई चैप्टर जोड़कर एक बुक PDF</button></div>
   <div class="liblist" id="libList"></div>
   <div class="libfoot"><button class="btn alt sm" id="libExp">⬇ सारी फ़ाइलें फ़ोन में सेव करें (बैकअप)</button><label class="btn alt sm file">⬆ बैकअप फ़ाइल खोलें<input type="file" id="libImp" accept=".pptbook,.json,application/json"></label></div>
-  <p class="libnote">ये फ़ाइलें इसी कंप्यूटर के इसी ब्राउज़र में सेव रहती हैं। ब्राउज़र की हिस्ट्री/डेटा साफ़ करने या दूसरे कंप्यूटर पर ले जाने से पहले "⬇ कंप्यूटर में सेव करें" से बैकअप फ़ाइल बना लें, फिर वहाँ "⬆ बैकअप फ़ाइल खोलें" से सब वापस आ जाएगा।</p>
+  <p class="libnote"><b>ध्यान दें:</b> ये फ़ाइलें इसी फ़ोन के इसी ऐप में रहती हैं। ऐप हटाने (Uninstall) या उसका डेटा साफ़ करने पर ये मिट जाएँगी। इसलिए समय-समय पर ऊपर वाले "बैकअप" बटन से फ़ाइल सेव करके WhatsApp या Drive पर रख लें। "⬆ बैकअप फ़ाइल खोलें" से सब वापस आ जाएगा — कंप्यूटर वाली वेबसाइट का बैकअप भी यहाँ खुल जाता है।</p>
 </div></div>
 <div class="libm" id="mrgM"><div class="libbox">
   <div class="libhd"><b>📚 कई चैप्टर जोड़कर एक बुक PDF</b><button class="libx" id="mrgClose">✕</button></div>

@@ -85,6 +85,14 @@ time.sleep(6); shot('13_restored'); ok('backup restored',g and (p.js("document.q
 sh('input keyevent 4'); time.sleep(1)
 p.click('[data-t="paste"]'); time.sleep(1); p.js("document.querySelector('#raw').scrollIntoView({block:'center'})"); time.sleep(1); b=p.js("(()=>{const r=document.querySelector('#raw').getBoundingClientRect();return [(r.left+60)*devicePixelRatio,(r.top+40)*devicePixelRatio]})()"); sh(f'input tap {int(b[0])} {int(b[1])+70}'); time.sleep(3); shot('14_keyboard')
 sh('input keyevent 4'); sh('settings put system accelerometer_rotation 0; settings put system user_rotation 1'); time.sleep(3); shot('15_sideways'); ok('turning keeps page',p.js('document.title')); sh('settings put system user_rotation 0'); time.sleep(2)
+big=q
+for k in range(25,121): big+=f"**Q{k}. The base of triangle number {k} is {k*2} cm and its height is {k+3} cm. Find the area of the triangle.**\n**त्रिभुज का आधार {k*2} सेमी और ऊँचाई {k+3} सेमी है। क्षेत्रफल ज्ञात कीजिए।**\n(a) {k*(k+3)} cm²\n(b) {k+5} cm²\n(c) {k+9} cm²\n(d) {k+4} cm²\n[SSC CGL 05/09/2025 Shift 2]\n\n"
+p.js(f"(()=>{{const r=document.querySelector('#raw');r.value={json.dumps(big)};r.dispatchEvent(new Event('input',{{bubbles:true}}))}})()"); p.click('#doParse'); time.sleep(8); ok('120 questions',p.js("document.querySelector('#qcount').textContent")=='120')
+n=files().count('.pdf'); t0=time.time(); p.click('[data-t="book"]'); time.sleep(5); p.click('#dlPDF')
+for _ in range(150):
+    if files().count('.pdf')>n: break
+    time.sleep(1)
+ok('big book PDF',files().count('.pdf')>n,f'{time.time()-t0:.0f}s'); shot('16_big')
 ok('page errors',not e1+p.err,e1+p.err)
 sh('cmd connectivity airplane-mode disable')
 print(files()); adb('pull','/sdcard/Download',O+'/files',t=120)
