@@ -10,6 +10,11 @@ For more details see https://docs.gradle.org/8.10.2/release-notes.html
 
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
+
+> Configure project :app
+WARNING: BuildType 'ci' is both debuggable and has 'isMinifyEnabled' set to true.
+All code optimizations and obfuscation are disabled for debuggable builds.
+
 > Task :app:preBuild UP-TO-DATE
 > Task :app:preReleaseBuild UP-TO-DATE
 > Task :app:mergeReleaseJniLibFolders
@@ -17,8 +22,8 @@ Daemon will be stopped at the end of the build
 > Task :app:stripReleaseDebugSymbols NO-SOURCE
 > Task :app:extractReleaseNativeSymbolTables NO-SOURCE
 > Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
-> Task :app:checkReleaseDuplicateClasses
 > Task :app:javaPreCompileRelease
+> Task :app:checkReleaseDuplicateClasses
 > Task :app:generateReleaseResValues
 > Task :app:checkReleaseAarMetadata
 > Task :app:mapReleaseSourceSetPaths
@@ -33,45 +38,89 @@ Daemon will be stopped at the end of the build
 > Task :app:mergeReleaseArtProfile
 > Task :app:extractProguardFiles
 > Task :app:processReleaseJavaRes NO-SOURCE
+> Task :app:processReleaseManifestForPackage
 > Task :app:mergeReleaseStartupProfile
 > Task :app:mergeReleaseShaders
-> Task :app:processReleaseManifestForPackage
 > Task :app:compileReleaseShaders NO-SOURCE
 > Task :app:generateReleaseAssets UP-TO-DATE
 > Task :app:mergeReleaseAssets
-> Task :app:compressReleaseAssets
-> Task :app:mergeReleaseJavaResource
 > Task :app:extractReleaseVersionControlInfo
-> Task :app:collectReleaseDependencies
+> Task :app:mergeReleaseJavaResource
 > Task :app:processReleaseResources
-> Task :app:compileReleaseJavaWithJavac NO-SOURCE
-> Task :app:expandReleaseArtProfileWildcards
+> Task :app:collectReleaseDependencies
+> Task :app:compressReleaseAssets
+
+> Task :app:compileReleaseJavaWithJavac
+Note: /home/runner/work/ppt-book-maker/ppt-book-maker/app/src/main/java/com/buxarplot/pptbook/MainActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
 > Task :app:mergeReleaseGeneratedProguardFiles
 > Task :app:sdkReleaseDependencyData
-> Task :app:writeReleaseAppMetadata
 > Task :app:convertLinkedResourcesToProtoRelease
+> Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
 > Task :app:generateReleaseFeatureMetadata
 > Task :app:processApplicationManifestReleaseForBundle
-> Task :app:configureReleaseDependencies
-> Task :app:parseReleaseIntegrityConfig
+> Task :app:expandReleaseArtProfileWildcards
 > Task :app:bundleReleaseResources
+> Task :app:configureReleaseDependencies
+> Task :app:preCiBuild UP-TO-DATE
+> Task :app:mergeCiNativeDebugMetadata NO-SOURCE
+> Task :app:parseReleaseIntegrityConfig
+> Task :app:javaPreCompileCi
+> Task :app:checkCiAarMetadata
+> Task :app:generateCiResValues
+> Task :app:mapCiSourceSetPaths
+> Task :app:generateCiResources
+> Task :app:packageCiResources
+> Task :app:createCiCompatibleScreenManifests
+> Task :app:parseCiLocalResources
+> Task :app:extractDeepLinksCi
+> Task :app:mergeCiResources
+> Task :app:processCiMainManifest
+> Task :app:processCiManifest
+> Task :app:mergeCiShaders
+> Task :app:compileCiShaders NO-SOURCE
+> Task :app:generateCiAssets UP-TO-DATE
+> Task :app:mergeCiAssets
+> Task :app:processCiManifestForPackage
+> Task :app:compressCiAssets
+> Task :app:processCiJavaRes NO-SOURCE
+> Task :app:checkCiDuplicateClasses
+> Task :app:mergeCiJniLibFolders
+> Task :app:mergeCiNativeLibs NO-SOURCE
+> Task :app:stripCiDebugSymbols NO-SOURCE
+> Task :app:processCiResources
+> Task :app:mergeCiJavaResource
+> Task :app:validateSigningCi
+
+> Task :app:compileCiJavaWithJavac
+Note: /home/runner/work/ppt-book-maker/ppt-book-maker/app/src/main/java/com/buxarplot/pptbook/MainActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:mergeCiGeneratedProguardFiles
+> Task :app:writeCiAppMetadata
+> Task :app:writeCiSigningConfigVersions
 > Task :app:minifyReleaseWithR8
-> Task :app:compileReleaseArtProfile
 > Task :app:buildReleasePreBundle
-> Task :app:packageReleaseBundle
+> Task :app:compileReleaseArtProfile
 > Task :app:shrinkReleaseRes
 > Task :app:convertShrunkResourcesToBinaryRelease
 > Task :app:optimizeReleaseResources
-> Task :app:shrinkBundleReleaseResources
+> Task :app:packageReleaseBundle
 > Task :app:packageRelease
 > Task :app:createReleaseApkListingFileRedirect
 > Task :app:assembleRelease
+> Task :app:shrinkBundleReleaseResources
 > Task :app:signReleaseBundle
 > Task :app:produceReleaseBundleIdeListingFile
 > Task :app:createReleaseBundleListingFileRedirect
 > Task :app:bundleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797935250761.json
+> Task :app:minifyCiWithR8
+> Task :app:packageCi
+> Task :app:createCiApkListingFileRedirect
+> Task :app:assembleCi
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797941694150.json
 
-BUILD SUCCESSFUL in 40s
-49 actionable tasks: 49 executed
+BUILD SUCCESSFUL in 45s
+78 actionable tasks: 78 executed
