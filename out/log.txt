@@ -22,8 +22,8 @@ All code optimizations and obfuscation are disabled for debuggable builds.
 > Task :app:stripReleaseDebugSymbols NO-SOURCE
 > Task :app:extractReleaseNativeSymbolTables NO-SOURCE
 > Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
-> Task :app:javaPreCompileRelease
 > Task :app:checkReleaseDuplicateClasses
+> Task :app:javaPreCompileRelease
 > Task :app:generateReleaseResValues
 > Task :app:checkReleaseAarMetadata
 > Task :app:mapReleaseSourceSetPaths
@@ -35,34 +35,33 @@ All code optimizations and obfuscation are disabled for debuggable builds.
 > Task :app:parseReleaseLocalResources
 > Task :app:processReleaseMainManifest
 > Task :app:processReleaseManifest
+> Task :app:processReleaseManifestForPackage
 > Task :app:mergeReleaseArtProfile
 > Task :app:extractProguardFiles
 > Task :app:processReleaseJavaRes NO-SOURCE
-> Task :app:processReleaseManifestForPackage
 > Task :app:mergeReleaseStartupProfile
-> Task :app:mergeReleaseShaders
-> Task :app:compileReleaseShaders NO-SOURCE
-> Task :app:generateReleaseAssets UP-TO-DATE
-> Task :app:mergeReleaseAssets
-> Task :app:extractReleaseVersionControlInfo
-> Task :app:mergeReleaseJavaResource
 > Task :app:processReleaseResources
-> Task :app:collectReleaseDependencies
-> Task :app:compressReleaseAssets
+> Task :app:mergeReleaseShaders
+> Task :app:mergeReleaseJavaResource
 
 > Task :app:compileReleaseJavaWithJavac
 Note: /home/runner/work/ppt-book-maker/ppt-book-maker/app/src/main/java/com/buxarplot/pptbook/MainActivity.java uses or overrides a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 
 > Task :app:mergeReleaseGeneratedProguardFiles
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets
+> Task :app:expandReleaseArtProfileWildcards
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:compressReleaseAssets
+> Task :app:collectReleaseDependencies
 > Task :app:sdkReleaseDependencyData
-> Task :app:convertLinkedResourcesToProtoRelease
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
+> Task :app:convertLinkedResourcesToProtoRelease
 > Task :app:generateReleaseFeatureMetadata
 > Task :app:processApplicationManifestReleaseForBundle
-> Task :app:expandReleaseArtProfileWildcards
-> Task :app:bundleReleaseResources
 > Task :app:configureReleaseDependencies
 > Task :app:preCiBuild UP-TO-DATE
 > Task :app:mergeCiNativeDebugMetadata NO-SOURCE
@@ -72,9 +71,10 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:generateCiResValues
 > Task :app:mapCiSourceSetPaths
 > Task :app:generateCiResources
+> Task :app:bundleReleaseResources
 > Task :app:packageCiResources
-> Task :app:createCiCompatibleScreenManifests
 > Task :app:parseCiLocalResources
+> Task :app:createCiCompatibleScreenManifests
 > Task :app:extractDeepLinksCi
 > Task :app:mergeCiResources
 > Task :app:processCiMainManifest
@@ -84,9 +84,9 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:generateCiAssets UP-TO-DATE
 > Task :app:mergeCiAssets
 > Task :app:processCiManifestForPackage
-> Task :app:compressCiAssets
-> Task :app:processCiJavaRes NO-SOURCE
 > Task :app:checkCiDuplicateClasses
+> Task :app:processCiJavaRes NO-SOURCE
+> Task :app:compressCiAssets
 > Task :app:mergeCiJniLibFolders
 > Task :app:mergeCiNativeLibs NO-SOURCE
 > Task :app:stripCiDebugSymbols NO-SOURCE
@@ -102,8 +102,8 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:writeCiAppMetadata
 > Task :app:writeCiSigningConfigVersions
 > Task :app:minifyReleaseWithR8
-> Task :app:buildReleasePreBundle
 > Task :app:compileReleaseArtProfile
+> Task :app:buildReleasePreBundle
 > Task :app:shrinkReleaseRes
 > Task :app:convertShrunkResourcesToBinaryRelease
 > Task :app:optimizeReleaseResources
@@ -120,7 +120,7 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:packageCi
 > Task :app:createCiApkListingFileRedirect
 > Task :app:assembleCi
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797941694150.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797942056113.json
 
-BUILD SUCCESSFUL in 45s
+BUILD SUCCESSFUL in 41s
 78 actionable tasks: 78 executed
