@@ -1,0 +1,197 @@
+# Triangle
+
+Type -1 विषमबाहु त्रिभुज ( Scalene triangle)
+
+**Q1. The sides of a triangle are 13 cm, 14 cm and 15 cm. Find its area.**
+`(a) 84 cm²`
+`(b) 90 cm²`
+`(c) 72 cm²`
+`(d) 96 cm²`
+**एक त्रिभुज की भुजाएँ 13 सेमी, 14 सेमी और 15 सेमी हैं। इसका क्षेत्रफल ज्ञात कीजिए।**
+[SSC CGL 05/10/26 Shift 1]
+
+**Q2. The ratio of the sides of a triangle is 3 : 4 : 5 and its perimeter is 72 cm. Find the area.**
+**एक त्रिभुज की भुजाओं का अनुपात 3 : 4 : 5 है और परिमाप 72 सेमी है। क्षेत्रफल ज्ञात कीजिए।**
+(a) 216 cm²
+(b) 200 cm²
+(c) 180 cm²
+(d) 240 cm²
+[RRB NTPC UG CBT-1 (13 Aug 2025, Shift 3)]
+
+Type -2 समबाहु त्रिभुज ( Equilateral triangle)
+
+**Q3. Find the area of an equilateral triangle of side 6√3 cm.**
+**6√3 सेमी भुजा वाले समबाहु त्रिभुज का क्षेत्रफल ज्ञात कीजिए।**
+(a) 27√3 cm²
+(b) 81√3 cm²
+(c) 36√3 cm²
+(d) 54 cm²
+[SSC CHSL 12/03/2024 Shift 2]
+
+**Q4. If \(\frac{a}{b} = \frac{3}{4}\) and \(\sqrt{x^2+9} = 5\), find x.**
+**यदि \(\frac{a}{b} = \frac{3}{4}\) और \(\sqrt{x^2+9} = 5\), तो x का मान ज्ञात कीजिए।**
+(a) 4
+(b) 5
+(c) 3
+(d) 2
+
+**Q5. The base of triangle number 5 is 10 cm and its height is 8 cm. Find the area of the triangle.**
+**त्रिभुज का आधार 10 सेमी और ऊँचाई 8 सेमी है। त्रिभुज का क्षेत्रफल ज्ञात कीजिए।**
+(a) 40 cm²
+(b) 45 cm²
+(c) 36 cm²
+(d) 49 cm²
+[SSC CGL 05/09/2025 Shift 2]
+
+**Q6. The base of triangle number 6 is 12 cm and its height is 9 cm. Find the area of the triangle.**
+**त्रिभुज का आधार 12 सेमी और ऊँचाई 9 सेमी है। त्रिभुज का क्षेत्रफल ज्ञात कीजिए।**
+(a) 54 cm²
+(b) 59 cm²
+(c) 50 cm²
+(d) 63 cm²
+[SSC CGL 06/09/2025 Shift 2]
+
+**Q7. The base of triangle number 7 is 14 cm and its height is 10 cm. Find the area of the triangle.**
+**त्रिभुज का आधार 14 सेमी और ऊँचाई 10 सेमी है। त्रिभुज का क्षेत्रफल ज्ञात कीजिए।**
+(a) 70 cm²
+(b) 75 cm²
+(c) 66 cm²
+(d) 79 cm²
+[SSC CGL 07/09/2025 Shift 2]
+
+**Q8. The base of triangle number 8 is 16 cm and its height is 11 cm. Find the area of the triangle.**
+**त्रिभुज का आधार 16 सेमी और ऊँचाई 11 सेमी है। त्रिभुज का क्षेत्रफल ज्ञात कीजिए।**
+(a) 88 cm²
+(b) 93 cm²
+(c) 84 cm²
+(d) 97 cm²
+[SSC CGL 08/09/2025 Shift 2]
+
+**Q9. The base of triangle number 9 is 18 cm and its height is 12 cm. Find the area of the triangle.**
+**त्रिभुज का आधार 18 सेमी और ऊँचाई 12 सेमी है। त्रिभुज का क्षेत्रफल ज्ञात कीजिए।**
+(a) 108 cm²
+(b) 113 cm²
+(c) 104 cm²
+(d) 117 cm²
+[SSC CGL 09/09/2025 Shift 2]
+
+**Q10. The base of triangle number 10 is 20 cm and its height is 13 cm. Find the area of the triangle.**
+**त्रिभुज का आधार 20 सेमी और ऊँचाई 13 सेमी है। त्रिभुज का क्षेत्रफल ज्ञात कीजिए।**
+(a) 130 cm²
+(b) 135 cm²
+(c) 126 cm²
+(d) 139 cm²
+[SSC CGL 10/09/2025 Shift 2]
+
+**Q11. The base of triangle number 11 is 22 cm and its height is 14 cm. Find the area of the triangle.**
+**त्रिभुज का आधार 22 सेमी और ऊँचाई 14 सेमी है। त्रिभुज का क्षेत्रफल ज्ञात कीजिए।**
+(a) 154 cm²
+(b) 159 cm²
+(c) 150 cm²
+(d) 163 cm²
+[SSC CGL 11/09/2025 Shift 2]
+
+**Q12. The base of triangle number 12 is 24 cm and its height is 15 cm. Find the area of the triangle.**
+**त्रिभुज का आधार 24 सेमी और ऊँचाई 15 सेमी है। त्रिभुज का क्षेत्रफल ज्ञात कीजिए।**
+(a) 180 cm²
+(b) 185 cm²
+(c) 176 cm²
+(d) 189 cm²
+[SSC CGL 12/09/2025 Shift 2]
+
+**Q13. The base of triangle number 13 is 26 cm and its height is 16 cm. Find the area of the triangle.**
+**त्रिभुज का आधार 26 सेमी और ऊँचाई 16 सेमी है। त्रिभुज का क्षेत्रफल ज्ञात कीजिए।**
+(a) 208 cm²
+(b) 213 cm²
+(c) 204 cm²
+(d) 217 cm²
+[SSC CGL 13/09/2025 Shift 2]
+
+**Q14. The base of triangle number 14 is 28 cm and its height is 17 cm. Find the area of the triangle.**
+**त्रिभुज का आधार 28 सेमी और ऊँचाई 17 सेमी है। त्रिभुज का क्षेत्रफल ज्ञात कीजिए।**
+(a) 238 cm²
+(b) 243 cm²
+(c) 234 cm²
+(d) 247 cm²
+[SSC CGL 14/09/2025 Shift 2]
+
+**Q15. The base of triangle number 15 is 30 cm and its height is 18 cm. Find the area of the triangle.**
+**त्रिभुज का आधार 30 सेमी और ऊँचाई 18 सेमी है। त्रिभुज का क्षेत्रफल ज्ञात कीजिए।**
+(a) 270 cm²
+(b) 275 cm²
+(c) 266 cm²
+(d) 279 cm²
+[SSC CGL 15/09/2025 Shift 2]
+
+**Q16. The base of triangle number 16 is 32 cm and its height is 19 cm. Find the area of the triangle.**
+**त्रिभुज का आधार 32 सेमी और ऊँचाई 19 सेमी है। त्रिभुज का क्षेत्रफल ज्ञात कीजिए।**
+(a) 304 cm²
+(b) 309 cm²
+(c) 300 cm²
+(d) 313 cm²
+[SSC CGL 16/09/2025 Shift 2]
+
+**Q17. The base of triangle number 17 is 34 cm and its height is 20 cm. Find the area of the triangle.**
+**त्रिभुज का आधार 34 सेमी और ऊँचाई 20 सेमी है। त्रिभुज का क्षेत्रफल ज्ञात कीजिए।**
+(a) 340 cm²
+(b) 345 cm²
+(c) 336 cm²
+(d) 349 cm²
+[SSC CGL 17/09/2025 Shift 2]
+
+**Q18. The base of triangle number 18 is 36 cm and its height is 21 cm. Find the area of the triangle.**
+**त्रिभुज का आधार 36 सेमी और ऊँचाई 21 सेमी है। त्रिभुज का क्षेत्रफल ज्ञात कीजिए।**
+(a) 378 cm²
+(b) 383 cm²
+(c) 374 cm²
+(d) 387 cm²
+[SSC CGL 18/09/2025 Shift 2]
+
+**Q19. The base of triangle number 19 is 38 cm and its height is 22 cm. Find the area of the triangle.**
+**त्रिभुज का आधार 38 सेमी और ऊँचाई 22 सेमी है। त्रिभुज का क्षेत्रफल ज्ञात कीजिए।**
+(a) 418 cm²
+(b) 423 cm²
+(c) 414 cm²
+(d) 427 cm²
+[SSC CGL 19/09/2025 Shift 2]
+
+**Q20. The base of triangle number 20 is 40 cm and its height is 23 cm. Find the area of the triangle.**
+**त्रिभुज का आधार 40 सेमी और ऊँचाई 23 सेमी है। त्रिभुज का क्षेत्रफल ज्ञात कीजिए।**
+(a) 460 cm²
+(b) 465 cm²
+(c) 456 cm²
+(d) 469 cm²
+[SSC CGL 20/09/2025 Shift 2]
+
+**Q21. The base of triangle number 21 is 42 cm and its height is 24 cm. Find the area of the triangle.**
+**त्रिभुज का आधार 42 सेमी और ऊँचाई 24 सेमी है। त्रिभुज का क्षेत्रफल ज्ञात कीजिए।**
+(a) 504 cm²
+(b) 509 cm²
+(c) 500 cm²
+(d) 513 cm²
+[SSC CGL 21/09/2025 Shift 2]
+
+**Q22. The base of triangle number 22 is 44 cm and its height is 25 cm. Find the area of the triangle.**
+**त्रिभुज का आधार 44 सेमी और ऊँचाई 25 सेमी है। त्रिभुज का क्षेत्रफल ज्ञात कीजिए।**
+(a) 550 cm²
+(b) 555 cm²
+(c) 546 cm²
+(d) 559 cm²
+[SSC CGL 22/09/2025 Shift 2]
+
+**Q23. The base of triangle number 23 is 46 cm and its height is 26 cm. Find the area of the triangle.**
+**त्रिभुज का आधार 46 सेमी और ऊँचाई 26 सेमी है। त्रिभुज का क्षेत्रफल ज्ञात कीजिए।**
+(a) 598 cm²
+(b) 603 cm²
+(c) 594 cm²
+(d) 607 cm²
+[SSC CGL 23/09/2025 Shift 2]
+
+**Q24. The base of triangle number 24 is 48 cm and its height is 27 cm. Find the area of the triangle.**
+**त्रिभुज का आधार 48 सेमी और ऊँचाई 27 सेमी है। त्रिभुज का क्षेत्रफल ज्ञात कीजिए।**
+(a) 648 cm²
+(b) 653 cm²
+(c) 644 cm²
+(d) 657 cm²
+[SSC CGL 24/09/2025 Shift 2]
+

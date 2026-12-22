@@ -1,0 +1,91 @@
+# runs the app on an Android emulator and uses it like a person would
+import subprocess as sp, json, time, re, os, sys, urllib.request
+import websocket
+PK='com.buxarplot.pptbook'; O='shots'; os.makedirs(O,exist_ok=True); bad=0
+def adb(*a,t=60): return sp.run(['adb',*a],capture_output=True,timeout=t).stdout.decode(errors='replace')
+def sh(c): return adb('shell',c)
+def shot(n): open(f'{O}/{n}.png','wb').write(sp.run(['adb','exec-out','screencap','-p'],capture_output=True).stdout)
+def ok(n,c,x=''):
+    global bad; bad+=not c; print('PASS' if c else 'FAIL',n,str(x)[:300],flush=True)
+class Page:
+    def __init__(s):
+        for _ in range(40):
+            pid=sh(f'pidof {PK}').strip()
+            if pid:
+                adb('forward','tcp:9333',f'localabstract:webview_devtools_remote_{pid.split()[0]}')
+                try:
+                    t=[x for x in json.load(urllib.request.urlopen('http://localhost:9333/json',timeout=5)) if 'index.html' in x['url']]
+                    if t: s.w=websocket.create_connection(t[0]['webSocketDebuggerUrl'],suppress_origin=True,timeout=90); s.i=0; s.err=[]; s.cmd('Runtime.enable'); return
+                except Exception as e: s.e=e
+            time.sleep(1)
+        raise Exception('no page')
+    def cmd(s,m,**p):
+        s.i+=1; s.w.send(json.dumps({'id':s.i,'method':m,'params':p}))
+        while 1:
+            r=json.loads(s.w.recv())
+            if r.get('method')=='Runtime.exceptionThrown': s.err.append(json.dumps(r['params'])[:400])
+            if r.get('id')==s.i: return r
+    def js(s,e):
+        r=s.cmd('Runtime.evaluate',expression=e,awaitPromise=True,returnByValue=True,userGesture=True)
+        if 'exceptionDetails' in r.get('result',{}): return 'ERR '+json.dumps(r['result']['exceptionDetails'])[:300]
+        return r['result']['result'].get('value')
+    def click(s,q): return s.js(f"(()=>{{const e=document.querySelector({json.dumps(q)});if(!e)return 'none';setTimeout(()=>e.click(),50);return 'ok'}})()")
+def ui(): sh('uiautomator dump /sdcard/u.xml'); return sh('cat /sdcard/u.xml')
+def tap(txt,part=False):
+    x=ui()
+    for m in re.finditer(r'<node [^>]*>',x):
+        n=m.group(0); t=re.search(r' text="([^"]*)"',n).group(1)
+        if (part and txt.lower() in t.lower()) or t.lower()==txt.lower():
+            b=list(map(int,re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',n).groups())); sh(f'input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}'); return True
+    return False
+def files(): return sh('ls -l /sdcard/Download').strip()
+def waitfile(ext,t=60):
+    for _ in range(t):
+        f=files()
+        if re.search(ext+r'\s*$',f,re.M): return f
+        time.sleep(1)
+    return ''
+def top(): return sh('dumpsys activity activities | grep -E "topResumedActivity|mResumedActivity|ResumedActivity" | head -2')
+apk=sys.argv[1]
+sh('rm -rf /sdcard/Download/*'); print(adb('install','-r',apk,t=180)); print('webview',sh('dumpsys webviewupdate | grep -i "current webview"'))
+sh('cmd connectivity airplane-mode enable'); time.sleep(3)   # everything first without internet
+sh(f'am start -n {PK}/.MainActivity'); time.sleep(8); p=Page(); time.sleep(4); shot('01_open')
+ok('opens without internet',p.js('document.title'),p.js('document.title')); ok('login hidden',p.js("getComputedStyle(document.querySelector('#authBtn')).display")=='none')
+q=open('tools/test_questions.txt',encoding='utf8').read()
+p.js(f'navigator.clipboard.writeText({json.dumps(q)})'); p.click('#pasteBtn'); time.sleep(2)
+ok('paste button',p.js("document.querySelector('#raw').value.length")>5000,p.js("document.querySelector('#raw').value.length")); shot('02_paste')
+p.click('#doParse'); time.sleep(3); ok('24 questions',p.js("document.querySelector('#qcount').textContent")=='24'); 
+p.click('[data-t="ppt"]'); time.sleep(3); shot('03_ppt'); p.click('#dlPPT'); f=waitfile('.pptx'); ok('PPT saved',f,f[-90:]); time.sleep(1); shot('04_ppt_saved')
+p.click('#dlSPDF'); f=waitfile('.pdf',90); ok('slides PDF saved',f,f[-90:]); time.sleep(3)
+p.click('[data-t="book"]'); time.sleep(3); shot('05_book'); p.click('#dlDOC'); f=waitfile('.docx'); ok('Word saved',f,f[-90:]); time.sleep(3)
+n=files().count('.pdf'); p.click('#dlPDF')
+for _ in range(90):
+    if files().count('.pdf')>n: break
+    time.sleep(1)
+ok('book PDF saved',files().count('.pdf')>n); time.sleep(2); shot('06_book_saved')
+p.click('#mobar .vw'); time.sleep(6); shot('07_pdf_view'); ok('PDF pages drawn',(p.js("[...document.querySelectorAll('.pvpages canvas')].filter(c=>c.width>300).length") or 0)>=1)
+sh('input keyevent 4'); time.sleep(2); ok('back closes window',p.js("document.querySelectorAll('.libm.on').length")==0)
+sh('input keyevent 4'); time.sleep(2); ok('back goes to first tab',p.js("document.querySelector('#tabs .on').dataset.t")=='paste',p.js("document.querySelector('#tabs .on').dataset.t"))
+sh('input keyevent 4'); time.sleep(1); ok('one back does not close app',PK in top(),top())
+time.sleep(3); p.click('[data-t="book"]'); time.sleep(2); p.click('#dlSave'); time.sleep(3); shot('08_name_box'); ok('name box OK',tap('OK')); time.sleep(12)
+p.click('#libOpen'); time.sleep(2); shot('09_files'); ok('file in my files',(p.js("document.querySelectorAll('#libList .libit').length") or 0)>=1)
+p.click('#libExp'); f=waitfile('.pptbook'); ok('backup saved',f,f[-90:]); time.sleep(4)
+p.click('#libList .libnm'); time.sleep(8); shot('10_saved_pdf'); ok('share button',p.js("!!document.querySelector('[data-pvsh]')"))
+p.click('[data-pvsh]'); time.sleep(5); shot('11_share'); t=top(); ok('share sheet opens','hooser' in t or 'esolver' in t or 'intentresolver' in t,t); sh('input keyevent 4'); time.sleep(3)
+ok('back in app',PK in top()); sh('input keyevent 4'); time.sleep(2)
+# app closed completely and opened again: work must still be there
+sh('input keyevent 3'); time.sleep(3); p.w.close(); sh(f'am force-stop {PK}'); time.sleep(2); sh(f'am start -n {PK}/.MainActivity'); time.sleep(6); e1=p.err; p=Page(); time.sleep(4)
+ok('work kept after restart',p.js("document.querySelector('#qcount').textContent")=='24'); 
+# backup into a fresh install
+adb('uninstall',PK); adb('install',apk,t=180); sh(f'am start -n {PK}/.MainActivity'); time.sleep(8); p.w.close(); p=Page(); time.sleep(4)
+p.click('#libOpen'); time.sleep(2); p.click('#libM .libfoot input[type=file]'); time.sleep(5); shot('12_picker'); ok('file picker opens','documentsui' in top().lower(),top())
+g=tap('.pptbook',True)
+if not g: sh('input swipe 500 1600 500 600'); time.sleep(2); g=tap('.pptbook',True)
+time.sleep(6); shot('13_restored'); ok('backup restored',g and (p.js("document.querySelectorAll('#libList .libit').length") or 0)>=1,g)
+sh('input keyevent 4'); time.sleep(1)
+p.click('[data-t="paste"]'); time.sleep(1); p.js("document.querySelector('#raw').scrollIntoView({block:'center'})"); time.sleep(1); b=p.js("(()=>{const r=document.querySelector('#raw').getBoundingClientRect();return [(r.left+60)*devicePixelRatio,(r.top+40)*devicePixelRatio]})()"); sh(f'input tap {int(b[0])} {int(b[1])+70}'); time.sleep(3); shot('14_keyboard')
+sh('input keyevent 4'); sh('settings put system accelerometer_rotation 0; settings put system user_rotation 1'); time.sleep(3); shot('15_sideways'); ok('turning keeps page',p.js('document.title')); sh('settings put system user_rotation 0'); time.sleep(2)
+ok('page errors',not e1+p.err,e1+p.err)
+sh('cmd connectivity airplane-mode disable')
+print(files()); adb('pull','/sdcard/Download',O+'/files',t=120)
+cr=sh('logcat -d -b crash'); ok('no crash',PK not in cr,cr[-600:]); print('BAD',bad)
