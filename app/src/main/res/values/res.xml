@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">PPT बुक मेकर</string>
+  <string name="asset_statements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://pptbook.buxarplot.com\"}}]</string>
+  <color name="brand">#0f3d2e</color><color name="nav">#fffdf6</color>
+  <style name="AppTheme" parent="android:Theme.Translucent.NoTitleBar"><item name="android:statusBarColor">@color/brand</item></style>
+</resources>
