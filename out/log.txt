@@ -1,14 +1,14 @@
 
-Welcome to Gradle 8.10.2!
+Welcome to Gradle 8.11.1!
 
 Here are the highlights of this release:
- - Support for Java 23
- - Faster configuration cache
- - Better configuration cache reports
+ - Parallel load and store for Configuration Cache
+ - Java compilation errors at the end of the build output
+ - Consolidated report for warnings and deprecations
 
-For more details see https://docs.gradle.org/8.10.2/release-notes.html
+For more details see https://docs.gradle.org/8.11.1/release-notes.html
 
-To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
 
 > Configure project :app
@@ -22,8 +22,8 @@ All code optimizations and obfuscation are disabled for debuggable builds.
 > Task :app:stripReleaseDebugSymbols NO-SOURCE
 > Task :app:extractReleaseNativeSymbolTables NO-SOURCE
 > Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
-> Task :app:checkReleaseDuplicateClasses
 > Task :app:javaPreCompileRelease
+> Task :app:checkReleaseDuplicateClasses
 > Task :app:generateReleaseResValues
 > Task :app:checkReleaseAarMetadata
 > Task :app:mapReleaseSourceSetPaths
@@ -39,9 +39,7 @@ All code optimizations and obfuscation are disabled for debuggable builds.
 > Task :app:mergeReleaseArtProfile
 > Task :app:extractProguardFiles
 > Task :app:processReleaseJavaRes NO-SOURCE
-> Task :app:mergeReleaseStartupProfile
 > Task :app:processReleaseResources
-> Task :app:mergeReleaseShaders
 > Task :app:mergeReleaseJavaResource
 
 > Task :app:compileReleaseJavaWithJavac
@@ -49,6 +47,8 @@ Note: /home/runner/work/ppt-book-maker/ppt-book-maker/app/src/main/java/com/buxa
 Note: Recompile with -Xlint:deprecation for details.
 
 > Task :app:mergeReleaseGeneratedProguardFiles
+> Task :app:mergeReleaseStartupProfile
+> Task :app:mergeReleaseShaders
 > Task :app:compileReleaseShaders NO-SOURCE
 > Task :app:generateReleaseAssets UP-TO-DATE
 > Task :app:mergeReleaseAssets
@@ -59,9 +59,6 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:sdkReleaseDependencyData
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
-> Task :app:convertLinkedResourcesToProtoRelease
-> Task :app:generateReleaseFeatureMetadata
-> Task :app:processApplicationManifestReleaseForBundle
 > Task :app:configureReleaseDependencies
 > Task :app:preCiBuild UP-TO-DATE
 > Task :app:mergeCiNativeDebugMetadata NO-SOURCE
@@ -71,12 +68,10 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:generateCiResValues
 > Task :app:mapCiSourceSetPaths
 > Task :app:generateCiResources
-> Task :app:bundleReleaseResources
 > Task :app:packageCiResources
-> Task :app:parseCiLocalResources
 > Task :app:createCiCompatibleScreenManifests
+> Task :app:parseCiLocalResources
 > Task :app:extractDeepLinksCi
-> Task :app:mergeCiResources
 > Task :app:processCiMainManifest
 > Task :app:processCiManifest
 > Task :app:mergeCiShaders
@@ -90,37 +85,38 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:mergeCiJniLibFolders
 > Task :app:mergeCiNativeLibs NO-SOURCE
 > Task :app:stripCiDebugSymbols NO-SOURCE
-> Task :app:processCiResources
+> Task :app:mergeCiResources
 > Task :app:mergeCiJavaResource
 > Task :app:validateSigningCi
+> Task :app:writeCiAppMetadata
+> Task :app:writeCiSigningConfigVersions
+> Task :app:processCiResources
 
 > Task :app:compileCiJavaWithJavac
 Note: /home/runner/work/ppt-book-maker/ppt-book-maker/app/src/main/java/com/buxarplot/pptbook/MainActivity.java uses or overrides a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 
 > Task :app:mergeCiGeneratedProguardFiles
-> Task :app:writeCiAppMetadata
-> Task :app:writeCiSigningConfigVersions
 > Task :app:minifyReleaseWithR8
-> Task :app:compileReleaseArtProfile
 > Task :app:buildReleasePreBundle
-> Task :app:shrinkReleaseRes
 > Task :app:convertShrunkResourcesToBinaryRelease
+> Task :app:compileReleaseArtProfile
 > Task :app:optimizeReleaseResources
-> Task :app:packageReleaseBundle
 > Task :app:packageRelease
 > Task :app:createReleaseApkListingFileRedirect
 > Task :app:assembleRelease
-> Task :app:shrinkBundleReleaseResources
+> Task :app:packageReleaseBundle
 > Task :app:signReleaseBundle
 > Task :app:produceReleaseBundleIdeListingFile
 > Task :app:createReleaseBundleListingFileRedirect
 > Task :app:bundleRelease
 > Task :app:minifyCiWithR8
+> Task :app:convertShrunkResourcesToBinaryCi
 > Task :app:packageCi
 > Task :app:createCiApkListingFileRedirect
 > Task :app:assembleCi
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797942056113.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797992732566.json
+[Incubating] Problems report is available at: file:///home/runner/work/ppt-book-maker/ppt-book-maker/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 41s
-78 actionable tasks: 78 executed
+BUILD SUCCESSFUL in 1m
+73 actionable tasks: 73 executed
