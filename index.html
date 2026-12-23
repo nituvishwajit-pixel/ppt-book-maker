@@ -125,7 +125,7 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
 <body>
 <div class="mobar" id="mobar"></div>
 <header class="top">
-  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v10.6</span></div>
+  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v10.7</span></div>
   <nav class="tabs" id="tabs">
     <button data-t="paste" class="on">1. पेस्ट</button>
     <button data-t="list">2. सवाल <i id="qcount">0</i></button>
@@ -137,6 +137,17 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
   <button class="libbtn" id="rstBtn" title="इस कंप्यूटर की सारी सेटिंग, खुली फ़ाइल, पेस्ट बॉक्स और हाथ के एडिट साफ़ करें — सेव की हुई फ़ाइलें सुरक्षित रहती हैं">🔄 रीसेट<small>फ़ाइलें सुरक्षित</small></button>
   <button class="libbtn" id="libOpen" title="चैप्टर वाइज़ अपनी फ़ाइलें सेव करें, खोलें, कॉपी करें, कंप्यूटर में बैकअप लें">📁 मेरी फ़ाइलें<small id="libCur"></small></button></div>
 </header>
+<div class="libm" id="tagM"><div class="libbox" style="max-width:600px">
+  <div class="libhd"><b id="tgT">🏷️ टाइप-हेडिंग</b><button class="libx" id="tgX">✕</button></div>
+  <div class="tgr" id="tgNR"><b>किस सवाल के ऊपर? <span id="tgMax" style="font-weight:400;color:#777"></span></b><input type="number" id="tgN" min="1" inputmode="numeric"></div>
+  <div class="tgr"><b>हेडिंग में क्या लिखना है?</b><input type="text" id="tgTx" placeholder="Type 2 समद्विबाहु त्रिभुज (Isosceles Triangle)"></div>
+  <div class="tgr"><b>कितनी चौड़ी?</b><div class="tgw" id="tgW"><button data-w="0"><span class="tgic"><i class="h"></i><i></i><i style="height:28px"></i><i style="height:28px"></i></span>सिर्फ़ उसी कॉलम में</button><button data-w="1"><span class="tgic"><i class="h f"></i><i style="height:28px"></i><i style="height:28px"></i></span>पूरे पेज पर (दोनों कॉलम)</button></div></div>
+  <div class="tgr"><b>बैकग्राउंड का रंग</b><div class="tgsw" id="tgBg"></div></div>
+  <div class="tgr"><b>लिखावट का रंग</b><div class="tgsw" id="tgFg"></div></div>
+  <div class="tgr"><b>ऐसी दिखेगी</b><div id="tgPv"></div></div>
+  <label class="ck"><input type="checkbox" id="tgAll"> यही रंग और चौड़ाई सारी टाइप-हेडिंग पर लगाएँ (आगे जुड़ने वाली पर भी)</label>
+  <div class="tgfoot"><button class="btn" id="tgOk">✔ लगाएँ</button><button class="btn warn" id="tgDel">🗑 यह हेडिंग हटाएँ</button></div>
+</div></div>
 <div class="libm" id="authM"><div class="libbox" style="max-width:720px">
   <div class="libhd"><b>☁ मेरी ऑनलाइन फ़ाइलें</b><button class="libx" id="authClose">✕</button></div>
   <div class="authwho" id="authWho"></div>
@@ -208,6 +219,14 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
 #authBtn.in{flex-direction:row;gap:7px;text-align:left}#authBtn img{width:30px;height:30px;border-radius:50%}#authBtn span{display:flex;flex-direction:column;line-height:1.15}#authBtn .cloudSt{max-width:150px}
 .libit .libnm{cursor:pointer;color:#0f3d2e;text-decoration:underline dotted;text-underline-offset:3px}.libit .libnm:hover{color:#b3261e}.libit button.libpdf{background:#b3261e;color:#fff;border-color:#b3261e}
 .ntbig{flex:1;text-align:center;color:#fff;font-weight:800;font-size:1.32em;line-height:1.25;padding:1.1mm 3mm 1.3mm;margin:1.2mm 1mm 1.8mm;border:1.5px solid #111;outline:1px solid #111;outline-offset:.7mm;letter-spacing:.6px;box-sizing:border-box}
+.bq.ntag.wide .ntb{font-size:1.3em;padding:1.6mm 4mm 1.9mm}.bq.ntag.wide .ntbig{font-size:1.55em}
+.bwrap:not(.edon) .ntag{cursor:pointer}
+#tagM .tgr{margin:12px 0}#tagM .tgr>b{display:block;font-size:14px;margin-bottom:6px}#tagM input[type=text],#tagM input[type=number]{padding:8px 10px;border:1px solid #cfd8d3;border-radius:8px;font:inherit;font-size:15px;width:100%;box-sizing:border-box}
+#tagM .tgsw{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#tagM .tgsw button{width:32px;height:32px;border-radius:50%;border:2px solid #fff;outline:1.5px solid #bbb;cursor:pointer;padding:0}#tagM .tgsw button.auto{width:auto;border-radius:16px;padding:0 12px;background:#fff;font:inherit;font-size:13px}#tagM .tgsw button.on{outline:3px solid #0f3d2e}#tagM .tgsw input[type=color]{width:44px;height:34px;padding:0;border:1px solid #bbb;border-radius:8px;cursor:pointer}
+#tagM .tgw{display:grid;grid-template-columns:1fr 1fr;gap:10px}#tagM .tgw button{border:2px solid #cfe3d8;background:#fff;border-radius:10px;padding:9px;font:inherit;font-size:14px;cursor:pointer}#tagM .tgw button.on{border-color:#0f3d2e;background:#eaf5ef;font-weight:700}
+#tagM .tgic{display:grid;grid-template-columns:1fr 1fr;gap:3px;height:44px;margin-bottom:6px}#tagM .tgic i{background:#d5dcd8;border-radius:2px}#tagM .tgic i.h{background:#b3261e;height:10px}#tagM .tgic i.f{grid-column:1/3}
+#tgPv{border:1px dashed #bbb;border-radius:10px;padding:10px;background:#fff;overflow:hidden;font-size:15px}#tgPv .bq{margin:0!important}#tgPv.half{width:58%;box-sizing:border-box}
+#tagM .tgfoot{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .openas{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 10px;padding:8px 10px;background:#f3f8f5;border-radius:10px;font-size:14px}.openas b{margin-right:4px}.openas button{border:1.5px solid #cfe3d8;background:#fff;border-radius:18px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer}.openas button.on{background:#0f3d2e;color:#fff;border-color:#0f3d2e}
 .pvbox{background:#fff;border-radius:14px;width:100%;max-width:1500px;padding:12px 14px;box-shadow:0 10px 40px #0005}.pvgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pvgrid.one{grid-template-columns:1fr}.pvcol{display:flex;flex-direction:column;min-width:0}.pvcol h3{margin:0 0 6px;font-size:16px;display:flex;align-items:center;gap:8px;justify-content:space-between}.pvcol iframe{width:100%;height:78vh;border:1px solid #ccd;border-radius:8px;background:#eee}@media(max-width:900px){.pvgrid{grid-template-columns:1fr}.pvcol iframe{height:70vh}}
 .oftabs{display:flex;gap:6px;margin:4px 0 8px;flex-wrap:wrap}.oftabs button{border:1.5px solid #cfe3d8;background:#fff;border-radius:18px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}.oftabs button.on{background:#0f3d2e;color:#fff;border-color:#0f3d2e}.oftabs i{font-style:normal;background:#ffd43b;color:#222;border-radius:10px;padding:0 7px;margin-left:4px;font-size:12px}.ofuse{font-size:12.5px;color:#666;margin-top:6px}
@@ -22473,7 +22492,7 @@ const DEF = Object.assign({
   mode: 'q', numStyle: 'num', optStyle: 'asis', showAns: true, bold: true, slash: 'remove', area: { x: 0, y: 0, w: 100, h: 100 }, qAlign: 'justify', vAlign: 'top',
   size: '16:9', theme: 'board', bgImg: null, bgOp: 100, optLayout: 'auto', fontMode: 'auto', fontPt: 28, optBoxOn: '1',
   offHi: 'Nirmala UI', offEn: 'Arial', kruti: false, titleSlide: true, slideNo: true,
-  paper: 'A4', cols: '2', bookFont: 'Noto', bookPt: 11, bookOpt: 'auto', bookHead: '#b3261e', colRule: true, biOrder: 'asis', examFg: '', optAll: false, bookOptFg: '#1a3c8f', bookExamFg: '#00796b', bookQFg: '', optBold: false, bookOptBold: false, cv: 7, qKeep: false, hiFg: '', enFg: '', bookHiFg: '', bookEnFg: '', exStyle: 'plain', exBg: '#ffe14d', bookExStyle: 'plain', bookExBg: '#ffe14d', titleStyle: 'line', titleBg: '#1a237e', stripBox: false, exPos: 'right', enBox: '', topic: '', topicBg: '#d62828', topicFg: '#ffffff', tPhoto: null, showPhoto: true, useSub2: true, useTopic: true, tRing: '#ffd400', sub2: '', sub2Bg: '#ffd400', sub2Fg: '#0b1f4d', hdLines: false, hdLineC: '#ffffff', tpl: '', exPlace: 'afterQ', exOff: null, hLTs: 100, hCTs: 100, hRTs: 100, hLDy: 0, hCDy: 0, hRDy: 0, hpSize: 78, hpDy: 0, bookFootOff: false, pptFootOff: false, qCard: '', frameOn: false, frameC: '#0d1b5e', hdRule: '', trSub: '', photoInHead: false, wordHi: 'Nirmala UI', wordEn: 'Times New Roman'
+  paper: 'A4', cols: '2', bookFont: 'Noto', bookPt: 11, bookOpt: 'auto', bookHead: '#b3261e', bookTagBg: '', bookTagFg: '', bookTagWide: false, colRule: true, biOrder: 'asis', examFg: '', optAll: false, bookOptFg: '#1a3c8f', bookExamFg: '#00796b', bookQFg: '', optBold: false, bookOptBold: false, cv: 7, qKeep: false, hiFg: '', enFg: '', bookHiFg: '', bookEnFg: '', exStyle: 'plain', exBg: '#ffe14d', bookExStyle: 'plain', bookExBg: '#ffe14d', titleStyle: 'line', titleBg: '#1a237e', stripBox: false, exPos: 'right', enBox: '', topic: '', topicBg: '#d62828', topicFg: '#ffffff', tPhoto: null, showPhoto: true, useSub2: true, useTopic: true, tRing: '#ffd400', sub2: '', sub2Bg: '#ffd400', sub2Fg: '#0b1f4d', hdLines: false, hdLineC: '#ffffff', tpl: '', exPlace: 'afterQ', exOff: null, hLTs: 100, hCTs: 100, hRTs: 100, hLDy: 0, hCDy: 0, hRDy: 0, hpSize: 78, hpDy: 0, bookFootOff: false, pptFootOff: false, qCard: '', frameOn: false, frameC: '#0d1b5e', hdRule: '', trSub: '', photoInHead: false, wordHi: 'Nirmala UI', wordEn: 'Times New Roman'
 }, THEMES.board);
 delete DEF.n;
 let S = Object.assign({}, DEF), Q = [], pv = 0, uid = 1;
@@ -23557,12 +23576,13 @@ function bookHTML() {
   const ban = S.titleStyle === 'banner';
   const head = (S.title || S.subtitle) ? `<div class="bk-title${ban ? ' banner' : ''}" style="${ban ? `background:${S.titleBg};color:#fff;` : `color:${S.bookHead};`}">${S.title ? `<h1>${esc(S.title)}</h1>` : ''}${S.subtitle ? `<p style="color:${ban ? '#fff' : '#333'}">${esc(S.subtitle)}</p>` : ''}</div>` : '';
   const just = S.bookJustify ? ' style="text-align:justify"' : '';
+  uniqIds();
   const items = Q.map((q, i) => {
     if (q.kind) return noteHTML(q, just);
     const lab = qLabel(q, i), opts = qOpts(q), ex = qExtra(q, !S.ansKey);
     const otxt = opts.map((o, j) => oLabel(o, j) + ' ' + oText(o));
     const c = bookOptCols(otxt, fam, pt);
-    return `<div class="bq qq">${lab ? `<b class="ql" style="color:${S.bookHead}">${esc(lab)}</b>` : ''}<div class="qb"><div class="bqt"${just}${S.bookQFg ? ` style="color:${S.bookQFg}"` : ''}>${S.bold ? '<b>' : ''}${qHTML(qText(q), q.ec || S.bookExamFg, S.bookHiFg, S.bookEnFg)}${S.bold ? '</b>' : ''}</div>`
+    return `<div class="bq qq" data-qid="${q.id}">${lab ? `<b class="ql" style="color:${S.bookHead}">${esc(lab)}</b>` : ''}<div class="qb"><div class="bqt"${just}${S.bookQFg ? ` style="color:${S.bookQFg}"` : ''}>${S.bold ? '<b>' : ''}${qHTML(qText(q), q.ec || S.bookExamFg, S.bookHiFg, S.bookEnFg)}${S.bold ? '</b>' : ''}</div>`
       + (q.img ? `<img src="${q.img.d}" alt="">` : '')
       + (ex && S.exPlace === 'afterQ' ? exTagsHTML(ex, q.ec || S.bookExamFg) : '')
       + (q.subs ? q.subs.map(sb => { const ot = sb.opts.map((o, j) => oLabel(o, j) + ' ' + oText(o)), c2 = bookOptCols(ot, fam, pt); return `<div class="bsub"><div class="bqt"${just}><b>${esc(sb.label)}</b> ${qHTML(fmt(sb.text, true), q.ec || S.bookExamFg, S.bookHiFg, S.bookEnFg)}</div>${sb.opts.length ? `<div class="bo c${c2}"${q.oc || S.bookOptFg ? ` style="color:${q.oc || S.bookOptFg}"` : ''}>${sb.opts.map((o, j) => `<div><b>${esc(oLabel(o, j))}</b> ${esc(oText(o))}</div>`).join('')}</div>` : ''}</div>`; }).join('') : '')
@@ -23585,6 +23605,15 @@ function exBlock(ex, exC, noTags) {
   const L = ex.split('\n'), tags = noTags ? [] : L.filter(x => isExLine(x)), rest = L.filter(x => !isExLine(x));
   return (rest.length ? `<div class="bx" style="color:#555">${exHTML(rest.join('\n'), exC)}</div>` : '') + exTagsHTML(tags.join('\n'), exC);
 }
+// type heading: own colours / full page width, else the book's common type-heading setting, else the old look
+const tagSt = q => ({ bg: q.tbg != null ? q.tbg : S.bookTagBg || '', fg: q.tfg != null ? q.tfg : S.bookTagFg || '', wide: q.tw != null ? !!q.tw : !!S.bookTagWide });
+function tagHTML(q) {
+  const st = tagSt(q), c = st.bg || S.bookHead, tp = typeParts(q.text), two = +S.cols > 1, fg = st.fg ? `color:${st.fg};` : '';
+  const cls = `bq ntag keep${st.wide ? ' wide' + (two ? ' span' : '') : ''}`;
+  if (tp.n && tp.t) return `<div class="${cls}" data-qid="${q.id}"><div class="ntb" style="background:${c};${fg}"><span class="ntn" style="color:${c};${st.fg ? `background:${st.fg}` : ''}">${esc(tp.n)}</span><span class="ntt">${esc(fmt(tp.t))}</span></div></div>`;
+  return `<div class="${cls}" data-qid="${q.id}"><div class="ntbig" style="background:${st.bg || (S.titleStyle === 'banner' && S.titleBg ? S.titleBg : c)};${fg}">${esc(fmt(q.text))}</div></div>`;
+}
+function uniqIds() { const seen = new Set(); let mx = uid; Q.forEach(q => { if (+q.id >= mx) mx = +q.id + 1; }); Q.forEach(q => { if (q.id == null || seen.has(q.id)) q.id = mx++; seen.add(q.id); }); uid = mx; }
 function noteHTML(q, just) {
   const c = S.bookHead, t = esc(fmt(q.text)), im = q.img ? `<img src="${q.img.d}" alt="">` : '';
   switch (q.kind) {
@@ -23595,7 +23624,7 @@ function noteHTML(q, just) {
     case 'h1': return `<div class="bq nh1 keep" style="color:${c}">${t}</div>`;
     case 'h2': return `<div class="bq nh2 keep">${t}</div>`;
     case 'h3': return `<div class="bq nh3 keep" style="background:${c}">${t}</div>`;
-    case 'tag': { const tp = typeParts(q.text); if (tp.n && tp.t) return `<div class="bq ntag keep"><div class="ntb" style="background:${c}"><span class="ntn" style="color:${c}">${esc(tp.n)}</span><span class="ntt">${esc(fmt(tp.t))}</span></div></div>`; return `<div class="bq ntag keep"><div class="ntbig" style="background:${S.titleStyle === 'banner' && S.titleBg ? S.titleBg : c}">${t}</div></div>`; }
+    case 'tag': return tagHTML(q);
     case 'hd': return `<div class="bq nhd keep" style="color:${c};border-color:${c}">${t}</div>`;
     case 'li': return `<div class="bq nli split"><b class="ql" style="color:${c}">${esc(q.prefix)}</b><div class="qb"><div class="st bqt"${just}>${t}</div>${im}</div></div>`;
     default: return `<div class="bq np split"><div class="qb"><div class="st bqt"${just}>${t}</div>${im}</div></div>`;
@@ -24401,13 +24430,44 @@ function buildBookPages(ov) {
     return rest;
   };
   const queue = [...blocks];
+  // full-width type heading: join a question that was cut between the two columns above it, so the columns can be evened out
+  const joinCont = kids => {
+    const out = [];
+    kids.forEach(b => {
+      const prev = out[out.length - 1], pqb = prev && prev.querySelector(':scope > .qb'), qb2 = b.querySelector(':scope > .qb');
+      if (b.classList.contains('qcont') && pqb && qb2) {
+        [...qb2.children].forEach(ch => {
+          const pt = pqb.querySelector(':scope > .bqt'), pbo = pqb.querySelector(':scope > .bo');
+          if (ch.classList.contains('qtail') && pt) { pt.appendChild(document.createTextNode(' ')); while (ch.firstChild) pt.appendChild(ch.firstChild); }
+          else if (ch.classList.contains('bo') && pbo) while (ch.firstChild) pbo.appendChild(ch.firstChild);
+          else pqb.appendChild(ch);
+        });
+      } else if (b.classList.contains('cont') && prev && b.querySelector('.st') && prev.querySelector('.st')) {
+        const st = b.querySelector('.st'), pst = prev.querySelector('.st'), im = b.querySelector('.qb > img');
+        pst.style.textAlignLast = ''; pst.appendChild(document.createTextNode(' ')); while (st.firstChild) pst.appendChild(st.firstChild); if (im && pqb) pqb.appendChild(im);
+      } else out.push(b);
+    });
+    return out;
+  };
+  // height the block right after a full-width heading needs, so the heading never stays alone at the page end
+  const nextNeed = () => {
+    const t = document.createElement('div'); t.style.cssText = `position:absolute;visibility:hidden;left:0;top:0;width:${cw}px`; area.appendChild(t);
+    for (const b of queue) { if (b.classList.contains('span')) break; t.appendChild(b.cloneNode(true)); if (!b.classList.contains('keep')) break; }
+    const h = t.scrollHeight; t.remove(); return Math.min(h + 12, area.clientHeight * 0.6);
+  };
   const placeSpan = bl => {
-    const row = cs[0].parentElement, rowTop = parseFloat(row.style.top) || 0;
-    const kids = cs.flatMap(c => [...c.children]);
+    const row = cs[0].parentElement, rowTop = parseFloat(row.style.top) || 0, isTag = bl.classList.contains('ntag');
+    let kids = cs.flatMap(c => [...c.children]);
+    if (isTag && kids.some((k, i) => i && k.classList.contains('cont'))) {
+      const sv = cs.map(c => [...c.children].map(k => k.cloneNode(true)));
+      kids = joinCont(kids);
+      const ok = (() => { cs.forEach(c => { c.innerHTML = ''; }); let i = 0; for (const k of kids) { cs[i].appendChild(k); if (cs[i].scrollHeight > avail + 1) { if (cs[i].children.length === 1) return false; k.remove(); i++; if (i >= cs.length) return false; cs[i].appendChild(k); if (cs[i].scrollHeight > avail + 1) return false; } } return true; })();
+      if (!ok) { cs.forEach((c, i) => { c.innerHTML = ''; sv[i].forEach(k => c.appendChild(k)); }); area = newPage(); cs = mkCols(); ci = 0; return placeSpan(bl); }
+    }
     let top = rowTop;
     if (kids.length) {
       kids.forEach(k => k.remove());
-      const fill = H => { cs.forEach(c => { c.innerHTML = ''; c.style.height = H + 'px'; }); let i = 0; for (const k of kids) { cs[i].appendChild(k); if (cs[i].scrollHeight > H + 1) { if (cs[i].children.length === 1) return false; cs[i].removeChild(k); i++; if (i >= cs.length) return false; cs[i].appendChild(k); if (cs[i].scrollHeight > H + 1) return false; } } return true; };
+      const fill = H => { cs.forEach(c => { c.innerHTML = ''; c.style.height = H + 'px'; }); let i = 0; for (const k of kids) { cs[i].appendChild(k); if (cs[i].scrollHeight > H + 1) { if (cs[i].children.length === 1) return false; cs[i].removeChild(k); i++; if (i >= cs.length) return false; if (isTag) while (cs[i - 1].children.length > 1 && cs[i - 1].lastElementChild.classList.contains('keep')) cs[i].prepend(cs[i - 1].lastElementChild); if (isTag && cs[i - 1].lastElementChild.classList.contains('keep')) return false; cs[i].appendChild(k); if (cs[i].scrollHeight > H + 1) return false; } } return true; };
       let H = avail;
       if (fill(avail)) { let lo = 10, hi = avail; for (let it = 0; it < 14 && hi - lo > 2; it++) { const mid = (lo + hi) / 2; if (fill(mid)) hi = mid; else lo = mid; } fill(hi); H = hi; }
       else { cs.forEach(c => { c.innerHTML = ''; c.style.height = avail + 'px'; }); let i = 0; for (const k of kids) { cs[i].appendChild(k); if (cs[i].scrollHeight > avail + 1 && cs[i].children.length > 1 && i < cs.length - 1) { cs[i].removeChild(k); i++; cs[i].appendChild(k); } } }
@@ -24419,7 +24479,7 @@ function buildBookPages(ov) {
     area.appendChild(bl);
     let room = area.clientHeight - top;
     const tb = bl.querySelector('tbody');
-    if (bl.offsetHeight > room && top > 0 && (!tb || tb.rows.length < 2 || (() => { const r0 = tb.rows[0]; return bl.offsetHeight - tb.offsetHeight + r0.offsetHeight > room; })())) {
+    if (bl.offsetHeight + (isTag ? nextNeed() : 0) > room && top > 0 && (!tb || tb.rows.length < 2 || (() => { const r0 = tb.rows[0]; return bl.offsetHeight - tb.offsetHeight + r0.offsetHeight > room; })())) {
       bl.remove(); area = newPage(); top = 0; bl.style.top = '0px'; area.appendChild(bl); room = area.clientHeight;
     }
     if (bl.offsetHeight > room && tb) {
@@ -24440,7 +24500,8 @@ function buildBookPages(ov) {
       cs[ci].removeChild(bl); queue.unshift(bl);
       const last = cs[ci].lastElementChild;
       if (last && last.classList.contains('keep') && cs[ci].children.length > 1) { cs[ci].removeChild(last); queue.unshift(last); }
-    } else continue;
+    } else if (avail < area.clientHeight * 0.97 && area.querySelector(':scope > .ntag.span')) { bl.remove(); queue.unshift(bl); ci = cs.length; }
+    else continue;
     ci++;
     if (ci >= cs.length) { area = newPage(); cs = mkCols(); ci = 0; }
   }
@@ -24611,6 +24672,7 @@ async function makeDOCX() {
       if (q.kind === 'h1') body.push(new D.Paragraph({ alignment: D.AlignmentType.CENTER, keepNext: true, spacing: { before: 120, after: 80 }, children: dRuns(t, { size: Math.round(sz * 1.6), bold: true, color: S.bookHead }) }));
       else if (q.kind === 'h2') body.push(new D.Paragraph({ alignment: D.AlignmentType.CENTER, keepNext: true, spacing: { after: 80 }, children: dRuns(t, { size: Math.round(sz * 1.15), it: true }) }));
       else if (q.kind === 'h3') body.push(new D.Paragraph({ alignment: D.AlignmentType.CENTER, keepNext: true, spacing: { before: 120, after: 120 }, shading: { type: D.ShadingType.CLEAR, fill: H, color: 'auto' }, children: dRuns(t, { size: Math.round(sz * 1.05), bold: true, color: '#FFFFFF' }) }));
+      else if (q.kind === 'tag' && (tagSt(q).bg || tagSt(q).fg || tagSt(q).wide)) { const ts = tagSt(q), pp = new D.Paragraph({ alignment: D.AlignmentType.CENTER, keepNext: true, spacing: { before: 120, after: 120 }, shading: { type: D.ShadingType.CLEAR, fill: hex(ts.bg || S.bookHead), color: 'auto' }, children: dRuns(t, { size: Math.round(sz * (ts.wide ? 1.3 : 1.05)), bold: true, color: ts.fg || '#FFFFFF' }) }); body.push(ts.wide ? { __wide: pp } : pp); }
       else if (q.kind === 'tag') body.push(new D.Paragraph({ keepNext: true, spacing: { before: 120, after: 40 }, children: [new D.TextRun({ text: ' ' + t + ' ', bold: true, size: sz, color: H, border: { style: D.BorderStyle.SINGLE, size: 8, color: H, space: 1 } })] }));
       else if (q.kind === 'hd') body.push(new D.Paragraph({ keepNext: true, spacing: { before: 140, after: 60 }, border: { bottom: { style: D.BorderStyle.SINGLE, size: 6, color: H, space: 1 } }, children: dRuns(t, { size: Math.round(sz * 1.08), bold: true, color: S.bookHead }) }));
       else if (q.kind === 'li') body.push(new D.Paragraph({ alignment: JUST, spacing: { after: 50 }, indent: { left: 360, hanging: 360 }, tabStops: [{ type: D.TabStopType.LEFT, position: 360 }], children: [...dRuns(q.prefix, { size: sz, bold: true, color: S.bookHead }), new D.TextRun('\t'), ...dRuns(t, { size: sz, bold: false })] }));
@@ -24676,7 +24738,8 @@ async function makeDOCX() {
     if (it && it.__tbl) {
       if (multi) { pushSec(cur, false); cur = []; pushSec([mkTable(it.__tbl), new D.Paragraph({ spacing: { after: 120 }, children: [] })], true); }
       else cur.push(mkTable(it.__tbl), new D.Paragraph({ spacing: { after: 120 }, children: [] }));
-    } else cur.push(it);
+    } else if (it && it.__wide) { if (multi) { pushSec(cur, false); cur = []; pushSec([it.__wide], true); } else cur.push(it.__wide); }
+    else cur.push(it);
   }
   pushSec(cur, !multi);
   if (!sections.length) pushSec([new D.Paragraph('')], true);
@@ -24705,7 +24768,7 @@ function qCard(q, i) {
       ${q.kind === 'li' ? `<input data-f="prefix" value="${esc(q.prefix)}" style="width:56px;padding:6px">` : ''}
       <button data-a="up" title="ऊपर">↑</button><button data-a="down" title="नीचे">↓</button><button data-a="del" title="हटाएँ" style="color:#b3261e">✕</button></div>
     <textarea data-f="text" rows="2">${esc(q.text)}</textarea>
-    ${q.kind === 'tag' ? `<div class="qfoot"><button class="btn alt sm" data-a="tcopy" title="यह टाइप-हेडिंग कॉपी करें, फिर किसी सवाल पर '🏷️ ऊपर टाइप-हेडिंग' दबाकर पेस्ट करें">📋 कॉपी</button><button class="btn alt sm" data-a="tdup" title="ठीक नीचे इसी जैसी नई टाइप-हेडिंग">⧉ नीचे इसकी कॉपी</button></div>` : ''}
+    ${q.kind === 'tag' ? `<div class="qfoot"><button class="btn alt sm" data-a="tcopy" title="यह टाइप-हेडिंग कॉपी करें, फिर किसी सवाल पर '🏷️ ऊपर टाइप-हेडिंग' दबाकर पेस्ट करें">📋 कॉपी</button><button class="btn alt sm" data-a="tdup" title="ठीक नीचे इसी जैसी नई टाइप-हेडिंग">⧉ नीचे इसकी कॉपी</button><button class="btn alt sm" data-a="tsty" title="बुक में इस हेडिंग का बैकग्राउंड, लिखावट का रंग और चौड़ाई">🎨 रंग / चौड़ाई</button></div>` : ''}
     <div class="qfoot"><span class="btn alt sm file">${q.img ? 'फ़ोटो बदलें' : '+ फ़ोटो'}<input type="file" accept="image/*" data-f="img"></span>
       ${q.img ? `<img src="${q.img.d}" alt=""><button class="btn warn sm" data-a="idel">फ़ोटो हटाएँ</button>` : ''}</div></div>`;
   return `<div class="q" data-i="${i}">
@@ -24762,7 +24825,8 @@ function autoH(t) { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 
     if (a === 'xadd') q.extra.push({ t: ' ', ans: false });
     if (a === 'idel') q.img = null;
     if (a === 'tcopy') { TAGCLIP = q.text; try { navigator.clipboard.writeText(q.text); } catch (er) {} toast('कॉपी हो गई — अब किसी सवाल पर "🏷️ ऊपर टाइप-हेडिंग" दबाएँ'); return; }
-    if (a === 'tdup') { const t = prompt('नई टाइप-हेडिंग (जैसे: Type 2 समद्विबाहु त्रिभुज (Isosceles Triangle))', nextType(q.text)); if (!t || !t.trim()) return; Q.splice(i + 1, 0, tagItem(t.trim())); }
+    if (a === 'tsty') { tagDlg(q); return; }
+    if (a === 'tdup') { const t = prompt('नई टाइप-हेडिंग (जैसे: Type 2 समद्विबाहु त्रिभुज (Isosceles Triangle))', nextType(q.text)); if (!t || !t.trim()) return; Q.splice(i + 1, 0, tagCopy(tagItem(t.trim()), q)); }
     if (a === 'tadd') { if (!addTypeAt(i)) return; }
     changed(true);
   });
@@ -25298,18 +25362,77 @@ try { if (FBCFG) setTimeout(() => fbInit().catch(e => console.warn(e)), localSto
   BKSNAP = bkSnap();
 })();
 let TAGCLIP = '';
-$('#tagAddBk') && ($('#tagAddBk').onclick = () => {
-  const nums = Q.map((q, i) => q.kind ? -1 : i).filter(i => i >= 0); if (!nums.length) return toast('पहले सवाल पेस्ट करें');
-  const v = prompt('किस सवाल के ऊपर टाइप-हेडिंग चाहिए? सवाल नंबर लिखें (1 से ' + nums.length + ')', ''); if (v == null) return;
-  const n = parseInt(String(v).replace(/[०-९]/g, c => '०१२३४५६७८९'.indexOf(c)), 10); if (!(n >= 1 && n <= nums.length)) return toast('सही सवाल नंबर लिखें');
-  if (addTypeAt(nums[n - 1])) { changed(true); setTimeout(() => { if (!ED.edited) applyBook(true); }, 60); }
+$('#tagAddBk') && ($('#tagAddBk').onclick = () => { if (!Q.some(q => !q.kind)) return toast('पहले सवाल पेस्ट करें'); tagDlg(null); });
+function tagCopy(t, from) { if (from) ['tbg', 'tfg', 'tw'].forEach(k => { if (from[k] != null) t[k] = from[k]; }); return t; }
+function prevTag(i) { for (let k = i - 1; k >= 0; k--) if (Q[k].kind === 'tag') return Q[k]; return null; }
+/* ---------- type heading window: text, colours, column / full page ---------- */
+const TGC = ['#b3261e', '#1a237e', '#0f3d2e', '#6a1b9a', '#e65100', '#00796b', '#111111', '#ffd43b', '#ffffff'];
+let TG = null;
+const tgQs = () => Q.map((q, i) => q.kind ? -1 : i).filter(i => i >= 0);
+const tagSt0 = asBook(q => tagSt(q));
+function tagDlg(q) {
+  uniqIds();
+  TG = { id: q ? q.id : null, fixed: !!q, bg: '', fg: '', wide: false };
+  $('#tgNR').style.display = q ? 'none' : ''; $('#tgAll').checked = false; $('#tgN').value = ''; $('#tgMax').textContent = '(1 से ' + tgQs().length + ')';
+  if (q) tgLoad(q); else { const last = prevTag(Q.length); Object.assign(TG, last ? tagSt0(last) : tagSt0({})); $('#tgTx').value = TAGCLIP || ''; }
+  tgDraw(); $('#tagM').classList.add('on'); if (!q) setTimeout(() => $('#tgN').focus(), 50);
+}
+function tgLoad(q) { TG.id = q.id; Object.assign(TG, tagSt0(q)); $('#tgTx').value = q.text; }
+const tgNum = () => { const l = tgQs(), n = parseInt($('#tgN').value, 10); return n >= 1 && n <= l.length ? l[n - 1] : -1; };
+$('#tgN').oninput = () => {
+  const i = tgNum(); if (i < 0) return;
+  const p = Q[i - 1];
+  if (p && p.kind === 'tag') tgLoad(p);
+  else { TG.id = null; const pt = prevTag(i); if (!TAGCLIP) $('#tgTx').value = nextType(pt ? pt.text : ''); }
+  tgDraw();
+};
+$('#tgTx').oninput = () => tgDraw();
+function tgDraw() {
+  $('#tgT').textContent = TG.id != null ? '🏷️ टाइप-हेडिंग बदलें' : '🏷️ टाइप-हेडिंग जोड़ें'; $('#tgDel').style.display = TG.id != null ? '' : 'none';
+  $$('#tgW button').forEach(b => b.classList.toggle('on', (b.dataset.w === '1') === !!TG.wide));
+  [['tgBg', 'bg'], ['tgFg', 'fg']].forEach(([id, k]) => { $('#' + id).innerHTML = `<button class="auto${TG[k] ? '' : ' on'}" data-c="">पहले जैसा</button>` + TGC.map(c => `<button data-c="${c}" class="${TG[k] === c ? 'on' : ''}" style="background:${c}" title="${c}"></button>`).join('') + `<input type="color" value="${TG[k] || (k === 'bg' ? '#b3261e' : '#ffffff')}" title="कोई भी रंग">`; });
+  tgPrev();
+}
+const tgPrev = asBook(() => { $('#tgPv').className = TG.wide ? '' : 'half'; $('#tgPv').innerHTML = tagHTML({ id: 0, text: $('#tgTx').value.trim() || 'Type 1', tbg: TG.bg, tfg: TG.fg, tw: TG.wide }); const x = $('#tgPv .ntt'), c = x && x.parentElement; if (x && x.offsetWidth > c.clientWidth - 20) x.style.fontSize = Math.max(6, parseFloat(getComputedStyle(x).fontSize) * (c.clientWidth - 22) / x.offsetWidth) + 'px'; });
+$('#tgW').onclick = e => { const b = e.target.closest('button'); if (b) { TG.wide = b.dataset.w === '1'; tgDraw(); } };
+[['tgBg', 'bg'], ['tgFg', 'fg']].forEach(([id, k]) => {
+  $('#' + id).onclick = e => { const b = e.target.closest('button'); if (b) { TG[k] = b.dataset.c; tgDraw(); } };
+  $('#' + id).addEventListener('input', e => { if (e.target.type === 'color') { TG[k] = e.target.value; tgPrev(); $$('#' + id + ' button').forEach(b => b.classList.remove('on')); } });
 });
+const tgClose = () => $('#tagM').classList.remove('on');
+$('#tgX').onclick = tgClose; $('#tagM').onclick = e => { if (e.target.id === 'tagM') tgClose(); };
+$('#tgOk').onclick = () => {
+  const t = $('#tgTx').value.trim(); if (!t) return toast('हेडिंग में कुछ लिखें');
+  let q = TG.id != null ? Q.find(x => x.id === TG.id) : null; const isNew = !q;
+  if (!q) { const i = tgNum(); if (i < 0) return toast('सही सवाल नंबर लिखें (1 से ' + tgQs().length + ')'); q = tagItem(t); Q.splice(i, 0, q); uniqIds(); TAGCLIP = ''; }
+  q.text = t; const all = $('#tgAll').checked;
+  if (all) { S.bookTagBg = TG.bg; S.bookTagFg = TG.fg; S.bookTagWide = TG.wide; Q.forEach(x => { if (x.kind === 'tag') { delete x.tbg; delete x.tfg; delete x.tw; } }); }
+  else { q.tbg = TG.bg; q.tfg = TG.fg; q.tw = TG.wide ? 1 : 0; }
+  tgClose(); tgApply(all ? Q.filter(x => x.kind === 'tag') : [q]); toast(isNew ? 'टाइप-हेडिंग जुड़ गई' : 'टाइप-हेडिंग बदल गई');
+};
+$('#tgDel').onclick = () => { const i = Q.findIndex(x => x.id === TG.id); if (i < 0 || !confirm('यह टाइप-हेडिंग हटाएँ?')) return; const q = Q[i]; Q.splice(i, 1); tgClose(); tgApply([], q); toast('हेडिंग हटा दी'); };
+// a hand-edited book keeps its edits: only the headings are changed in place, then the pages are arranged again
+const tgHTML = asBook(q => tagHTML(q)), tgFlow = asBook(() => ED.reflow());
+function tgApply(list, gone) {
+  if (!ED.edited || !$('#bwrap').children.length) { changed(true); return; }
+  save(); renderQs(); const W = $('#bwrap'), at = id => W.querySelector(`[data-qid="${id}"]`); let miss = false;
+  if (gone) { const el = at(gone.id); if (el) el.remove(); else miss = true; }
+  list.forEach(q => {
+    const d = document.createElement('div'); d.innerHTML = tgHTML(q); const n = d.firstElementChild, el = at(q.id);
+    if (el) { n.style.cssText = el.style.cssText; el.replaceWith(n); return; }
+    const nx = Q[Q.indexOf(q) + 1], b = nx && at(nx.id); if (!b) { miss = true; return; }
+    b.parentNode.insertBefore(n, b);
+  });
+  if (miss) { changed(true); return; }
+  tgFlow();
+}
+$('#bwrap').addEventListener('click', e => { if ($('#bwrap').classList.contains('edon')) return; const el = e.target.closest('.ntag[data-qid]'); if (!el) return; const q = Q.find(x => String(x.id) === el.dataset.qid); if (q) tagDlg(q); });
 // next type text: "Type 1 समबाहु" → "Type 2 " (title left for the teacher to write)
 function nextType(t) { const p = typeParts(t || 'Type 0'); if (!p.n) return 'Type 1 '; return p.n.replace(/([0-9०-९]+)(?!.*[0-9०-९])/, d => String(+d.replace(/[०-९]/g, c => '०१२३४५६७८९'.indexOf(c)) + 1)) + ' '; }
 function addTypeAt(i) {
   let prev = TAGCLIP; if (!prev) for (let k = i - 1; k >= 0; k--) if (Q[k].kind === 'tag') { prev = Q[k].text; break; }
   const t = prompt('टाइप-हेडिंग लिखें (जैसे: Type 2 समद्विबाहु त्रिभुज (Isosceles Triangle))', TAGCLIP ? TAGCLIP : nextType(prev)); if (!t || !t.trim()) return false;
-  if (i > 0 && Q[i - 1].kind === 'tag') Q[i - 1].text = t.trim(); else Q.splice(i, 0, tagItem(t.trim()));
+  if (i > 0 && Q[i - 1].kind === 'tag') Q[i - 1].text = t.trim(); else Q.splice(i, 0, tagCopy(tagItem(t.trim()), prevTag(i)));
   TAGCLIP = ''; toast('टाइप-हेडिंग जुड़ गई'); return true;
 }
 $('#addQ').onclick = () => { if (S.mode === 'notes') { Q.push({ id: uid++, kind: 'p', prefix: '', text: '', opts: [], extra: [], img: null }); changed(true); setTimeout(() => window.scrollTo(0, document.body.scrollHeight), 50); return; } Q.push({ id: uid++, prefix: (Q.length + 1) + '.', text: '', opts: [{ label: '', text: '' }, { label: '', text: '' }, { label: '', text: '' }, { label: '', text: '' }], extra: [], img: null }); changed(true); setTimeout(() => window.scrollTo(0, document.body.scrollHeight), 50); };
@@ -25789,6 +25912,7 @@ function doParse(append, auto) {
     else if (S.titleAuto) { S.title = ''; S.subtitle = ''; S.titleAuto = false; }
   }
   let detached = '';
+  if (!append) { const old = {}; Q.forEach(q => { if (q.kind === 'tag') old[q.text] = q; }); r.qs.forEach(q => { if (q.kind === 'tag' && old[q.text]) tagCopy(q, old[q.text]); }); }
   Q = append ? Q.concat(r.qs) : r.qs;
   const wo = r.qs.filter(q => !q.kind && !q.opts.length).length;
   msg(S.mode === 'notes' ? `${r.qs.length} हिस्से ${append ? 'जोड़े गए' : 'बने'}। अब "2. सवाल" में जाँच लें या सीधे फ़ाइल डाउनलोड करें।` : `${r.qs.filter(q => !q.kind).length} सवाल ${append ? 'जोड़े गए' : 'मिले'}${wo ? ` (${wo} बिना ऑप्शन के)` : ''}। अब "2. सवाल" में जाँच लें या सीधे फ़ाइल डाउनलोड करें।`);
