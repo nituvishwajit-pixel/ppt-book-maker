@@ -71,6 +71,7 @@ sh('input keyevent 4'); time.sleep(2); ok('back goes to first tab',p.js("documen
 sh('input keyevent 4'); time.sleep(1); ok('one back does not close app',PK in top(),top())
 time.sleep(3); p.click('[data-t="book"]'); time.sleep(2); p.click('#dlSave'); time.sleep(3); shot('08_name_box'); ok('name box OK',tap('OK')); time.sleep(12)
 p.click('#libOpen'); time.sleep(2); shot('09_files'); ok('file in my files',(p.js("document.querySelectorAll('#libList .libit').length") or 0)>=1)
+ok('privacy link',p.js("!!document.querySelector('#libM a[href*=privacy]')"))
 p.click('#libExp'); f=waitfile('.pptbook'); ok('backup saved',f,f[-90:]); time.sleep(4)
 p.click('#libList .libnm'); time.sleep(8); shot('10_saved_pdf'); ok('share button',p.js("!!document.querySelector('[data-pvsh]')"))
 p.click('[data-pvsh]'); time.sleep(5); shot('11_share'); t=top(); ok('share sheet opens','hooser' in t or 'esolver' in t or 'intentresolver' in t,t); sh('input keyevent 4'); time.sleep(3)
