@@ -58,6 +58,8 @@ p.click('#doParse'); time.sleep(3); ok('24 questions',p.js("document.querySelect
 p.click('[data-t="ppt"]'); time.sleep(3); shot('03_ppt'); p.click('#dlPPT'); f=waitfile('.pptx'); ok('PPT saved',f,f[-90:]); time.sleep(1); shot('04_ppt_saved')
 p.click('#dlSPDF'); f=waitfile('.pdf',90); ok('slides PDF saved',f,f[-90:]); time.sleep(3)
 p.click('[data-t="book"]'); time.sleep(3); shot('05_book'); p.click('#dlDOC'); f=waitfile('.docx'); ok('Word saved',f,f[-90:]); time.sleep(3)
+p.click('#tagAddBk'); time.sleep(1); p.js("(()=>{const n=document.querySelector('#tgN');n.value='6';n.oninput();document.querySelector('#tgTx').value='Type 9 समद्विबाहु त्रिभुज';document.querySelector('#tgW [data-w=\"1\"]').click();document.querySelector('#tgBg [data-c=\"#1a237e\"]').click()})()"); time.sleep(1); shot('05b_heading'); p.click('#tgOk'); time.sleep(3)
+ok('full page heading',p.js("document.querySelectorAll('#bwrap .ntag.wide.span').length")==1)
 n=files().count('.pdf'); p.click('#dlPDF')
 for _ in range(90):
     if files().count('.pdf')>n: break

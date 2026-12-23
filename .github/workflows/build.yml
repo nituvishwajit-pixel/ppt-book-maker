@@ -11,7 +11,7 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
-        with: { gradle-version: '8.10.2' }
+        with: { gradle-version: '8.11.1' }
       - run: |
           mkdir -p out
           gradle --no-daemon :app:assembleRelease :app:bundleRelease :app:assembleCi > out/log.txt 2>&1 || echo FAILED >> out/log.txt
@@ -29,7 +29,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 20
         with:
-          api-level: 35
+          api-level: 36
           target: google_apis
           arch: x86_64
           profile: pixel_6
