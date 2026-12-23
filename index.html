@@ -125,7 +125,7 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
 <body>
 <div class="mobar" id="mobar"></div>
 <header class="top">
-  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v10.7</span></div>
+  <div class="brand"><h1>प्रश्न → <b>PPT</b> + <b>बुक</b></h1><span>पेस्ट करें, एडिटेबल फ़ाइल पाएँ · v10.8</span></div>
   <nav class="tabs" id="tabs">
     <button data-t="paste" class="on">1. पेस्ट</button>
     <button data-t="list">2. सवाल <i id="qcount">0</i></button>
@@ -152,12 +152,14 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
   <div class="libhd"><b>☁ मेरी ऑनलाइन फ़ाइलें</b><button class="libx" id="authClose">✕</button></div>
   <div class="authwho" id="authWho"></div>
   <p class="cloudSt" style="margin:6px 0 4px;font-size:14px"></p>
-  <p class="libnote" style="margin:0 0 10px">ये फ़ाइलें आपके Google खाते में ऑनलाइन रखी हैं — सिर्फ़ आप इन्हें देख सकते हैं। किसी भी कंप्यूटर या मोबाइल पर इसी Gmail से लॉगिन करें, सब यहीं मिलेगा। सेव अपने-आप होता है, कोई बटन नहीं दबाना पड़ता।</p>
+  <p class="libnote" style="margin:0 0 10px">ये फ़ाइलें आपके Google खाते में ऑनलाइन रखी हैं — दूसरे इस्तेमाल करने वाले इन्हें नहीं देख सकते। किसी भी कंप्यूटर या मोबाइल पर इसी Gmail से लॉगिन करें, सब यहीं मिलेगा। सेव अपने-आप होता है, कोई बटन नहीं दबाना पड़ता।</p>
   <div class="oftabs" id="ofTabs"><button data-of="dl">📄 PDF / PPT / Word <i>0</i></button><button data-of="ch">📝 चैप्टर (एडिट वाले) <i>0</i></button></div>
   <div class="liblist" id="ofList"></div>
   <div class="ofuse" id="ofUse"></div>
   <label class="ck" style="margin:8px 0"><input type="checkbox" id="ofAuto" checked> PDF / PPT / Word डाउनलोड करते ही यहाँ भी सेव हो</label>
-  <div class="librow1"><button class="btn alt sm" id="authSync" title="ज़रूरत नहीं — सब अपने-आप सेव होता है; दूसरे कंप्यूटर का ताज़ा बदलाव तुरंत लाना हो तो दबाएँ">☁ अभी सिंक करें</button><button class="btn alt sm" id="authOut">लॉग आउट</button></div>
+  <div class="librow1"><button class="btn alt sm" id="authSync" title="ज़रूरत नहीं — सब अपने-आप सेव होता है; दूसरे कंप्यूटर का ताज़ा बदलाव तुरंत लाना हो तो दबाएँ">☁ अभी सिंक करें</button><button class="btn alt sm" id="authOut">लॉग आउट</button><button class="btn alt sm" id="authDel" style="color:#b3261e">🗑 मेरा खाता हटाएँ</button></div>
+  <div id="authDelBox" style="display:none;margin-top:10px;padding:12px;border:1.5px solid #b3261e;border-radius:10px;font-size:14px;line-height:1.55"><b style="color:#b3261e">खाता हमेशा के लिए हटेगा — वापस नहीं आएगा</b><br>ऑनलाइन रखे सारे चैप्टर, PDF/PPT/Word, अपने टेम्पलेट, इंस्टीट्यूट की सेटिंग, आपका नाम और ईमेल मिट जाएँगे। इस कंप्यूटर/मोबाइल में सेव चैप्टर यहीं रहेंगे। पक्का करने के लिए Google एक बार फिर लॉगिन माँगेगा।
+    <div class="librow1" style="margin-top:10px"><button class="btn warn sm" id="authDelYes">हाँ, हमेशा के लिए हटाएँ</button><button class="btn alt sm" id="authDelNo">नहीं, रहने दें</button></div></div>
 </div></div>
 <div class="libm" id="pvM"><div class="pvbox">
   <div class="libhd"><b id="pvT">👁 देखें</b><button class="libx" id="pvClose">✕</button></div>
@@ -25342,6 +25344,39 @@ async function authLogout() {
   } else if (LIBCUR) { const L = await libIndex(), it = L.find(x => x.id === LIBCUR.id); if (it && it.uid === uid) libSetCur(null); }
   await CLOUD.auth.signOut(); $('#authM').classList.remove('on'); toast('लॉग आउट हो गया');
 }
+// removes everything kept online for this account, then the account itself; chapters saved on this device stay
+async function authDelete() {
+  const u = CLOUD.user, bz = $('#busy'); if (!u) return; const uid = u.uid;
+  try {
+    await u.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider());
+    $('#authM').classList.remove('on');
+    bz.style.display = 'flex'; bz.textContent = 'खाता हटाया जा रहा है… यह पेज बंद न करें';
+    if (SYNCING) await SYNCING.catch(() => {});
+    clearTimeout(CQT); CQT = null; Object.keys(CQ).forEach(k => delete CQ[k]);
+    CLOUD.uid = null; // no more automatic saving while the files are being removed
+    const me = CLOUD.db.collection('users').doc(uid);
+    for (const c of ['files', 'dl', 'tpls', 'meta']) {
+      const ids = []; (await me.collection(c).get()).forEach(d => ids.push(d.id));
+      for (const id of ids) {
+        const ref = me.collection(c).doc(id);
+        if (c === 'files' || c === 'dl') { const ps = []; (await ref.collection('parts').get()).forEach(d => ps.push(d.id)); for (const p of ps) await ref.collection('parts').doc(p).delete(); }
+        await ref.delete();
+      }
+    }
+    await me.delete();
+    const L = await libIndex(); L.forEach(x => { if (x.uid === uid) { delete x.uid; delete x.cts; } }); await IDB.set(LIBK, L); await IDB.set('mytpl_' + uid, null);
+    await u.delete(); bz.style.display = 'none'; $('#authM').classList.remove('on'); $('#authDelBox').style.display = 'none';
+    toast('खाता और उसकी सारी ऑनलाइन फ़ाइलें हट गईं');
+  } catch (e) {
+    bz.style.display = 'none'; console.warn(e); if (CLOUD.auth && CLOUD.auth.currentUser) CLOUD.uid = uid;
+    if (/popup-closed|cancelled-popup/.test(e && e.code || '')) return;
+    $('#authM').classList.remove('on');
+    alertBox(/user-mismatch/.test(e && e.code || '') ? 'आपने दूसरा Gmail चुना। जिस खाते को हटाना है वही चुनें।' : 'खाता पूरा नहीं हट पाया (' + ((e && (e.code || e.message)) || e) + ')। इंटरनेट देखकर फिर कोशिश करें।');
+  }
+}
+$('#authDel').onclick = () => { $('#authDelBox').style.display = ''; $('#authDelBox').scrollIntoView({ block: 'nearest' }); };
+$('#authDelNo').onclick = () => { $('#authDelBox').style.display = 'none'; };
+$('#authDelYes').onclick = () => authDelete();
 $('#authBtn').onclick = () => { if (!CLOUD.user) return authLogin(); authUI(); OFLIST = null; $('#authM').classList.add('on'); ofRender(); };
 $('#authClose').onclick = () => $('#authM').classList.remove('on');
 $('#authM').onclick = e => { if (e.target.id === 'authM') $('#authM').classList.remove('on'); };
