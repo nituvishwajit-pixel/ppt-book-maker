@@ -6,6 +6,7 @@ android {
   buildTypes {
     release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'rules.pro' }
     ci { initWith release; debuggable true; signingConfig signingConfigs.debug } // same code, only so the test robot can look inside
+    trial { initWith release; applicationIdSuffix '.test'; versionNameSuffix '-test'; signingConfig signingConfigs.debug } // installs beside the real app, for trying on a phone
   }
   compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
   lint { checkReleaseBuilds false }

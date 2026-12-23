@@ -98,5 +98,6 @@ for _ in range(150):
 ok('big book PDF',files().count('.pdf')>n,f'{time.time()-t0:.0f}s'); shot('16_big')
 ok('page errors',not e1+p.err,e1+p.err)
 sh('cmd connectivity airplane-mode disable')
+print(adb('install','-r','out/trial.apk',t=180)); sh(f'am start -n {PK}.test/{PK}.MainActivity'); time.sleep(9); shot('17_trial'); ok('trial app opens beside the real one',PK+'.test/' in top() and PK in sh('pm list packages').replace(PK+'.test',''),top())
 print(files()); adb('pull','/sdcard/Download',O+'/files',t=120)
 cr=sh('logcat -d -b crash'); ok('no crash',PK not in cr,cr[-600:]); print('BAD',bad)
