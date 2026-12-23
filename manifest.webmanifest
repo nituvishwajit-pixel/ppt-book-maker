@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "PPT और बुक मेकर",
-  "short_name": "PPT बुक",
+  "name": "Guru Helper",
+  "short_name": "Guru Helper",
   "description": "सवाल पेस्ट करें, एडिटेबल PPT, Word और PDF बुक पाएँ",
   "lang": "hi",
   "start_url": "/",
