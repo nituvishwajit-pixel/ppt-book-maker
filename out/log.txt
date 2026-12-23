@@ -39,7 +39,12 @@ All code optimizations and obfuscation are disabled for debuggable builds.
 > Task :app:mergeReleaseArtProfile
 > Task :app:extractProguardFiles
 > Task :app:processReleaseJavaRes NO-SOURCE
+> Task :app:mergeReleaseStartupProfile
+> Task :app:mergeReleaseShaders
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
 > Task :app:processReleaseResources
+> Task :app:mergeReleaseAssets
 > Task :app:mergeReleaseJavaResource
 
 > Task :app:compileReleaseJavaWithJavac
@@ -47,16 +52,11 @@ Note: /home/runner/work/ppt-book-maker/ppt-book-maker/app/src/main/java/com/buxa
 Note: Recompile with -Xlint:deprecation for details.
 
 > Task :app:mergeReleaseGeneratedProguardFiles
-> Task :app:mergeReleaseStartupProfile
-> Task :app:mergeReleaseShaders
-> Task :app:compileReleaseShaders NO-SOURCE
-> Task :app:generateReleaseAssets UP-TO-DATE
-> Task :app:mergeReleaseAssets
-> Task :app:expandReleaseArtProfileWildcards
 > Task :app:extractReleaseVersionControlInfo
-> Task :app:compressReleaseAssets
 > Task :app:collectReleaseDependencies
+> Task :app:expandReleaseArtProfileWildcards
 > Task :app:sdkReleaseDependencyData
+> Task :app:compressReleaseAssets
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
 > Task :app:configureReleaseDependencies
@@ -70,13 +70,14 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:generateCiResources
 > Task :app:packageCiResources
 > Task :app:createCiCompatibleScreenManifests
-> Task :app:parseCiLocalResources
 > Task :app:extractDeepLinksCi
+> Task :app:parseCiLocalResources
 > Task :app:processCiMainManifest
 > Task :app:processCiManifest
 > Task :app:mergeCiShaders
 > Task :app:compileCiShaders NO-SOURCE
 > Task :app:generateCiAssets UP-TO-DATE
+> Task :app:mergeCiResources
 > Task :app:mergeCiAssets
 > Task :app:processCiManifestForPackage
 > Task :app:checkCiDuplicateClasses
@@ -85,18 +86,17 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:mergeCiJniLibFolders
 > Task :app:mergeCiNativeLibs NO-SOURCE
 > Task :app:stripCiDebugSymbols NO-SOURCE
-> Task :app:mergeCiResources
+> Task :app:processCiResources
 > Task :app:mergeCiJavaResource
 > Task :app:validateSigningCi
-> Task :app:writeCiAppMetadata
-> Task :app:writeCiSigningConfigVersions
-> Task :app:processCiResources
 
 > Task :app:compileCiJavaWithJavac
 Note: /home/runner/work/ppt-book-maker/ppt-book-maker/app/src/main/java/com/buxarplot/pptbook/MainActivity.java uses or overrides a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 
 > Task :app:mergeCiGeneratedProguardFiles
+> Task :app:writeCiAppMetadata
+> Task :app:writeCiSigningConfigVersions
 > Task :app:minifyReleaseWithR8
 > Task :app:buildReleasePreBundle
 > Task :app:convertShrunkResourcesToBinaryRelease
@@ -115,7 +115,7 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:packageCi
 > Task :app:createCiApkListingFileRedirect
 > Task :app:assembleCi
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797992732566.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797993517330.json
 [Incubating] Problems report is available at: file:///home/runner/work/ppt-book-maker/ppt-book-maker/build/reports/problems/problems-report.html
 
 BUILD SUCCESSFUL in 1m
