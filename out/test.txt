@@ -19,52 +19,54 @@ PASS touch question and type HelloWorld
 PASS paste button 6321
 PASS 24 questions 
 PASS PPT saved total 408
--rwxrwx--- 1 u0_a215 media_rw 411446 2026-12-24 13:53 Triangle.pptx
-PASS slides PDF saved 3 Triangle slides.pdf
--rwxrwx--- 1 u0_a215 media_rw  411446 2026-12-24 13:53 Triangle.pptx
-PASS Word saved 4 13:53 Triangle.docx
--rwxrwx--- 1 u0_a215 media_rw  411446 2026-12-24 13:53 Triangle.pptx
+-rwxrwx--- 1 u0_a190 media_rw 411446 2026-12-24 14:31 Triangle.pptx
+PASS slides PDF saved 1 Triangle slides.pdf
+-rwxrwx--- 1 u0_a190 media_rw  411446 2026-12-24 14:31 Triangle.pptx
+PASS Word saved 4 14:31 Triangle.docx
+-rwxrwx--- 1 u0_a190 media_rw  411446 2026-12-24 14:31 Triangle.pptx
 PASS full page heading 
 PASS book PDF saved 
 PASS PDF pages drawn 
 PASS back closes window 
 PASS back goes to first tab set
 PASS back goes to first page 
-PASS one back does not close app     topResumedActivity=ActivityRecord{119602692 u0 com.buxarplot.pptbook/.MainActivity t7}
-  ResumedActivity: ActivityRecord{119602692 u0 com.buxarplot.pptbook/.MainActivity t7}
+PASS one back does not close app     topResumedActivity=ActivityRecord{227004243 u0 com.buxarplot.pptbook/.MainActivity t7}
+  ResumedActivity: ActivityRecord{227004243 u0 com.buxarplot.pptbook/.MainActivity t7}
 
 PASS name box OK 
 PASS file in my files 
 PASS privacy link 
-PASS backup saved 24 13:53 Triangle.pdf
--rwxrwx--- 1 u0_a215 media_rw  411446 2026-12-24 13:53 Triangle.pptx
+PASS backup saved 24 14:31 Triangle.pdf
+-rwxrwx--- 1 u0_a190 media_rw  411446 2026-12-24 14:31 Triangle.pptx
 PASS share button 
-PASS share sheet opens     topResumedActivity=ActivityRecord{169866101 u0 com.android.intentresolver/.ChooserActivityLauncher t7}
-  ResumedActivity: ActivityRecord{169866101 u0 com.android.intentresolver/.ChooserActivityLauncher t7}
+PASS share sheet opens     topResumedActivity=ActivityRecord{166413624 u0 com.android.intentresolver/.ChooserActivityLauncher t7}
+  ResumedActivity: ActivityRecord{166413624 u0 com.android.intentresolver/.ChooserActivityLauncher t7}
 
 PASS back in app 
 PASS work kept after restart 
-PASS file picker opens     topResumedActivity=ActivityRecord{195777372 u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity t9}
-  ResumedActivity: ActivityRecord{195777372 u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity t9}
+PASS file picker opens     topResumedActivity=ActivityRecord{68221561 u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity t9}
+  ResumedActivity: ActivityRecord{68221561 u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity t9}
 
 PASS backup restored True
 PASS turning keeps page 
 PASS 120 questions 
-PASS big book PDF 13s
+PASS big book PDF 14s
+FAIL English screen आज क्या बनाना है?
+FAIL heading design 
 PASS e-book cover 
 PASS page errors []
 Performing Streamed Install
 Success
 
-PASS trial app opens beside the real one     topResumedActivity=ActivityRecord{221398139 u0 com.buxarplot.pptbook.test/com.buxarplot.pptbook.MainActivity t10}
-  ResumedActivity: ActivityRecord{221398139 u0 com.buxarplot.pptbook.test/com.buxarplot.pptbook.MainActivity t10}
+PASS trial app opens beside the real one     topResumedActivity=ActivityRecord{67239351 u0 com.buxarplot.pptbook.test/com.buxarplot.pptbook.MainActivity t10}
+  ResumedActivity: ActivityRecord{67239351 u0 com.buxarplot.pptbook.test/com.buxarplot.pptbook.MainActivity t10}
 
 total 12896
--rwxrwx--- 1 u0_a215 media_rw   25355 2026-12-24 13:54 PPT-Book backup 24-12-2026.pptbook
--rwxrwx--- 1 u0_a215 media_rw 6750457 2026-12-24 13:56 Triangle (1).pdf
--rwxrwx--- 1 u0_a215 media_rw 4551825 2026-12-24 13:53 Triangle slides.pdf
--rwxrwx--- 1 u0_a215 media_rw   14368 2026-12-24 13:53 Triangle.docx
--rwxrwx--- 1 u0_a215 media_rw 1409459 2026-12-24 13:53 Triangle.pdf
--rwxrwx--- 1 u0_a215 media_rw  411446 2026-12-24 13:53 Triangle.pptx
+-rwxrwx--- 1 u0_a190 media_rw   25355 2026-12-24 14:32 PPT-Book backup 24-12-2026.pptbook
+-rwxrwx--- 1 u0_a190 media_rw 6750457 2026-12-24 14:34 Triangle (1).pdf
+-rwxrwx--- 1 u0_a190 media_rw 4551825 2026-12-24 14:31 Triangle slides.pdf
+-rwxrwx--- 1 u0_a190 media_rw   14368 2026-12-24 14:31 Triangle.docx
+-rwxrwx--- 1 u0_a190 media_rw 1409459 2026-12-24 14:31 Triangle.pdf
+-rwxrwx--- 1 u0_a190 media_rw  411446 2026-12-24 14:31 Triangle.pptx
 PASS no crash 
-BAD 0
+BAD 2

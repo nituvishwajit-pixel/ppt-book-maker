@@ -1,4 +1,4 @@
-package: name='com.buxarplot.pptbook.test' versionCode='5' versionName='3.2-test' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+package: name='com.buxarplot.pptbook.test' versionCode='6' versionName='3.3-test' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
 minSdkVersion:'29'
 targetSdkVersion:'36'
 uses-permission: name='android.permission.INTERNET'
@@ -21,6 +21,6 @@ supports-any-density: 'true'
 locales: '--_--'
 densities: '160' '320' '640' '65534' '65535'
 V2 Signer: certificate DN: C=US, O=Android, CN=Android Debug
-V2 Signer: certificate SHA-256 digest: 80498bbeba253145513e3566483901e9c290e085cc26274a653a9f9f195aa7f5
-V2 Signer: certificate SHA-1 digest: abc8ecbbe7e8849a5d3a584c5846d9bd91d1804e
-V2 Signer: certificate MD5 digest: 85e2f8c44da8bb44cd48970a40d6cffc
+V2 Signer: certificate SHA-256 digest: 1cbd76ad97712c5f2c5ba228d6baa964fc0ccb574b50e8f362a7e829f7b344a5
+V2 Signer: certificate SHA-1 digest: f7d7f60e397cfe748a61f0b081f954fa7fe42f14
+V2 Signer: certificate MD5 digest: 56848297cf4530dd7c16acc7261a05ef
