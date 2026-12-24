@@ -116,7 +116,17 @@ public class MainActivity extends Activity {
 
   @Override protected void onDestroy() { if (web != null) { root.removeView(web); web.destroy(); web = null; } super.onDestroy(); }
 
-  void say(String t) { runOnUiThread(() -> Toast.makeText(this, t, Toast.LENGTH_LONG).show()); }
+  void show(String t) { Toast.makeText(this, t, Toast.LENGTH_LONG).show(); }
+  // the page knows the chosen screen language and gives the words back in it
+  void say(String t) {
+    runOnUiThread(() -> {
+      if (web == null) { show(t); return; }
+      web.evaluateJavascript("window.__uiTr?__uiTr(" + org.json.JSONObject.quote(t) + "):null", x -> {
+        String r = t; try { Object o = new org.json.JSONTokener(x).nextValue(); if (o instanceof String && !((String) o).isEmpty()) r = (String) o; } catch (Exception e) { r = t; }
+        show(r);
+      });
+    });
+  }
   void view(Uri u) { try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (ActivityNotFoundException e) { say("इसे खोलने वाला ऐप नहीं मिला"); } }
   static void clean(File f) { File[] l = f.listFiles(); if (l != null) for (File x : l) clean(x); f.delete(); }
 

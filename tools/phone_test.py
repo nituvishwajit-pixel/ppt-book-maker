@@ -105,6 +105,8 @@ for _ in range(150):
     if files().count('.pdf')>n: break
     time.sleep(1)
 ok('big book PDF',files().count('.pdf')>n,f'{time.time()-t0:.0f}s'); shot('16_big')
+p.click('#uiLang [data-l0="en"]'); time.sleep(1); p.click('#homeBtn'); time.sleep(1); shot('16a_english'); ok('English screen',p.js("document.querySelector('.hmh h2').textContent").startswith('What do you'),p.js("document.querySelector('.hmh h2').textContent"))
+p.click('#home [data-mk="book"]'); time.sleep(1); p.click('[data-hs="test"]'); time.sleep(1); p.click('#tabs [data-t="book"]'); time.sleep(6); shot('16c_heading'); ok('heading design',p.js("document.querySelectorAll('#bwrap .bk-title.hs').length")==1 and p.js("document.querySelectorAll('#bwrap .hsr').length")>5)
 p.click('#homeBtn'); time.sleep(1); p.click('#home [data-mk="ebook"]'); time.sleep(1); p.click('#tabs [data-t="book"]'); time.sleep(6); shot('16b_ebook'); ok('e-book cover',p.js("document.querySelectorAll('.covbox').length")==1)
 ok('page errors',not e1+p.err,e1+p.err)
 sh('cmd connectivity airplane-mode disable')
