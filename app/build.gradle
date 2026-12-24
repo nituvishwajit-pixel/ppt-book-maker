@@ -2,7 +2,7 @@ plugins { id 'com.android.application' }
 android {
   namespace 'com.buxarplot.pptbook'
   compileSdk 36
-  defaultConfig { applicationId 'com.buxarplot.pptbook'; minSdk 29; targetSdk 36; versionCode 6; versionName '3.3' }
+  defaultConfig { applicationId 'com.buxarplot.pptbook'; minSdk 29; targetSdk 36; versionCode 7; versionName '3.4' }
   buildTypes {
     release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'rules.pro' }
     ci { initWith release; debuggable true; signingConfig signingConfigs.debug } // same code, only so the test robot can look inside

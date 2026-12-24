@@ -107,7 +107,12 @@ for _ in range(150):
 ok('big book PDF',files().count('.pdf')>n,f'{time.time()-t0:.0f}s'); shot('16_big')
 p.click('#uiLang [data-l0="en"]'); time.sleep(1); p.click('#homeBtn'); time.sleep(1); shot('16a_english'); ok('English screen',p.js("document.querySelector('.hmh h2').textContent").startswith('What do you'),p.js("document.querySelector('.hmh h2').textContent"))
 p.click('#home [data-mk="book"]'); time.sleep(1); p.click('[data-hs="test"]'); time.sleep(1); p.click('#tabs [data-t="book"]'); time.sleep(6); shot('16c_heading'); ok('heading design',p.js("document.querySelectorAll('#bwrap .bk-title.hs').length")==1 and p.js("document.querySelectorAll('#bwrap .hsr').length")>5)
-p.click('#homeBtn'); time.sleep(1); p.click('#home [data-mk="ebook"]'); time.sleep(1); p.click('#tabs [data-t="book"]'); time.sleep(6); shot('16b_ebook'); ok('e-book cover',p.js("document.querySelectorAll('.covbox').length")==1)
+p.click('#homeBtn'); time.sleep(1); p.click('#home [data-mk="ebook"]'); time.sleep(1); p.click('#tabs [data-t="paste"]'); nt=open('tools/test_notes.txt',encoding='utf8').read(); p.js(f"(()=>{{const r=document.querySelector('#raw');r.value={json.dumps(nt)};r.dispatchEvent(new Event('input',{{bubbles:true}}))}})()"); p.click('#doParse'); time.sleep(4); p.click('#tabs [data-t="book"]'); time.sleep(6); shot('16b_ebook'); p.js("document.querySelector('#bwrap').scrollIntoView()"); time.sleep(1); shot('16d_ebook'); ok('e-book notes',p.js("[document.querySelectorAll('#bwrap .ebc').length,document.querySelectorAll('#bwrap .eban').length,document.querySelectorAll('#bwrap .ebtb').length].join()")=='12,1,1')
+n=files().count('.pdf'); p.click('#dlPDF')
+for _ in range(60):
+    if files().count('.pdf')>n: break
+    time.sleep(1)
+ok('e-book PDF',files().count('.pdf')>n)
 ok('page errors',not e1+p.err,e1+p.err)
 sh('cmd connectivity airplane-mode disable')
 print(adb('install','-r','out/trial.apk',t=180)); sh(f'am start -n {PK}.test/{PK}.MainActivity'); time.sleep(9); shot('17_trial'); ok('trial app opens beside the real one',PK+'.test/' in top() and PK in sh('pm list packages').replace(PK+'.test',''),top())
