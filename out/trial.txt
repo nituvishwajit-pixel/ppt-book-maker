@@ -21,6 +21,6 @@ supports-any-density: 'true'
 locales: '--_--'
 densities: '160' '320' '640' '65534' '65535'
 V2 Signer: certificate DN: C=US, O=Android, CN=Android Debug
-V2 Signer: certificate SHA-256 digest: 1cbd76ad97712c5f2c5ba228d6baa964fc0ccb574b50e8f362a7e829f7b344a5
-V2 Signer: certificate SHA-1 digest: f7d7f60e397cfe748a61f0b081f954fa7fe42f14
-V2 Signer: certificate MD5 digest: 56848297cf4530dd7c16acc7261a05ef
+V2 Signer: certificate SHA-256 digest: fd17f194dbf654608e8bce87a75f60302b64ebf145b188f88f5adb15c08be922
+V2 Signer: certificate SHA-1 digest: 1b2ee144879be4fcbf8566813605a399d9b9190d
+V2 Signer: certificate MD5 digest: d39f876dcfdc180c3c6f471b1cdba683
