@@ -1,4 +1,4 @@
-package: name='com.buxarplot.pptbook' versionCode='6' versionName='3.3' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+package: name='com.buxarplot.pptbook' versionCode='7' versionName='3.4' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
 minSdkVersion:'29'
 targetSdkVersion:'36'
 uses-permission: name='android.permission.INTERNET'

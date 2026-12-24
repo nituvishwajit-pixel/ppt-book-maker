@@ -24,8 +24,8 @@ All code optimizations and obfuscation are disabled for debuggable builds.
 > Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
 > Task :app:javaPreCompileRelease
 > Task :app:checkReleaseDuplicateClasses
-> Task :app:generateReleaseResValues
 > Task :app:checkReleaseAarMetadata
+> Task :app:generateReleaseResValues
 > Task :app:mapReleaseSourceSetPaths
 > Task :app:generateReleaseResources
 > Task :app:packageReleaseResources
@@ -38,15 +38,15 @@ All code optimizations and obfuscation are disabled for debuggable builds.
 > Task :app:mergeReleaseArtProfile
 > Task :app:extractProguardFiles
 > Task :app:processReleaseJavaRes NO-SOURCE
-> Task :app:mergeReleaseStartupProfile
 > Task :app:processReleaseManifestForPackage
+> Task :app:mergeReleaseStartupProfile
 > Task :app:mergeReleaseShaders
 > Task :app:compileReleaseShaders NO-SOURCE
 > Task :app:generateReleaseAssets UP-TO-DATE
 > Task :app:mergeReleaseAssets
-> Task :app:mergeReleaseJavaResource
 > Task :app:processReleaseResources
 > Task :app:extractReleaseVersionControlInfo
+> Task :app:mergeReleaseJavaResource
 > Task :app:compressReleaseAssets
 
 > Task :app:compileReleaseJavaWithJavac
@@ -55,14 +55,14 @@ Note: Recompile with -Xlint:deprecation for details.
 
 > Task :app:mergeReleaseGeneratedProguardFiles
 > Task :app:collectReleaseDependencies
-> Task :app:expandReleaseArtProfileWildcards
 > Task :app:sdkReleaseDependencyData
 > Task :app:writeReleaseAppMetadata
+> Task :app:expandReleaseArtProfileWildcards
 > Task :app:writeReleaseSigningConfigVersions
 > Task :app:configureReleaseDependencies
-> Task :app:parseReleaseIntegrityConfig
 > Task :app:preCiBuild UP-TO-DATE
 > Task :app:mergeCiNativeDebugMetadata NO-SOURCE
+> Task :app:parseReleaseIntegrityConfig
 > Task :app:javaPreCompileCi
 > Task :app:generateCiResValues
 > Task :app:checkCiAarMetadata
@@ -70,24 +70,31 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:generateCiResources
 > Task :app:packageCiResources
 > Task :app:createCiCompatibleScreenManifests
-> Task :app:parseCiLocalResources
 > Task :app:extractDeepLinksCi
+> Task :app:parseCiLocalResources
 > Task :app:processCiMainManifest
 > Task :app:processCiManifest
 > Task :app:mergeCiShaders
 > Task :app:compileCiShaders NO-SOURCE
+> Task :app:processCiManifestForPackage
 > Task :app:generateCiAssets UP-TO-DATE
 > Task :app:mergeCiAssets
-> Task :app:processCiManifestForPackage
 > Task :app:checkCiDuplicateClasses
 > Task :app:processCiJavaRes NO-SOURCE
 > Task :app:compressCiAssets
+> Task :app:mergeCiResources
 > Task :app:mergeCiJniLibFolders
 > Task :app:mergeCiNativeLibs NO-SOURCE
 > Task :app:stripCiDebugSymbols NO-SOURCE
-> Task :app:mergeCiResources
 > Task :app:mergeCiJavaResource
+> Task :app:processCiResources
 > Task :app:validateSigningCi
+
+> Task :app:compileCiJavaWithJavac
+Note: /home/runner/work/ppt-book-maker/ppt-book-maker/app/src/main/java/com/buxarplot/pptbook/MainActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:mergeCiGeneratedProguardFiles
 > Task :app:writeCiAppMetadata
 > Task :app:writeCiSigningConfigVersions
 > Task :app:preTrialBuild UP-TO-DATE
@@ -102,48 +109,41 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:generateTrialResValues
 > Task :app:mapTrialSourceSetPaths
 > Task :app:generateTrialResources
-> Task :app:processCiResources
-> Task :app:mergeTrialResources
-
-> Task :app:compileCiJavaWithJavac
-Note: /home/runner/work/ppt-book-maker/ppt-book-maker/app/src/main/java/com/buxarplot/pptbook/MainActivity.java uses or overrides a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-
-> Task :app:mergeCiGeneratedProguardFiles
 > Task :app:packageTrialResources
 > Task :app:createTrialCompatibleScreenManifests
 > Task :app:parseTrialLocalResources
 > Task :app:extractDeepLinksTrial
 > Task :app:processTrialMainManifest
 > Task :app:processTrialManifest
-> Task :app:processTrialManifestForPackage
 > Task :app:mergeTrialArtProfile
+> Task :app:processTrialManifestForPackage
 > Task :app:processTrialJavaRes NO-SOURCE
+> Task :app:mergeTrialResources
 > Task :app:mergeTrialStartupProfile
 > Task :app:mergeTrialShaders
 > Task :app:compileTrialShaders NO-SOURCE
 > Task :app:generateTrialAssets UP-TO-DATE
 > Task :app:mergeTrialAssets
-> Task :app:processTrialResources
-> Task :app:compressTrialAssets
 > Task :app:mergeTrialJavaResource
-
-> Task :app:compileTrialJavaWithJavac
-Note: /home/runner/work/ppt-book-maker/ppt-book-maker/app/src/main/java/com/buxarplot/pptbook/MainActivity.java uses or overrides a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-
-> Task :app:mergeTrialGeneratedProguardFiles
 > Task :app:extractTrialVersionControlInfo
 > Task :app:collectTrialDependencies
 > Task :app:sdkTrialDependencyData
 > Task :app:validateSigningTrial
 > Task :app:writeTrialAppMetadata
 > Task :app:writeTrialSigningConfigVersions
+> Task :app:processTrialResources
+> Task :app:compressTrialAssets
+
+> Task :app:compileTrialJavaWithJavac
+Note: /home/runner/work/ppt-book-maker/ppt-book-maker/app/src/main/java/com/buxarplot/pptbook/MainActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:mergeTrialGeneratedProguardFiles
 > Task :app:expandTrialArtProfileWildcards
 > Task :app:minifyReleaseWithR8
+> Task :app:compileReleaseArtProfile
 > Task :app:buildReleasePreBundle
 > Task :app:convertShrunkResourcesToBinaryRelease
-> Task :app:compileReleaseArtProfile
 > Task :app:optimizeReleaseResources
 > Task :app:packageRelease
 > Task :app:createReleaseApkListingFileRedirect
@@ -165,8 +165,8 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:packageTrial
 > Task :app:createTrialApkListingFileRedirect
 > Task :app:assembleTrial
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798122924673.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798124511235.json
 [Incubating] Problems report is available at: file:///home/runner/work/ppt-book-maker/ppt-book-maker/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 53s
+BUILD SUCCESSFUL in 1m 1s
 110 actionable tasks: 110 executed
