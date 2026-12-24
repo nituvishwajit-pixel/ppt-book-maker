@@ -9,7 +9,7 @@ r('<link rel="manifest" href="manifest.webmanifest">\n','<script src="app.js"></
 i=s.index("const FBCFG = {"); j=s.index("\n",i); s=s[:i]+"const FBCFG = null; // Google login comes in the next app version"+s[j:]
 # back button is handled by the app itself
 i=s.index("/* back button in the app:"); j=s.index("if ('serviceWorker' in navigator",i); k=s.index("\n",j)
-s=s[:i]+"window.__appBack = () => { const m = [...document.querySelectorAll('.libm.on')].pop(); if (m) { m.classList.remove('on'); return true; } if (CURTAB !== 'paste') { goTab('paste'); return true; } return false; };"+s[k:]
+s=s[:i]+"window.__appBack = goBack;"+s[k:]
 r("""${pdf ? '<button class="vw">👁 देखें</button>' : ''}<button class="x">""","""${pdf ? '<button class="vw">👁 देखें</button>' : '<button class="op">📂 खोलें</button>'}<button class="x">""")
 r("if (b.className === 'wa') return shareF(blob, name);","if (b.className === 'wa') return shareF(blob, name); if (b.className === 'op') return window.__appOpen(fileOf(blob, name));")
 r("सारी फ़ाइलें कंप्यूटर में सेव करें (बैकअप)","सारी फ़ाइलें फ़ोन में सेव करें (बैकअप)")
