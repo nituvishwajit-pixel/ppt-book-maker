@@ -35,7 +35,7 @@ html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 "Hind","Noto Sans Devanagari",system-ui,sans-serif;padding-bottom:86px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 header.top{background:var(--g);color:#fff;padding:14px 16px 0;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px #0003}
-.brand{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .brand h1{margin:0;font-size:21px;line-height:1.2}
 .brand h1 b{color:var(--chalk)}
 .brand span{font-size:13px;opacity:.8}
@@ -120,12 +120,46 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
   .mobar b{flex:1 1 100%;word-break:break-word}.mobar button{flex:1;border:0;border-radius:10px;padding:12px 6px;font:inherit;font-weight:700;background:#fff;color:#0f3d2e}.mobar button.wa{background:#1fa855;color:#fff}.mobar button.x{flex:0 0 44px;background:#ffffff22;color:#fff}
 }
 #pasteBtn{display:none}@media(pointer:coarse){#pasteBtn{display:block;width:100%;min-height:50px;margin-bottom:8px;font-size:16px}}
+/* first page: PPT / book / e-book */
+#home{display:none}
+body.athome #home{display:block}
+body.athome nav.tabs,body.athome main>.panel,body.athome .dock,body.athome .bkask,body.athome #homeBtn{display:none!important}
+body.athome header.top{padding-bottom:10px}
+#homeBtn{flex:none;border:1.5px solid #ffffff66;background:#ffffff1a;color:#fff;border-radius:10px;padding:6px 12px;font:600 14px/1.2 inherit;font-family:inherit;cursor:pointer;align-self:center}
+.hmh{text-align:center;margin:14px 0 16px}.hmh h2{margin:0;font-size:25px;line-height:1.3;color:var(--g)}.hmh p{margin:4px 0 0;color:var(--mut)}
+.hmg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.hmc{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;border:2px solid var(--line);background:#fff;border-radius:16px;padding:20px 14px 18px;cursor:pointer;font:inherit;color:var(--ink)}
+.hmc:hover{border-color:var(--g)}.hmc:active{transform:scale(.98)}
+.hmc svg{width:104px;height:80px;display:block;margin-bottom:6px}
+.hmc b{font-size:20px;line-height:1.3;color:var(--g)}.hmc small{font-size:14px;color:var(--mut);line-height:1.45}
+.hmt{min-width:0;display:flex;flex-direction:column;gap:3px}
+.hmnow{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hmnow .btn{white-space:nowrap}.hmnow>span{flex:1 1 220px;overflow-wrap:anywhere}
+@media(max-width:600px){.hmh{margin:6px 0 12px}.hmh h2{font-size:21px}.hmg{grid-template-columns:1fr;gap:10px}.hmc{flex-direction:row;text-align:left;gap:14px;padding:14px}.hmc svg{width:78px;height:60px;flex:none;margin:0}.hmt{display:flex;flex-direction:column}.hmnow .btn{flex:1 0 auto}}
+body[data-mk=ppt] .bkonly,body:not([data-mk=ebook]) .ebonly,body[data-mk=ebook] .noeb,body:not([data-mk=ppt]) .pponly{display:none!important}
+body[data-mk=ppt] #tabs [data-t=book],body:not([data-mk=ppt]) #tabs [data-t=ppt]{display:none}
+body:not([data-mk=ppt]) #tabs [data-t=set]{order:-1}
+body:not([data-mk=ppt]) #paste.on{display:flex;flex-direction:column}body:not([data-mk=ppt]) #langCard{order:3}#set #profHint{display:none}
+body:not([data-mk=ppt]) #set .hfc:not(.open) .slotbg,body:not([data-mk=ppt]) #set .hfc:not(.open) .imgpick,body:not([data-mk=ppt]) #set .hfc:not(.open)>.g2,body:not([data-mk=ppt]) #set .hfc:not(.open)>.colors,body:not([data-mk=ppt]) #set .hfc:not(.open)>label,body:not([data-mk=ppt]) #set .hfc:not(.open)>.hint,body:not([data-mk=ppt]) #set .hfc:not(.open)>[data-reset]{display:none}
+.stp{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--g);color:#fff;align-items:center;justify-content:center;font-size:15px;margin-right:6px}
+.colpick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:420px}
+.colpick button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px;font:600 15px inherit;font-family:inherit;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px}
+.colpick button.on{border-color:var(--g);background:#eef6f1}
+.colpick svg{width:54px;height:70px}
+/* write straight on the slide */
+.sled{position:absolute;z-index:12;background:#fff;border:2px solid #6a1b9a;border-radius:10px;box-shadow:0 8px 28px #0006;overflow:hidden}
+.sled textarea{display:block;width:100%;border:0;border-radius:0;outline:0!important;padding:8px 10px;resize:none;overflow:auto;font-family:"Noto Sans Devanagari",Arial,sans-serif;line-height:1.4;max-height:46vh}
+.sledb{display:flex;flex-wrap:wrap;gap:6px;padding:6px;background:#f6f0fa}
+.sledb button{min-height:40px;border:1px solid #cbb6d8;background:#fff;color:#4a148c;border-radius:8px;padding:4px 11px;font:700 14px inherit;font-family:inherit;cursor:pointer}
+.sledb button.ok{background:#1b5e20;color:#fff;border-color:#1b5e20}
+.prev .tapq{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;width:100%;height:100%;border:0;background:none;font:600 18px/1.4 inherit;font-family:inherit;cursor:pointer;padding:10px}.prev .tapq small{font-weight:400;font-size:13px;opacity:.85}
+.covbox{position:relative;overflow:hidden;background:#fff;box-shadow:0 3px 14px #0003;margin:0 auto 6px}
 </style>
 </head>
-<body>
+<body class="athome" data-mk="ppt">
 <div class="mobar" id="mobar"></div>
 <header class="top">
-  <div class="brand"><h1>Guru <b>Helper</b></h1><span>सवाल से PPT और बुक · v10.9</span></div>
+  <div class="brand"><button id="homeBtn" title="पहला पेज: PPT / बुक / ई-बुक">🏠 होम</button><h1>Guru <b>Helper</b></h1><span><em id="mkNm" style="font-style:normal">PPT, बुक और ई-बुक</em> · v11.0</span></div>
   <nav class="tabs" id="tabs">
     <button data-t="paste" class="on">1. पेस्ट</button>
     <button data-t="list">2. सवाल <i id="qcount">0</i></button>
@@ -197,6 +231,15 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
 </div></div>
 <div class="bkask" id="bkAsk"><span id="bkAskT">PPT में बदलाव किया — क्या यही बदलाव बुक/PDF में भी लगाऊँ?</span><button class="btn sm" id="bkYes">हाँ, बुक में भी</button><button class="btn alt sm" id="bkNo">नहीं, सिर्फ़ PPT में</button></div>
 <main>
+<section id="home">
+  <div class="hmh"><h2>आज क्या बनाना है?</h2><p>एक चुनें, सिर्फ़ उसी का काम खुलेगा। लॉगिन ज़रूरी नहीं।</p></div>
+  <div class="hmg">
+    <button class="hmc" data-mk="ppt"><svg viewBox="0 0 104 80" aria-hidden="true"><rect x="6" y="6" width="92" height="58" rx="5" fill="#0f3d2e"/><rect x="16" y="16" width="50" height="6" rx="3" fill="#ffd54a"/><rect x="16" y="27" width="70" height="4" rx="2" fill="#fff"/><rect x="16" y="35" width="58" height="4" rx="2" fill="#fff"/><rect x="16" y="47" width="30" height="8" rx="2" fill="#2f7a5b"/><rect x="52" y="47" width="30" height="8" rx="2" fill="#2f7a5b"/><path d="M52 64v7M38 76l14-6 14 6" stroke="#0f3d2e" stroke-width="3" fill="none"/></svg><span class="hmt"><b>1. PPT बनाएँ</b><small>हर स्लाइड पर एक सवाल, क्लास और वीडियो के लिए</small></span></button>
+    <button class="hmc" data-mk="book"><svg viewBox="0 0 104 80" aria-hidden="true"><path d="M52 14C40 6 22 6 8 10v56c14-4 32-4 44 4 12-8 30-8 44-4V10C82 6 64 6 52 14z" fill="#fff" stroke="#b3261e" stroke-width="3"/><path d="M52 14v56" stroke="#b3261e" stroke-width="2.5"/><g stroke="#8c9a93" stroke-width="3" stroke-linecap="round"><path d="M17 22c9-2 18-1 26 2M17 32c9-2 18-1 26 2M17 42c9-2 18-1 26 2M17 52c9-2 18-1 26 2M87 22c-9-2-18-1-26 2M87 32c-9-2-18-1-26 2M87 42c-9-2-18-1-26 2M87 52c-9-2-18-1-26 2"/></g></svg><span class="hmt"><b>2. बुक बनाएँ</b><small>छापने के लिए, PDF और Word में</small></span></button>
+    <button class="hmc" data-mk="ebook"><svg viewBox="0 0 104 80" aria-hidden="true"><rect x="30" y="3" width="44" height="74" rx="7" fill="#1a3c8f"/><rect x="34" y="10" width="36" height="58" rx="2" fill="#fff"/><rect x="38" y="15" width="28" height="7" rx="2" fill="#ffd54a"/><g fill="#9aa8c8"><rect x="38" y="27" width="28" height="3" rx="1.5"/><rect x="38" y="34" width="24" height="3" rx="1.5"/><rect x="38" y="41" width="28" height="3" rx="1.5"/><rect x="38" y="48" width="18" height="3" rx="1.5"/><rect x="38" y="55" width="26" height="3" rx="1.5"/></g><circle cx="52" cy="72.5" r="2" fill="#fff"/></svg><span class="hmt"><b>3. ई-बुक बनाएँ</b><small>मोबाइल पर पढ़ने और WhatsApp पर भेजने के लिए</small></span></button>
+  </div>
+  <div class="hmnow" id="hmNow"></div>
+</section>
 
 <style>
 .libbtn{margin-left:auto;background:#fff;color:#0f3d2e;border:1.5px solid #cfe3d8;border-radius:10px;padding:7px 12px;font:inherit;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.15}
@@ -257,11 +300,11 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
     <p class="hint" id="profHint" style="margin-bottom:0">एक बार हेडर-फ़ुटर, लोगो, वॉटरमार्क, रंग, PPT साइज़, बुक फ़ॉन्ट वगैरह सेट करके इंस्टीट्यूट के नाम से सेव करें। फिर ऊपर से वो नाम चुनें और सवाल पेस्ट करें: सब वैसा ही बनेगा। दूसरे कंप्यूटर/स्टाफ के लिए "फ़ाइल में निकालें" से फ़ाइल भेजें, वो "फ़ाइल से लाएँ" से लगा लें।</p>
   </div>
   <div class="card">
-    <h2>क्या बनाना है?</h2>
-    <div class="chips big" data-chip="mode"><button data-v="q">प्रश्न-उत्तर<small>सवाल + ऑप्शन → PPT और बुक</small></button><button data-v="notes">बुक / नोट्स<small>मैटर जैसा लिखा, वैसा → सजी हुई बुक</small></button></div>
+    <h2>क्या पेस्ट करेंगे?</h2>
+    <div class="chips big" data-chip="mode"><button data-v="q">प्रश्न-उत्तर<small>सवाल और उनके ऑप्शन</small></button><button data-v="notes">नोट्स / मैटर<small>मैटर जैसा लिखा है, वैसा ही सजकर आए</small></button></div>
     <p class="hint" id="modeHint"></p>
   </div>
-  <div class="card">
+  <div class="card" id="langCard">
     <h2>भाषा</h2>
     <div class="chips" data-chip="lang">
       <button data-v="hi">हिंदी</button><button data-v="en">English</button><button data-v="both">दोनों (हिंदी + English)</button>
@@ -308,13 +351,14 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
 </section>
 
 <section class="panel" id="set">
+  <div class="note bkonly" style="margin:0 0 12px;font-size:15px">पहले ये 3 चीज़ें भर लें, फिर नीचे <b>"आगे बढ़ें"</b> दबाकर मैटर पेस्ट करें। सब इसी रूप में बनकर आएगा।</div>
   <div class="card">
-    <h2>टाइटल (पहली स्लाइड और बुक की हेडिंग)</h2>
+    <h2 class="pponly">टाइटल (पहली स्लाइड और बुक की हेडिंग)</h2><h2 class="bkonly"><span class="stp">1</span>हेडिंग (सबसे ऊपर बड़ा नाम)</h2>
     <label class="f">टाइटल</label><input type="text" data-k="title" placeholder="जैसे: सामान्य ज्ञान टेस्ट – 1">
     <label class="f">सब-टाइटल</label><input type="text" data-k="subtitle" placeholder="जैसे: कक्षा 10 / SSC GD / टॉपिक">
   </div>
-  <div class="card">
-    <h2>ऊपर की पट्टी (हेडर)</h2>
+  <div class="card hfc">
+    <h2><span class="stp bkonly">2</span>ऊपर की पट्टी (हेडर)</h2>
     <div class="g3">
       <div class="slot"><label class="f">बाएँ</label><input type="text" data-k="tl" placeholder="कोचिंग का नाम"><div class="imgpick" data-img="hiL" data-label="लोगो / फ़ोटो"></div><div class="slotbg"><label class="mini"><input type="checkbox" data-k="hLBgOn"> पीछे रंग <input type="color" data-k="hLBg"></label><label class="mini">अक्षर का रंग <input type="color" data-k="hLFg"></label><div class="imgpick" data-img="hLImg" data-label="पीछे फ़ोटो"></div></div></div>
       <div class="slot"><label class="f">बीच</label><input type="text" data-k="tc" placeholder="विषय / टॉपिक"><div class="imgpick" data-img="hiC" data-label="लोगो / फ़ोटो"></div><div class="slotbg"><label class="mini"><input type="checkbox" data-k="hCBgOn"> पीछे रंग <input type="color" data-k="hCBg"></label><label class="mini">अक्षर का रंग <input type="color" data-k="hCFg"></label><div class="imgpick" data-img="hCImg" data-label="पीछे फ़ोटो"></div></div></div>
@@ -333,8 +377,9 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
     <label class="f">पूरी पट्टी के पीछे फ़ोटो</label><div class="imgpick" data-img="hdBgImg" data-label="पट्टी की फ़ोटो"></div>
 
     <p class="hint">हर जगह (बाएँ / बीच / दाएँ) में लिखावट, फ़ोटो/लोगो या दोनों लगा सकते हैं। मोटाई और साइज़ PPT और बुक दोनों में लागू होते हैं।</p>
+    <button class="btn alt sm bkonly hfmore" style="margin-top:10px">🎨 लोगो, रंग, फ़ॉन्ट भी बदलें ▾</button>
   </div>
-  <div class="card">
+  <div class="card hfc">
     <h2>नीचे की पट्टी (फ़ुटर)</h2>
     <div class="g3">
       <div class="slot"><label class="f">बाएँ</label><input type="text" data-k="bl" placeholder="पता"><div class="imgpick" data-img="fiL" data-label="लोगो / फ़ोटो"></div><div class="slotbg"><label class="mini"><input type="checkbox" data-k="fLBgOn"> पीछे रंग <input type="color" data-k="fLBg"></label><label class="mini">अक्षर का रंग <input type="color" data-k="fLFg"></label><div class="imgpick" data-img="fLImg" data-label="पीछे फ़ोटो"></div></div></div>
@@ -353,6 +398,17 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
     <button class="btn alt sm" data-reset="ft" style="margin-top:10px">↔ तीनों हिस्से फिर से अपने-आप (बराबर) करें</button>
     <label class="f">पूरी पट्टी के पीछे फ़ोटो</label><div class="imgpick" data-img="ftBgImg" data-label="पट्टी की फ़ोटो"></div>
     <label class="ck"><input type="checkbox" data-k="bookBands"> बुक में भी हेडर-फ़ुटर की पट्टी रंगीन रखें</label>
+    <button class="btn alt sm bkonly hfmore" style="margin-top:10px">🎨 लोगो, रंग, फ़ॉन्ट भी बदलें ▾</button>
+  </div>
+  <div class="card bkonly">
+    <h2><span class="stp">3</span>कॉलम और पेज</h2>
+    <div class="colpick" data-chip="cols"><button data-v="1"><svg viewBox="0 0 54 70"><rect x="1" y="1" width="52" height="68" rx="4" fill="#fff" stroke="#0f3d2e" stroke-width="2"/><rect x="12" y="8" width="30" height="6" rx="2" fill="#b3261e"/><rect x="8" y="22" width="38" height="4" rx="2" fill="#9db3a8"/><rect x="8" y="30" width="38" height="4" rx="2" fill="#9db3a8"/><rect x="8" y="38" width="38" height="4" rx="2" fill="#9db3a8"/><rect x="8" y="46" width="38" height="4" rx="2" fill="#9db3a8"/><rect x="8" y="54" width="38" height="4" rx="2" fill="#9db3a8"/><rect x="8" y="62" width="38" height="4" rx="2" fill="#9db3a8"/></svg>1 कॉलम</button><button data-v="2"><svg viewBox="0 0 54 70"><rect x="1" y="1" width="52" height="68" rx="4" fill="#fff" stroke="#0f3d2e" stroke-width="2"/><rect x="12" y="8" width="30" height="6" rx="2" fill="#b3261e"/><rect x="8" y="22" width="16" height="4" rx="2" fill="#9db3a8"/><rect x="30" y="22" width="16" height="4" rx="2" fill="#9db3a8"/><rect x="8" y="30" width="16" height="4" rx="2" fill="#9db3a8"/><rect x="30" y="30" width="16" height="4" rx="2" fill="#9db3a8"/><rect x="8" y="38" width="16" height="4" rx="2" fill="#9db3a8"/><rect x="30" y="38" width="16" height="4" rx="2" fill="#9db3a8"/><rect x="8" y="46" width="16" height="4" rx="2" fill="#9db3a8"/><rect x="30" y="46" width="16" height="4" rx="2" fill="#9db3a8"/><rect x="8" y="54" width="16" height="4" rx="2" fill="#9db3a8"/><rect x="30" y="54" width="16" height="4" rx="2" fill="#9db3a8"/><rect x="8" y="62" width="16" height="4" rx="2" fill="#9db3a8"/><rect x="30" y="62" width="16" height="4" rx="2" fill="#9db3a8"/></svg>2 कॉलम</button></div>
+    <div class="g2">
+      <div><label class="f">पेज साइज़</label><select data-k="paper"><option>A4</option><option>A5</option><option>Letter</option><option>Legal</option><option value="Ebook">मोबाइल स्क्रीन जैसा (ई-बुक)</option></select></div>
+      <div><label class="f">अक्षर का साइज़ (pt)</label><input type="number" min="8" max="20" step="0.5" data-k="bookPt"></div>
+    </div>
+    <label class="ck"><input type="checkbox" data-k="colRule"> 2 कॉलम हों तो बीच में लाइन</label>
+    <label class="ck ebonly"><input type="checkbox" data-k="ebCover"> शुरू में कवर पेज (ऊपर वाली हेडिंग, सब-टाइटल और दाएँ हेडर का नाम)</label>
   </div>
   <div class="card">
     <h2>वॉटरमार्क (बीच में हल्का)</h2>
@@ -459,9 +515,11 @@ body.clrpick #bwrap .pkhov{outline:2px dashed #b3261e;outline-offset:1px}
       <button data-v="16:9">16:9 डिजिटल बोर्ड / YouTube</button><button data-v="9:16">9:16 मोबाइल / रील</button><button data-v="4:3">4:3 प्रोजेक्टर</button><button data-v="1:1">1:1 पोस्ट</button><button data-v="4:5">4:5 इंस्टा</button><button data-v="A4">A4 खड़ा</button>
     </div>
   </div>
-  <div class="card">
+  <div class="card" style="position:relative" id="slCard">
     <h2>स्लाइड (यहीं बनती है, यहीं बदलें)</h2>
+    <p class="hint" style="margin:-6px 0 0">स्लाइड पर सवाल या ऑप्शन को <b>एक बार छुएँ</b>, वहीं बदल जाएगा। पकड़कर खींचेंगे तो जगह बदलेगी।</p>
     <div id="sprev" class="prev"></div>
+    <div class="sled" id="sled" hidden><textarea id="sledT"></textarea><div class="sledb" id="sledB"></div></div>
     <div class="pnav"><button class="btn alt sm" id="pp">◀</button><span id="pno"></span><button class="btn alt sm" id="pn">▶</button></div>
     <div class="pnav" style="flex-wrap:wrap;gap:6px"><button class="btn sm" id="stAdd" style="background:#6a1b9a">🅃 इस स्लाइड पर कुछ लिखें</button><button class="btn alt sm" id="stEditQ">✏️ इस स्लाइड का सवाल बदलें</button></div>
     <div class="pnav" style="flex-wrap:wrap;gap:6px"><button class="btn sm" id="slNew">➕ नई खाली स्लाइड</button><button class="btn alt sm" id="slDup">⧉ इस स्लाइड की कॉपी</button><button class="btn alt sm" id="slCopy">📋 मैटर कॉपी करें</button><button class="btn alt sm" id="slPaste">📥 यहाँ पेस्ट करें</button></div>
@@ -762,7 +820,7 @@ body.edmode .edbar.help .edhint{display:block}
   <div class="card">
     <h2>बुक सेटिंग</h2>
     <div class="g2">
-      <div><label class="f">पेज साइज़</label><select data-k="paper"><option>A4</option><option>A5</option><option>Letter</option><option>Legal</option></select></div>
+      <div><label class="f">पेज साइज़</label><select data-k="paper"><option>A4</option><option>A5</option><option>Letter</option><option>Legal</option><option value="Ebook">मोबाइल स्क्रीन जैसा (ई-बुक)</option></select></div>
       <div><label class="f">कॉलम</label><select data-k="cols"><option value="2">2 कॉलम</option><option value="1">1 कॉलम</option></select></div>
       <div><label class="f">PDF फ़ॉन्ट</label><select data-k="bookFont"><option value="Noto">PPT वाला फ़ॉन्ट (Noto Sans)</option><option value="Martel">Martel (प्रिंट जैसा)</option><option value="Tiro">Tiro (किताबी)</option><option value="Hind">Hind (आधुनिक)</option><option value="Kokila">Kokila (कंप्यूटर में हो तो)</option></select></div>
       <div><label class="f">फ़ॉन्ट साइज़ (pt)</label><input type="number" min="8" max="20" step="0.5" data-k="bookPt"></div>
@@ -854,10 +912,11 @@ body.edmode .edbar.help .edhint{display:block}
 }
 </style>
 <div class="dock">
+  <button class="btn" id="dlNext" style="background:#e8590c;display:none">आगे बढ़ें ➜<small>अब मैटर पेस्ट करें</small></button>
   <button class="btn" id="dlPPT">PPT ⬇<small>एडिटेबल स्लाइड</small></button>
   <button class="btn" id="dlSPDF" style="background:#7a3e9d">PDF ⬇<small>स्लाइड</small></button>
   <button class="btn" id="dlDOC" style="background:#1f4e9c">Word ⬇<small>एडिटेबल बुक</small></button>
-  <button class="btn" id="dlPDF" style="background:#b3261e">PDF ⬇<small>बुक</small></button>
+  <button class="btn" id="dlPDF" style="background:#b3261e">PDF ⬇<small id="dlPDFt">बुक</small></button>
   <button class="btn" id="dlSave" style="background:#0f3d2e">💾 फ़ाइल में सेव करें<small>📁 मेरी फ़ाइलें में</small></button>
 </div>
 <div class="toast" id="toast"></div>
@@ -22495,7 +22554,7 @@ const DEF = Object.assign({
   mode: 'q', numStyle: 'num', optStyle: 'asis', showAns: true, bold: true, slash: 'remove', area: { x: 0, y: 0, w: 100, h: 100 }, qAlign: 'justify', vAlign: 'top',
   size: '16:9', theme: 'board', bgImg: null, bgOp: 100, optLayout: 'auto', fontMode: 'auto', fontPt: 28, optBoxOn: '1',
   offHi: 'Nirmala UI', offEn: 'Arial', kruti: false, titleSlide: true, slideNo: true,
-  paper: 'A4', cols: '2', bookFont: 'Noto', bookPt: 11, bookOpt: 'auto', bookHead: '#b3261e', bookTagBg: '', bookTagFg: '', bookTagWide: false, colRule: true, biOrder: 'asis', examFg: '', optAll: false, bookOptFg: '#1a3c8f', bookExamFg: '#00796b', bookQFg: '', optBold: false, bookOptBold: false, cv: 7, qKeep: false, hiFg: '', enFg: '', bookHiFg: '', bookEnFg: '', exStyle: 'plain', exBg: '#ffe14d', bookExStyle: 'plain', bookExBg: '#ffe14d', titleStyle: 'line', titleBg: '#1a237e', stripBox: false, exPos: 'right', enBox: '', topic: '', topicBg: '#d62828', topicFg: '#ffffff', tPhoto: null, showPhoto: true, useSub2: true, useTopic: true, tRing: '#ffd400', sub2: '', sub2Bg: '#ffd400', sub2Fg: '#0b1f4d', hdLines: false, hdLineC: '#ffffff', tpl: '', exPlace: 'afterQ', exOff: null, hLTs: 100, hCTs: 100, hRTs: 100, hLDy: 0, hCDy: 0, hRDy: 0, hpSize: 78, hpDy: 0, bookFootOff: false, pptFootOff: false, qCard: '', frameOn: false, frameC: '#0d1b5e', hdRule: '', trSub: '', photoInHead: false, wordHi: 'Nirmala UI', wordEn: 'Times New Roman'
+  paper: 'A4', cols: '2', bookFont: 'Noto', bookPt: 11, bookOpt: 'auto', bookHead: '#b3261e', bookTagBg: '', bookTagFg: '', bookTagWide: false, colRule: true, biOrder: 'asis', examFg: '', optAll: false, bookOptFg: '#1a3c8f', bookExamFg: '#00796b', bookQFg: '', optBold: false, bookOptBold: false, cv: 7, qKeep: false, hiFg: '', enFg: '', bookHiFg: '', bookEnFg: '', exStyle: 'plain', exBg: '#ffe14d', bookExStyle: 'plain', bookExBg: '#ffe14d', titleStyle: 'line', titleBg: '#1a237e', stripBox: false, exPos: 'right', enBox: '', topic: '', topicBg: '#d62828', topicFg: '#ffffff', tPhoto: null, showPhoto: true, useSub2: true, useTopic: true, tRing: '#ffd400', sub2: '', sub2Bg: '#ffd400', sub2Fg: '#0b1f4d', hdLines: false, hdLineC: '#ffffff', tpl: '', exPlace: 'afterQ', exOff: null, hLTs: 100, hCTs: 100, hRTs: 100, hLDy: 0, hCDy: 0, hRDy: 0, hpSize: 78, hpDy: 0, bookFootOff: false, pptFootOff: false, qCard: '', frameOn: false, frameC: '#0d1b5e', hdRule: '', trSub: '', photoInHead: false, ebCover: true, wordHi: 'Nirmala UI', wordEn: 'Times New Roman'
 }, THEMES.board);
 delete DEF.n;
 let S = Object.assign({}, DEF), Q = [], pv = 0, uid = 1;
@@ -22800,6 +22859,7 @@ function mathFix(t) {
   t = String(t == null ? '' : t);
   if (!/\\[A-Za-z]|\$[^$]+\$|\^|_\{|sqrt/i.test(t)) return t;
   const tex = /\\(?![()\[\]])[A-Za-z]|\$[^$]+\$/.test(t);
+  t = t.replace(/([0-9])\s*(?=\\[dt]?frac)/g, '$1 '); // 4\\frac{8}{13} = 4 8/13, not 48/13
   const isM = x => /\\[A-Za-z]|[\^_=+×÷√]|[0-9]\s*[-\/*]\s*[0-9]/.test(x);
   t = t.replace(/\$\$([^$]+?)\$\$/g, '$1').replace(/\$([^$\n]+?)\$/g, '$1')
     .replace(/\\\(([^\n]*?)\\\)/g, (m, x) => isM(x) ? x.trim() : '(' + x + ')').replace(/\\\[([\s\S]*?)\\\]/g, (m, x) => isM(x) ? x.trim() : '[' + x + ']')
@@ -23022,13 +23082,13 @@ function noteSlide(d, sn) {
   const head = d.head != null ? fmt(Q[d.head].text) + (d.cont ? (S.lang === 'en' ? ' (contd.)' : ' (जारी)') : '') : '';
   if (head) {
     const hp = fitPt(head, bw, bh * 0.3, m * 72 * 0.075, 12, true, 2), hh = nLines(head, (bw - 0.14) * 72, hp, true) * hp * 1.45 / 72 + 0.12;
-    E.push({ k: 'text', x: bx, y, w: bw, h: hh, runs: [{ t: head, b: true, c: S.qNum }], pt: hp, al: AL, va: 'middle' }); y += hh + 0.08;
+    E.push({ k: 'text', x: bx, y, w: bw, h: hh, ed: 'q' + d.head, runs: [{ t: head, b: true, c: S.qNum }], pt: hp, al: AL, va: 'middle' }); y += hh + 0.08;
   }
   const lines = d.items.map(i => { const q = Q[i]; return (q.kind === 'li' ? q.prefix + ' ' : '') + fmt(q.text); });
   if (lines.length) {
     const t = lines.join('\n'), hh = by + bh - y;
     const pt = fitPt(t, bw, hh, S.fontMode === 'manual' ? +S.fontPt : m * 72 * (pt_ ? 0.06 : 0.065), 9, S.bold, 200);
-    const runs = []; d.items.forEach((i, k) => { const q = Q[i]; if (k) runs.push({ t: '\n', c: S.qFg }); if (q.kind === 'li') runs.push({ t: q.prefix + ' ', b: true, c: S.qNum }); runs.push({ t: fmt(q.text), b: S.bold, c: q.kind === 'li' ? S.optFg : S.qFg }); });
+    const runs = []; d.items.forEach((i, k) => { const q = Q[i]; if (k) runs.push({ t: '\n', c: S.qFg }); if (q.kind === 'li') runs.push({ t: q.prefix + ' ', b: true, c: S.qNum }); runs.push({ ed: 'q' + i, t: fmt(q.text), b: S.bold, c: q.kind === 'li' ? S.optFg : S.qFg }); });
     E.push({ k: 'text', x: bx, y, w: bw, h: hh, runs, pt, al: AL, va: S.vAlign === 'middle' ? 'middle' : 'top' });
   }
   E.fitPt = 0;
@@ -23119,8 +23179,8 @@ function slideEls(q, i, sn, noAns) {
     const sh = st ? nLines(st, (bw - 0.14) * 72, sp, false) * sp * 1.45 / 72 + 0.1 : 0;
     const qn = Q.filter(x => !x.kind).length, cnt = qn ? (S.lang === 'en' ? 'Total Questions: ' : 'कुल प्रश्न: ') + qn : '', cp = m * 72 * 0.035, ch = cp * 1.5 / 72 + 0.1;
     let y = by + (bh - th - sh - ch - pad) / 2;
-    E.push({ k: 'text', x: bx, y, w: bw, h: th, runs: [{ t, b: true, c: S.qFg }], pt: tp, al: 'center', va: 'middle' }); y += th;
-    if (st) { E.push({ k: 'text', x: bx, y, w: bw, h: sh, runs: [{ t: st, c: S.optFg }], pt: sp, al: 'center', va: 'middle' }); y += sh; }
+    E.push({ k: 'text', x: bx, y, w: bw, h: th, ed: 'T', runs: [{ t, b: true, c: S.qFg }], pt: tp, al: 'center', va: 'middle' }); y += th;
+    if (st) { E.push({ k: 'text', x: bx, y, w: bw, h: sh, ed: 'U', runs: [{ t: st, c: S.optFg }], pt: sp, al: 'center', va: 'middle' }); y += sh; }
     y += pad * 0.6;
     if (cnt) E.push({ k: 'text', x: bx + bw * 0.3, y, w: bw * 0.4, h: ch, runs: [{ t: cnt, b: true, c: S.qNum }], pt: cp, al: 'center', va: 'middle' });
     return E;
@@ -23175,16 +23235,16 @@ function slideEls(q, i, sn, noAns) {
   let L;
   const top = isFinite(maxPt) && maxPt > 0 ? maxPt : 24;
   for (let pt = top; ; pt -= 1) { L = plan(pt); if (L.total <= bh || fixed || pt <= Math.min(10, top)) break; }
-  E.fitPt = L.pt; E.over = L.total > bh + 0.05; E.fixed = fixed;
+  const own = Q[i] === q; E.fitPt = L.pt; E.over = L.total > bh + 0.05; E.fixed = fixed;
   const AL = (q.al) || S.qAlign || 'left', VA = q.va || S.vAlign;
   if (S.qCard) E.push({ k: 'rect', x: bx - pad * 0.3, y: by - pad * 0.3, w: bw + pad * 0.6, h: bh + pad * 0.6, fill: S.qCard, round: true });
   let y = by + (VA === 'middle' ? Math.max(0, (bh - L.total) / 2) : VA === 'bottom' ? Math.max(0, bh - L.total) : 0);
-  if (tagT) { const tpp = typeParts(tagT), titled = !!(tpp.n && tpp.t), tp0 = L.pt * 0.8, h = tp0 * 1.7 / 72, need = tw(titled ? tpp.n + '   ' + tpp.t : tagT, tp0, true) * 1.15 / 72 + 0.4, tp = need > qw ? Math.max(8, tp0 * (qw - 0.4) / (need - 0.4)) : tp0, w = titled ? qw : Math.min(qw, need), x = AL === 'center' ? bx + (qw - w) / 2 : AL === 'right' ? bx + qw - w : bx; E.push({ k: 'text', x, y, w, h, runs: titled ? [{ t: tpp.n.toUpperCase() + '  |  ', b: true, c: S.bg }, { t: tpp.t, b: true, c: S.bg }] : [{ t: tagT, b: true, c: S.bg }], pt: tp, al: titled ? 'left' : 'center', va: 'middle', fill: S.qNum, round: true }); y += h + L.gap * 0.6; }
+  if (tagT) { const tpp = typeParts(tagT), titled = !!(tpp.n && tpp.t), tp0 = L.pt * 0.8, h = tp0 * 1.7 / 72, need = tw(titled ? tpp.n + '   ' + tpp.t : tagT, tp0, true) * 1.15 / 72 + 0.4, tp = need > qw ? Math.max(8, tp0 * (qw - 0.4) / (need - 0.4)) : tp0, w = titled ? qw : Math.min(qw, need), x = AL === 'center' ? bx + (qw - w) / 2 : AL === 'right' ? bx + qw - w : bx; E.push({ k: 'text', ed: 'q' + (i - 1), x, y, w, h, runs: titled ? [{ t: tpp.n.toUpperCase() + '  |  ', b: true, c: S.bg }, { t: tpp.t, b: true, c: S.bg }] : [{ t: tagT, b: true, c: S.bg }], pt: tp, al: titled ? 'left' : 'center', va: 'middle', fill: S.qNum, round: true }); y += h + L.gap * 0.6; }
   const yTop = y;
   QB.forEach((b, bi) => {
-    if (!b.box) { E.push({ k: 'text', x: bx, y, w: qw, h: b.h, runs: b.runs, pt: L.pt, al: AL, va: 'top' }); y += b.h + (bi < QB.length - 1 ? 0.06 : 0); return; }
+    if (!b.box) { E.push({ k: 'text', ed: own ? 'q' + i : null, x: bx, y, w: qw, h: b.h, runs: b.runs, pt: L.pt, al: AL, va: 'top' }); y += b.h + (bi < QB.length - 1 ? 0.06 : 0); return; }
     const w = Math.min(qw, maxLineW(b.txt, L.pt, S.bold) * 1.12 / 72 + INSET * 2 + 0.3), x = AL === 'center' ? bx + (qw - w) / 2 : AL === 'right' ? bx + qw - w : bx;
-    E.push({ k: 'text', x, y, w, h: b.h, runs: b.runs, pt: L.pt, al: 'left', va: 'middle', fill: S.enBox, round: true }); y += b.h + (bi < QB.length - 1 ? 0.06 : 0);
+    E.push({ k: 'text', ed: own ? 'q' + i : null, x, y, w, h: b.h, runs: b.runs, pt: L.pt, al: 'left', va: 'middle', fill: S.enBox, round: true }); y += b.h + (bi < QB.length - 1 ? 0.06 : 0);
   });
   if (L.ih) { y += L.gap; E.push({ k: 'img', src: img.d, x: bx + (qw - L.iwd) / 2, y, w: L.iwd, h: L.ih }); y += L.ih; }
   const putTags = () => {
@@ -23211,14 +23271,14 @@ function slideEls(q, i, sn, noAns) {
         const needOf = k => (tw(oLabel(opts[k], k) ? oLabel(opts[k], k) + ' ' : '', L.op, true) + maxLineW(oText(opts[k]), L.op, OB)) * 1.15 / 72 + INSET * 2 + 0.3;
         if (box) ow = Math.min(L.cw, RS ? Math.max(...opts.map((_, k) => needOf(k))) : needOf(j));
         const cx = RS ? rsx : bx + c * (L.cw + colGap), ox = AL === 'center' ? cx + (L.cw - ow) / 2 : AL === 'right' ? cx + L.cw - ow : cx;
-        E.push({ k: 'text', x: ox, y, w: ow, h: rh, runs, pt: L.op, al: box || RS || AL === 'justify' ? 'left' : AL, va: 'middle', fill: box ? S.optBox : null, round: box });
+        E.push({ k: 'text', ed: own ? 'o' + i + '_' + j : null, x: ox, y, w: ow, h: rh, runs, pt: L.op, al: box || RS || AL === 'justify' ? 'left' : AL, va: 'middle', fill: box ? S.optBox : null, round: box });
       }
       y += rh + L.og;
     });
     y -= L.og;
     if (RS) y = yQ;
   }
-  if (ex) { y += L.gap * 0.7; E.push({ k: 'text', x: bx, y, w: qw, h: L.exh, runs: exRuns(ex, { c: S.ansFg }, q.ec || S.examFg), pt: L.xp, al: AL, va: 'top' }); y += L.exh; }
+  if (ex) { y += L.gap * 0.7; E.push({ k: 'text', ed: own ? 'x' + i : null, x: bx, y, w: qw, h: L.exh, runs: exRuns(ex, { c: S.ansFg }, q.ec || S.examFg), pt: L.xp, al: AL, va: 'top' }); y += L.exh; }
   if (S.exPlace !== 'afterQ') putTags();
   if (side) { const r = img.w / img.h; let w = iw, h = w / r; if (h > bh) { h = bh; w = h * r; } E.push({ k: 'img', src: img.d, x: bx + tw0 + pad * 0.5 + (iw - w) / 2, y: by + (bh - h) / 2, w, h }); }
   return E;
@@ -23239,7 +23299,7 @@ function slideHTML(E, s) {
     if (e.line) st += `border:${Math.max(1, (e.lw || 1.25) / 72 * s)}px solid ${e.line};border-radius:${0.05 * s}px;`;
     if (e.lh) st += `line-height:${e.lh};`;
     if (e.fill) st += `background:${e.fill};` + (e.shape === 'arrow' ? `clip-path:polygon(0 0,86% 0,100% 50%,86% 100%,0 100%);padding-right:${e.h * s * 0.3}px;` : `border-radius:${(e.pill ? e.h / 2 : e.rr || 0.08) * s}px;${e.shadow ? 'box-shadow:0 2px 4px rgba(0,0,0,.3);' : ''}`);
-    return `<div class="e" style="${st}"><div>${e.runs.map(r => `<span style="color:${r.c};${r.hl ? `background:${r.hl};` : ''}${r.s ? `font-size:${r.s * 100}%;` : ''}font-weight:${r.b ? 700 : 400}${r.f ? `;font-family:'${r.f}',sans-serif` : ''}${r.i ? ';font-style:italic' : ''}">${esc(r.t)}</span>`).join('')}</div></div>`;
+    return `<div class="e"${e.ed ? ` data-ed="${e.ed}"` : ''} style="${st}"><div>${e.runs.map(r => `<span${r.ed ? ` data-ed="${r.ed}"` : ''} style="color:${r.c};${r.hl ? `background:${r.hl};` : ''}${r.s ? `font-size:${r.s * 100}%;` : ''}font-weight:${r.b ? 700 : 400}${r.f ? `;font-family:'${r.f}',sans-serif` : ''}${r.i ? ';font-style:italic' : ''}">${esc(r.t)}</span>`).join('')}</div></div>`;
   }).join('');
 }
 function slideAt(n) { const L = slideList(); return renderSlide(L[n] || L[0], n + 1); }
@@ -23250,7 +23310,7 @@ function drawPreview() {
   const box = $('#sprev'); if (!box.offsetParent) return;
   const [W, H] = SIZES[S.size] || SIZES['16:9'];
   const LIST = slideList(), total = Q.length ? LIST.length : 0;
-  if (!total) { box.style.height = 'auto'; box.style.width = 'auto'; box.innerHTML = '<div class="empty">पहले सवाल पेस्ट करें</div>'; $('#pno').textContent = ''; $('#curq').innerHTML = ''; return; }
+  if (!total) { const w0 = Math.min(box.parentElement.clientWidth - 28, port() ? 380 : 900); box.style.width = w0 + 'px'; box.style.height = w0 * H / W + 'px'; box.style.margin = '10px auto 0'; box.style.background = S.bg; box.innerHTML = `<button class="tapq" style="color:${S.qFg}">👆 यहाँ छूकर सवाल लिखें<small>या "पेस्ट" वाले टैब में एक साथ सारे सवाल पेस्ट करें</small></button>`; $('#pno').textContent = ''; $('#curq').innerHTML = ''; return; }
   pv = Math.max(0, Math.min(pv, total - 1));
   const D0 = LIST[pv], qi = D0.t === 'q' ? D0.i : -1, isNote = D0.t === 'note';
   const E = renderSlide(D0, pv + 1);
@@ -23288,7 +23348,7 @@ function drawPreview() {
   const cq = $('#curq'), key = pv + ':' + qi + ':' + (Q[qi] ? Q[qi].id : '') + ':' + (isNote ? D0.items.join(',') : '');
   if (cq.dataset.key !== key || !cq.contains(document.activeElement)) {
     cq.dataset.key = key;
-    cq.innerHTML = qi >= 0 ? qCard(Q[qi], qi) : isNote ? [D0.head, ...D0.items].filter(x => x != null).map(i => qCard(Q[i], i)).join('') : D0.t === 'key' ? '<p class="hint">यह उत्तर कुंजी की स्लाइड है। उत्तर हर सवाल के "उत्तर / नोट" में बदलें।</p>' : '<p class="hint">यह टाइटल स्लाइड है। टाइटल "3. हेडर-फ़ुटर" में बदलें।</p>';
+    cq.innerHTML = qi >= 0 ? qCard(Q[qi], qi) : isNote ? [D0.head, ...D0.items].filter(x => x != null).map(i => qCard(Q[i], i)).join('') : D0.t === 'key' ? '<p class="hint">यह उत्तर कुंजी की स्लाइड है। उत्तर हर सवाल के "उत्तर / नोट" में बदलें।</p>' : '<p class="hint">यह टाइटल स्लाइड है। स्लाइड पर नाम को छूकर यहीं बदलें, या "हेडर-फ़ुटर" वाले टैब में।</p>';
     cq.querySelectorAll('textarea').forEach(autoH);
     cq.querySelectorAll('.qfoot .file').forEach(el => el.style.display = 'none');
   }
@@ -23313,11 +23373,11 @@ function drawPreview() {
     if (stb) {
       e.preventDefault();
       const D = slideList()[pv], T = stextList(D), j = +stb.dataset.st, t = T[j]; if (!t) return;
-      const a = e.target.closest('[data-sa]');
+      const pt_ = document.elementFromPoint(e.clientX, e.clientY), a = pt_ && pt_.closest('[data-sa]'); // the phone may pick a nearby button: go by the real point
       if (a) {
         const act = a.dataset.sa, COLS = ['#111111', '#c62828', '#1565c0', '#2e7d32', '#6a1b9a', '#e8590c', '#ffffff', '#ffd400'];
         if (act === 'x') T.splice(j, 1);
-        if (act === 'e') { const v = prompt('लिखा बदलें (नई लाइन के लिए \\n नहीं, बस लिखें):', t.t); if (v != null) t.t = v; }
+        if (act === 'e') return void setTimeout(() => sledOpen('s' + j, box.querySelector(`[data-st="${j}"]`)), 0);
         if (act === 'p') t.fs = Math.min(120, t.fs + 2);
         if (act === 'm') t.fs = Math.max(6, t.fs - 2);
         if (act === 'b') t.b = !t.b;
@@ -23394,7 +23454,17 @@ function drawPreview() {
     setArea(A, drag.one);
     const el = $('#areaBox'); if (el) { el.style.left = (pvBody.x + pvBody.w * A.x / 100) * pvScale + 'px'; el.style.top = (pvBody.y + pvBody.h * A.y / 100) * pvScale + 'px'; el.style.width = pvBody.w * A.w / 100 * pvScale + 'px'; el.style.height = pvBody.h * A.h / 100 * pvScale + 'px'; }
   });
-  const end = () => { if (!drag) return; if (drag.mode === 'tmove' || drag.mode === 'tsize') { drag = null; save(); changed(false); return; } if (drag.mode === 'gmove' || drag.mode === 'gsize') { drag = null; save(); changed(false); return; } if (drag.mode === 'imove' || drag.mode === 'isize') { const im = drag.L[drag.j]; drag = null; if (im) { im.x = Math.round(im.x * 10) / 10; im.y = Math.round(im.y * 10) / 10; im.ww = Math.round(im.ww * 10) / 10; } save(); drawPreview(); return; } if (drag.mode === 'div' || drag.mode === 'hgt') { drag = null; save(); syncInputs(); drawPreview(); return; } const one = drag.one; drag = null; const a = effArea(); setArea({ x: Math.round(a.x), y: Math.round(a.y), w: Math.round(a.w), h: Math.round(a.h) }, one); markArea(); save(); drawPreview(); };
+  let dn = null;
+  box.addEventListener('pointerdown', e => { dn = { x: e.clientX, y: e.clientY, t: Date.now() }; }, true);
+  box.addEventListener('click', e => { if (e.target.closest('.tapq')) return slideWrite(); if (e.target.closest('#areaBox, .simgbox, .hdiv, .hhgt')) return; const h = e.target.closest('[data-ed]'); if (h) sledOpen(h.dataset.ed, h); });
+  const end = ev => { if (!drag) return;
+    if ((drag.mode === 'move' || drag.mode === 'tmove') && ev && ev.type === 'pointerup' && dn && Math.hypot(ev.clientX - dn.x, ev.clientY - dn.y) < 7 && Date.now() - dn.t < 700) {
+      const g = drag; drag = null; cancelAnimationFrame(raf); raf = 0;
+      if (g.mode === 'tmove') { Object.assign(g.t, g.t0); const b = box.querySelector(`[data-st="${stextList(slideList()[pv]).indexOf(g.t)}"]`); return sledOpen('s' + (b ? b.dataset.st : 0), b); }
+      setArea(g.A, g.one); const a = $('#areaBox'); if (a && pvBody) { a.style.left = (pvBody.x + pvBody.w * g.A.x / 100) * pvScale + 'px'; a.style.top = (pvBody.y + pvBody.h * g.A.y / 100) * pvScale + 'px'; }
+      return tapEdit(ev.clientX, ev.clientY);
+    }
+    if (drag.mode === 'tmove' || drag.mode === 'tsize') { drag = null; save(); changed(false); return; } if (drag.mode === 'gmove' || drag.mode === 'gsize') { drag = null; save(); changed(false); return; } if (drag.mode === 'imove' || drag.mode === 'isize') { const im = drag.L[drag.j]; drag = null; if (im) { im.x = Math.round(im.x * 10) / 10; im.y = Math.round(im.y * 10) / 10; im.ww = Math.round(im.ww * 10) / 10; } save(); drawPreview(); return; } if (drag.mode === 'div' || drag.mode === 'hgt') { drag = null; save(); syncInputs(); drawPreview(); return; } const one = drag.one; drag = null; const a = effArea(); setArea({ x: Math.round(a.x), y: Math.round(a.y), w: Math.round(a.w), h: Math.round(a.h) }, one); markArea(); save(); drawPreview(); };
   box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
 })();
 const AREAS = { full: ['पूरी स्लाइड', { x: 0, y: 0, w: 100, h: 100 }], center: ['बीच में', { x: 12, y: 8, w: 76, h: 84 }], left: ['बाएँ आधे में', { x: 0, y: 0, w: 56, h: 100 }], right: ['दाएँ आधे में', { x: 44, y: 0, w: 56, h: 100 }], top: ['ऊपर वाले हिस्से में', { x: 0, y: 0, w: 100, h: 60 }], bottom: ['नीचे वाले हिस्से में', { x: 0, y: 40, w: 100, h: 60 }] };
@@ -23508,7 +23578,7 @@ async function makePPT() {
 const fname = () => ((LIBCUR && LIBCUR.name) || S.title || 'Questions').replace(/[^\p{L}\p{M}\p{N} ._-]+/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 60) || 'Questions';
 
 /* ---------- book (HTML for preview + PDF) ---------- */
-const PAPER = { A4: [210, 297], A5: [148, 210], Letter: [216, 279], Legal: [216, 356] };
+const PAPER = { A4: [210, 297], A5: [148, 210], Letter: [216, 279], Legal: [216, 356], Ebook: [105, 187] };
 const BM = { t: 18, b: 16, lr: 12, gap: 8 };
 const HFF = { Martel: 'Martel', Tiro: 'Tiro Devanagari Hindi', Hind: 'Hind', Noto: 'Noto Sans Devanagari' };
 const hfFam = k => HFF[S[k + 'Font']] || null;
@@ -24232,7 +24302,7 @@ const ED = (() => {
       const lab = document.createElement('div'); lab.className = 'pglab'; lab.textContent = (S.lang === 'en' ? 'Page ' : 'पेज ') + (i + 1) + ' / ' + R.pages.length;
       wrap().appendChild(lab); wrap().appendChild(box);
     });
-    R.host.remove();
+    putCover(R, s); R.host.remove();
     E.R = { PW: R.PW, PH: R.PH, wmm: R.wmm, hmm: R.hmm };
     E.undo.push(before); if (E.undo.length > 60) E.undo.shift(); E.redo = [];
     setOn(E.on); scrollTo(0, y);
@@ -24246,7 +24316,7 @@ const ED = (() => {
   E.off = () => { if (E.on) setOn(false); };
   E.rescale = () => {
     if (!E.R) return; const s = Math.min(1, (wrap().clientWidth - 4) / E.R.PW);
-    wrap().querySelectorAll('.pgbox').forEach(box => { box.style.width = E.R.PW * s + 'px'; box.style.height = E.R.PH * s + 'px'; box.firstElementChild.style.transform = `scale(${s})`; });
+    wrap().querySelectorAll('.pgbox, .covbox').forEach(box => { box.style.width = E.R.PW * s + 'px'; box.style.height = E.R.PH * s + 'px'; box.firstElementChild.style.transform = `scale(${s})`; });
   };
   E.pagesForPDF = () => {
     const host = document.createElement('div'); host.style.cssText = 'position:fixed;left:-99999px;top:0;'; document.body.appendChild(host);
@@ -24262,6 +24332,24 @@ const ED = (() => {
   return E;
 })();
 
+// e-book: a cover made from the heading, sub-title and the name in the header
+function ebCover(R) {
+  if (S.mk !== 'ebook' || !S.ebCover || MERGING) return null;
+  const C = S.titleStyle === 'banner' ? S.titleBg : S.bookHead || '#b3261e', k = R.wmm / 105, t = S.title || (LIBCUR && LIBCUR.name) || 'मेरी ई-बुक', L = t.length, z = (L <= 16 ? 25 : L <= 30 ? 21 : L <= 55 ? 17 : 14) * k, n = Q.filter(q => !q.kind).length;
+  const pg = document.createElement('div'); pg.style.cssText = `width:${R.PW}px;height:${R.PH}px;position:relative;background:#fff;overflow:hidden;font-family:${BOOKFAM[S.bookFont] || BOOKFAM.Noto};color:#222;margin:0`;
+  const mm = v => (v * k).toFixed(2) + 'mm', pt = v => (v * k).toFixed(2) + 'pt', foot = [S.tr, S.br].filter(Boolean);
+  pg.innerHTML = `<div style="position:absolute;inset:0;background:${C}"></div><div style="position:absolute;left:${mm(5)};right:${mm(5)};top:${mm(5)};bottom:${mm(5)};background:#fff;border-radius:${mm(3)}"></div>
+    ${S.tl || S.hiL ? `<div style="position:absolute;left:${mm(10)};right:${mm(10)};top:${mm(13)};text-align:center;font-weight:700;font-size:${pt(11)};line-height:1.35;color:#333">${S.hiL ? `<img src="${S.hiL.d}" style="display:block;margin:0 auto ${mm(3)};max-height:${mm(24)};max-width:${mm(50)}">` : ''}${esc(S.tl)}</div>` : ''}
+    <div style="position:absolute;left:${mm(11)};right:${mm(11)};top:${mm(46)};bottom:${mm(48)};display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+      <div style="font-weight:700;font-size:${z.toFixed(1)}pt;line-height:1.3;color:${C}">${esc(t)}</div><div style="width:${mm(26)};height:${mm(1)};background:${C};margin:${mm(5)} 0"></div>
+      ${S.subtitle ? `<div style="font-size:${pt(12)};line-height:1.4;font-weight:600;color:#333">${esc(S.subtitle)}</div>` : ''}${n ? `<div style="margin-top:${mm(5)};font-size:${pt(10.5)};color:#555">${n} ${S.lang === 'en' ? 'Questions' : 'सवाल'}</div>` : ''}</div>
+    ${foot.length ? `<div style="position:absolute;left:${mm(5)};right:${mm(5)};bottom:${mm(12)};background:${C};color:#fff;text-align:center;padding:${mm(3)} ${mm(4)} ${mm(3.6)};line-height:1.4">${foot.map((x, i) => `<div style="font-weight:${i ? 400 : 700};font-size:${pt(i ? 10 : 13)}">${esc(x)}</div>`).join('')}</div>` : ''}`;
+  return pg;
+}
+function putCover(R, s) {
+  const c = ebCover(R); if (!c) return; const w = $('#bwrap'), b = document.createElement('div'), l = document.createElement('div');
+  b.className = 'covbox'; b.style.cssText = `width:${R.PW * s}px;height:${R.PH * s}px`; c.style.transform = `scale(${s})`; c.style.transformOrigin = '0 0'; b.appendChild(c); l.className = 'pglab'; l.textContent = 'कवर'; w.prepend(l, b);
+}
 function drawBook() {
   const wrap = $('#bwrap'); if (!wrap.offsetParent) return;
   const R = buildBookPages();
@@ -24276,6 +24364,7 @@ function drawBook() {
     const lab = document.createElement('div'); lab.className = 'pglab'; lab.textContent = (S.lang === 'en' ? 'Page ' : 'पेज ') + (i + 1) + ' / ' + R.pages.length;
     wrap.appendChild(lab); wrap.appendChild(box);
   });
+  putCover(R, s);
   R.host.remove();
   ED.after();
 }
@@ -24555,7 +24644,7 @@ function pdfLinks(pdf, el, W, H) {
 }
 async function makePDFImg() {
   await document.fonts.ready;
-  const { pages, host, PW, PH, wmm, hmm } = ED.edited ? ED.pagesForPDF() : buildBookPages();
+  const { pages, host, PW, PH, wmm, hmm } = ED.edited ? ED.pagesForPDF() : buildBookPages(); { const c = ebCover({ PW, PH, wmm }); if (c) pages.unshift(c); }
   const pdf = new jspdf.jsPDF({ unit: 'mm', format: [wmm, hmm], orientation: hmm > wmm ? 'portrait' : 'landscape' });
   const SC = 2, per = 4;
   for (let g = 0; g < pages.length; g += per) {
@@ -24791,7 +24880,7 @@ function renderQs() {
   $('#qcount').textContent = S.mode === 'notes' ? Q.length : Q.filter(q => !q.kind).length;
   const box = $('#qs');
   $('#curq').dataset.key = '';
-  if (!Q.length) { box.innerHTML = '<div class="empty">अभी कोई सवाल नहीं है। "1. पेस्ट" में जाकर सवाल पेस्ट करें।</div>'; return; }
+  if (!Q.length) { box.innerHTML = '<div class="empty">अभी कोई सवाल नहीं है। "पेस्ट" वाले टैब में जाकर सवाल पेस्ट करें।</div>'; return; }
   box.innerHTML = Q.map(qCard).join('');
   box.querySelectorAll('textarea').forEach(autoH);
 }
@@ -24849,7 +24938,7 @@ function asBook(fn) {
 let BKKEYS = null, BKSNAP = null, BKPEND = {}, BKREAD = new Set(), bkrT;
 try { JSON.parse(localStorage.getItem(KEY + '_bkr') || '[]').forEach(k => BKREAD.add(k)); } catch (e) {}
 function bkrSave() { clearTimeout(bkrT); bkrT = setTimeout(() => { try { localStorage.setItem(KEY + '_bkr', JSON.stringify([...BKREAD])); } catch (e) {} }, 800); }
-const BKSKIP = /^(book|cv$|pv$|scope$|prof$|mode$|tpl$|size$)/;
+const BKSKIP = /^(book|cv$|pv$|scope$|prof$|mode$|tpl$|size$|mk$|ks$)/;
 const bkRel = k => !BKSKIP.test(k) && (BKREAD.has(k) || BKKEYS.includes(k));
 const bkRep = (k, v) => typeof v === 'string' && v.length > 300 ? v.length + ':' + v.slice(-40) : v;
 const bkSig = v => { if (v == null) return ''; if (typeof v === 'object') { try { const j = JSON.stringify(v, bkRep); return j.length > 4000 ? j.length + ':' + j.slice(0, 200) + j.slice(-200) : j; } catch (e) { return '?'; } } const t = String(v); return t.length > 4000 ? t.length + ':' + t.slice(0, 200) + t.slice(-200) : t; };
@@ -24876,15 +24965,15 @@ $('#fillBk').onclick = () => { if (!$('#bwrap').children.length) return toast('�
 /* ---------- my files (chapter-wise library) — kept in this browser (IndexedDB) + backup file on the computer ---------- */
 const LIBK = 'lib_index';
 async function libIndex() { return (await IDB.get(LIBK)) || []; }
-async function libPut(id, name, S1, Q1, raw) { if (raw === undefined) { if (LIBCUR && LIBCUR.id === id) raw = $('#raw').value; else { const o = await IDB.get('lib_' + id); raw = o && o.raw || ''; } } const L = await libIndex(); const it = L.find(x => x.id === id); const meta = { id, name, ts: Date.now(), n: (Q1 || []).filter(q => !q.kind).length }; if (!it && CLOUD.uid) meta.uid = CLOUD.uid; if (it) Object.assign(it, meta); else L.unshift(meta); await IDB.set('lib_' + id, { S: S1, Q: Q1, raw: raw || '' }); await IDB.set(LIBK, L); if (CLOUD.uid && (it || meta).uid === CLOUD.uid) cloudQ(id); }
+async function libPut(id, name, S1, Q1, raw) { if (raw === undefined) { if (LIBCUR && LIBCUR.id === id) raw = $('#raw').value; else { const o = await IDB.get('lib_' + id); raw = o && o.raw || ''; } } const L = await libIndex(); const it = L.find(x => x.id === id); const meta = { id, name, ts: Date.now(), n: (Q1 || []).filter(q => !q.kind).length, mk: S1 && S1.mk || '' }; if (!it && CLOUD.uid) meta.uid = CLOUD.uid; if (it) Object.assign(it, meta); else L.unshift(meta); await IDB.set('lib_' + id, { S: S1, Q: Q1, raw: raw || '' }); await IDB.set(LIBK, L); if (CLOUD.uid && (it || meta).uid === CLOUD.uid) cloudQ(id); }
 function libSetCur(c) { LIBCUR = c; try { localStorage.setItem(KEY + '_cur', JSON.stringify(c || null)); } catch (e) {} $('#libCur').textContent = c ? c.name : ''; }
 try { const c = JSON.parse(localStorage.getItem(KEY + '_cur') || 'null'); if (c && c.id) libSetCur(c); } catch (e) {}
 const libSnap = () => JSON.parse(JSON.stringify({ S, Q, raw: $('#raw').value }));
 const libId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-function libLoad(d, c) { S = Object.assign({}, DEF, d.S); migS(); try { fixImgs(S, 'titleImgs'); } catch (e) {} Q = d.Q || []; try { clearTimeout(rawT); $('#raw').value = d.raw || ''; lastRaw = d.raw || ''; LIBRAW0 = d.raw || ''; saveRaw(); } catch (e) {} BKSNAP = null; BKPEND = {}; libSetCur(c); syncInputs(); try { renderTpls(); } catch (e) {} ED.edited = false; changed(true); if (tab === 'book') applyBook(true); }
+function libLoad(d, c) { S = Object.assign({}, DEF, d.S); migS(); try { fixImgs(S, 'titleImgs'); } catch (e) {} Q = d.Q || []; try { clearTimeout(rawT); $('#raw').value = d.raw || ''; lastRaw = d.raw || ''; LIBRAW0 = d.raw || ''; saveRaw(); } catch (e) {} BKSNAP = null; BKPEND = {}; libSetCur(c); syncInputs(); try { renderTpls(); } catch (e) {} ED.edited = false; changed(true); if (tab === 'book') applyBook(true); if (!S.mk) S.mk = document.body.dataset.mk === 'ppt' && !document.body.classList.contains('athome') ? 'ppt' : 'book'; kindUI(); tabNames(); dockFor(); if (document.body.classList.contains('athome')) homeNow(); }
 // simple save / open: "💾 फ़ाइल में सेव करें" keeps the chapter + its book PDF; clicking the name opens that PDF
-function libShow(name) { toast('"' + name + '" एडिट के लिए खुल गया'); goTab('book'); setTimeout(() => { try { ED.edited = false; applyBook(true); } catch (e) {} }, 250); }
-async function buildPDFBlob() { const cap = window.__cap = []; try { await run(makePDF); } finally { window.__cap = null; } const x = cap.find(y => /\.pdf$/.test(y.name)); return x ? x.blob : null; }
+function libShow(name) { toast('"' + name + '" एडिट के लिए खुल गया'); goTab('book'); if (S.mk !== 'ppt') setTimeout(() => { try { ED.edited = false; applyBook(true); } catch (e) {} }, 250); }
+async function buildPDFBlob() { const cap = window.__cap = []; try { await run(S.mk === 'ppt' ? makeSlidePDF : makePDF); } finally { window.__cap = null; } const x = cap.find(y => /\.pdf$/.test(y.name)); return x ? x.blob : null; }
 async function saveToFiles() {
   if (!Q.length && $('#raw').value.trim()) doParse(false, 'quiet');
   if (!Q.length) return toast('पहले सवाल पेस्ट करके "✔ सवाल बनाएँ" दबाएँ');
@@ -24962,7 +25051,7 @@ $('#pasteBtn').onclick = async () => { try { const t = await navigator.clipboard
 if (matchMedia('(pointer:coarse)').matches) {
   const arm = () => { try { if (!history.state || !history.state.app) history.pushState({ app: 1 }, ''); } catch (e) {} };
   document.addEventListener('click', arm);
-  window.addEventListener('popstate', () => { const m = [...document.querySelectorAll('.libm.on')].pop(); if (m) { m.classList.remove('on'); return; } if (CURTAB !== 'paste') { goTab('paste'); return; } toast('बाहर जाने के लिए फिर से पीछे दबाएँ'); });
+  window.addEventListener('popstate', () => { if (goBack()) return; toast('बाहर जाने के लिए फिर से पीछे दबाएँ'); });
 }
 if ('serviceWorker' in navigator && /^https:$/.test(location.protocol) && location.hostname === 'pptbook.buxarplot.com' || location.search === '?sw') { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {} }
 function pvShow(title, items) {
@@ -24986,7 +25075,7 @@ $('#pvM').onclick = e => { if (e.target.id === 'pvM') $('#pvM').classList.remove
 async function libRender() {
   const L = libVis(await libIndex()); authUI();
   $('#libNow').innerHTML = LIBCUR ? `अभी खुला चैप्टर: <b>${esc(LIBCUR.name)}</b> — इसमें जो भी बदलाव करेंगे, अपने-आप इसी नाम में सेव होता रहेगा।` : 'अभी जो खुला है उसका कोई नाम नहीं है — "💾 इस नाम से सेव करें" दबाकर चैप्टर का नाम दें।';
-  $('#libList').innerHTML = L.length ? L.map(x => `<div class="libit${LIBCUR && LIBCUR.id === x.id ? ' cur' : ''}" data-id="${x.id}"><b data-l="pdf" class="libnm" title="क्लिक करें — PDF खुलेगी">📕 ${esc(x.name)}</b><button data-l="pdf" class="libpdf">📕 PDF खोलें</button><button data-l="edit">✏️ एडिट करें</button><button data-l="both" title="PPT की सारी स्लाइड और बुक PDF एक साथ">📊 PPT + PDF</button><button data-l="copy" title="कॉपी बनाएँ">⧉</button><button data-l="ren" title="नाम बदलें">✎</button><button data-l="del" title="हटाएँ" style="color:#b3261e">✕</button><small>${x.n} सवाल · ${new Date(x.ts).toLocaleString('hi-IN')}</small></div>`).join('') : '<div class="libempty">अभी कोई फ़ाइल सेव नहीं है।</div>';
+  $('#libList').innerHTML = L.length ? L.map(x => `<div class="libit${LIBCUR && LIBCUR.id === x.id ? ' cur' : ''}" data-id="${x.id}"><b data-l="pdf" class="libnm" title="क्लिक करें — PDF खुलेगी">📕 ${esc(x.name)}</b><button data-l="pdf" class="libpdf">📕 PDF खोलें</button><button data-l="edit">✏️ एडिट करें</button><button data-l="both" title="PPT की सारी स्लाइड और बुक PDF एक साथ">📊 PPT + PDF</button><button data-l="copy" title="कॉपी बनाएँ">⧉</button><button data-l="ren" title="नाम बदलें">✎</button><button data-l="del" title="हटाएँ" style="color:#b3261e">✕</button><small>${x.mk ? ({ ppt: 'PPT', book: 'बुक', ebook: 'ई-बुक' }[x.mk] || '') + ' · ' : ''}${x.n} सवाल · ${new Date(x.ts).toLocaleString('hi-IN')}</small></div>`).join('') : '<div class="libempty">अभी कोई फ़ाइल सेव नहीं है।</div>';
 }
 function dlJSON(obj, name) { const b = new Blob([JSON.stringify(obj)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
 $('#libOpen').onclick = () => { $('#libM').classList.add('on'); libRender(); };
@@ -25003,7 +25092,7 @@ $('#libNew').onclick = async () => {
   const n = prompt('नए चैप्टर का नाम (PPT/बुक का पूरा फ़ॉर्मेट इसी जैसा रहेगा, सवाल खाली):', ''); if (!n || !n.trim()) return;
   if (LIBCUR) { const d = libSnap(); await libPut(LIBCUR.id, LIBCUR.name, d.S, d.Q); }
   const c = { id: libId(), name: n.trim() }, S1 = JSON.parse(JSON.stringify(S));
-  S1.title = n.trim(); await libPut(c.id, c.name, S1, [], ''); libLoad({ S: S1, Q: [], raw: '' }, c); libRender(); $('#libM').classList.remove('on'); goTab('paste'); toast('नया चैप्टर "' + c.name + '" — अब सवाल पेस्ट करें');
+  S1.title = n.trim(); await libPut(c.id, c.name, S1, [], ''); libLoad({ S: S1, Q: [], raw: '' }, c); libRender(); $('#libM').classList.remove('on'); goTab(firstTab()); toast('नया चैप्टर "' + c.name + '" — अब सवाल पेस्ट करें');
 };
 $('#libList').onclick = async e => {
   const b = e.target.closest('[data-l]'); if (!b) return; const id = b.closest('.libit').dataset.id, L = await libIndex(), it = L.find(x => x.id === id); if (!it) return;
@@ -25499,6 +25588,10 @@ function renderImgPickers() {
 }
 
 /* ---------- settings binding ---------- */
+function tabNames() {
+  const T = { paste: 'पेस्ट', list: S.mode === 'notes' ? 'मैटर' : 'सवाल', set: S.mk === 'ppt' ? 'हेडर-फ़ुटर' : 'हेडिंग', ppt: 'PPT', book: S.mk === 'ebook' ? 'ई-बुक' : 'बुक' };
+  (S.mk === 'ppt' ? ['paste', 'list', 'set', 'ppt'] : ['set', 'paste', 'list', 'book']).forEach((k, i) => { $(`#tabs button[data-t=${k}]`).firstChild.textContent = (i + 1) + '. ' + T[k] + ' '; });
+}
 function syncInputs() {
   const S = syncS();
   $$('[data-k]').forEach(el => { const v = S[el.dataset.k]; if (el.type === 'checkbox') el.checked = !!v; else el.value = v == null ? '' : v; });
@@ -25510,12 +25603,12 @@ function syncInputs() {
   $$('[data-show]').forEach(x => x.textContent = S[x.dataset.show]);
   $('#biBox').style.display = S.lang === 'both' ? 'block' : 'none';
   try { renderSw(); } catch (e) {}
-  $('#modeHint').textContent = S.mode === 'notes' ? 'मैटर जैसा लिखा है वैसा ही आएगा। # वाली लाइन टाइटल, ## सब-टाइटल, ### बड़ी हेडिंग, **मोटी लाइन** छोटी हेडिंग, 1. / • वाली लाइनें पॉइंट, बाकी पैराग्राफ़ बनेंगे। बुक 2 कॉलम में सजकर बनेगी, PPT में हर हेडिंग से नई स्लाइड।' : 'Q1. / 1. वाले नंबर और (A) (B) वाले ऑप्शन पहचाने जाएँगे। जहाँ नंबर नहीं है वहाँ नंबर नहीं लगेगा।';
+  $('#modeHint').textContent = S.mode === 'notes' ? 'मैटर जैसा लिखा है वैसा ही आएगा। # वाली लाइन टाइटल, ## सब-टाइटल, ### बड़ी हेडिंग, **मोटी लाइन** छोटी हेडिंग, 1. / • वाली लाइनें पॉइंट, बाकी पैराग्राफ़ बनेंगे। ' + (S.mk === 'ppt' ? 'PPT में हर हेडिंग से नई स्लाइड।' : (+S.cols === 1 ? '1' : '2') + ' कॉलम में सजकर बनेगा।') : 'Q1. / 1. वाले नंबर और (A) (B) वाले ऑप्शन पहचाने जाएँगे। जहाँ नंबर नहीं है वहाँ नंबर नहीं लगेगा।';
   $('#pasteH').textContent = S.mode === 'notes' ? 'मैटर यहाँ पेस्ट या टाइप करें' : 'सवाल यहाँ पेस्ट करें';
-  $('#doParse').textContent = S.mode === 'notes' ? '✔ बुक बनाएँ' : '✔ सवाल बनाएँ';
+  $('#doParse').textContent = S.mode === 'notes' ? (S.mk === 'ppt' ? '✔ PPT बनाएँ' : S.mk === 'ebook' ? '✔ ई-बुक बनाएँ' : '✔ बुक बनाएँ') : '✔ सवाल बनाएँ';
   $('#qopts').style.display = $('#qhint').style.display = S.mode === 'notes' ? 'none' : '';
   $('#raw').placeholder = S.mode === 'notes' ? 'ChatGPT से कॉपी किया मैटर / नोट्स यहाँ पेस्ट करें…' : 'ChatGPT से कॉपी किए सवाल यहाँ पेस्ट करें…\n\nQ1. भारत की राजधानी क्या है?\n(A) मुंबई (B) नई दिल्ली (C) कोलकाता (D) चेन्नई';
-  $('#tabs button[data-t=list]').firstChild.textContent = S.mode === 'notes' ? '2. मैटर ' : '2. सवाल ';
+  tabNames();
   $('#krnote').style.display = S.offHi === 'Kruti Dev 010' ? 'block' : 'none';
   $('#krnote2').style.display = S.wordHi === 'Kruti Dev 010' ? 'block' : 'none';
 }
@@ -25752,7 +25845,7 @@ $('#ofList').onclick = async e => {
 
 /* ---------- my templates (Google login): make your own from the current design, delete ready-made ones ---------- */
 var MYT = { mine: [], hidden: [] }, TPLSEL = null;
-const MYT_SKIP = ['title', 'subtitle', 'titleAuto', 'bookOv', 'prof', 'cv', 'scope', 'pv', 'mode', 'tpl'];
+const MYT_SKIP = ['title', 'subtitle', 'titleAuto', 'bookOv', 'prof', 'cv', 'scope', 'pv', 'mode', 'tpl', 'mk', 'ks'];
 const mytKey = () => 'mytpl_' + (CLOUD.uid || '');
 function allTpls() { const M = MYT || {}; return (M.mine || []).map(t => Object.assign({ my: true }, t)).concat(TPLS.filter(t => !(M.hidden || []).includes(t.id))); }
 async function mytLoad() {
@@ -25874,13 +25967,70 @@ $('#presetPpt').onclick = () => {
 };
 /* ---------- write anything on one slide ---------- */
 $('#stAdd').onclick = () => {
-  const D = slideList()[pv]; if (!simgHost(D)) return toast('इस स्लाइड पर नहीं लिख सकते');
-  const v = prompt('इस स्लाइड पर क्या लिखना है?', ''); if (!v || !v.trim()) return;
-  stextList(D, true).push({ t: v.trim(), x: 8, y: 72, ww: 50, fs: 28, c: S.qFg, b: true });
-  save(); changed(false); toast('लिखा जुड़ गया — पकड़कर कहीं भी रखें, ऊपर के बटन से छोटा-बड़ा/रंग बदलें');
+  if (!Q.length) return slideWrite();
+  const D = slideList()[pv]; if (!simgHost(D)) return toast('यह उत्तर कुंजी की स्लाइड है, इस पर नहीं लिख सकते');
+  const T = stextList(D, true); T.push({ t: '', x: 8, y: 72, ww: 50, fs: 28, c: S.qFg, b: true });
+  drawPreview(); sledOpen('s' + (T.length - 1), $('#sprev').querySelector(`[data-st="${T.length - 1}"]`));
 };
-document.addEventListener('dblclick', e => { const b = e.target.closest('.stbox'); if (!b) return; const T = stextList(slideList()[pv]), t = T[+b.dataset.st]; if (!t) return; const v = prompt('लिखा बदलें:', t.t); if (v != null) { t.t = v; save(); changed(false); } });
-$('#stEditQ').onclick = () => { const t = $('#curq textarea'); if (!t) return toast('इस स्लाइड पर बदलने लायक सवाल नहीं है'); t.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => t.focus(), 300); };
+$('#stEditQ').onclick = () => {
+  if (!Q.length) return slideWrite();
+  const D = slideList()[pv]; if (D.t === 'title') return sledOpen('T');
+  if (D.t === 'q' && D.sub == null) return sledOpen('q' + D.i);
+  if (D.t === 'note') return sledOpen('q' + (D.items.length ? D.items[0] : D.head));
+  const t = $('#curq textarea'); if (!t) return toast('इस स्लाइड पर बदलने लायक सवाल नहीं है'); t.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => t.focus(), 300);
+};
+/* ---------- edit right on the slide: q<i> question/heading, o<i>_<j> option, x<i> note, s<j> written line, T/U title ---------- */
+let SL = null;
+function slideWrite() { // nothing pasted yet: make the first slide and start writing on it
+  Q.push({ id: uid++, prefix: '', text: '', opts: [], extra: [], img: null }); pv = slideList().length - 1; renderQs(); drawPreview(); sledOpen('q' + (Q.length - 1)); if (SL) SL.fresh = true;
+}
+function tapEdit(x, y) {
+  const h = document.elementsFromPoint(x, y).map(el => el.closest && el.closest('#sprev [data-ed]')).find(Boolean), D = slideList()[pv];
+  if (h) return sledOpen(h.dataset.ed, h);
+  if (D && D.t === 'q' && D.sub != null) return $('#stEditQ').click();
+  if (D && D.t === 'q') return sledOpen('q' + D.i);
+  if (D && D.t === 'note') return sledOpen('q' + (D.items.length ? D.items[D.items.length - 1] : D.head));
+}
+function sledRef(id) {
+  const c = id[0], [i, j] = id.slice(1).split('_').map(Number), q = Q[i];
+  if (c === 'T' || c === 'U') { const k = c === 'T' ? 'title' : 'subtitle'; return { get: () => S[k] || '', set: v => { S[k] = v.replace(/\n/g, ' '); S.titleAuto = false; $$(`[data-k=${k}]`).forEach(x => x.value = S[k]); }, ph: c === 'T' ? 'बड़ा नाम' : 'छोटी लाइन', t: c }; }
+  if (c === 's') { const t = stextList(slideList()[pv])[i]; return t && { get: () => t.t, set: v => { t.t = v; }, ph: 'यहाँ लिखें', t: 's', o: t }; }
+  if (!q) return null;
+  if (c === 'o') return q.opts[j] && { get: () => q.opts[j].text, set: v => { q.opts[j].text = v; }, ph: 'ऑप्शन', t: 'o', q, i, j };
+  if (c === 'x') return { get: () => q.extra.map(x => x.t).join('\n'), set: v => { q.extra = v.split('\n').filter(x => x.trim()).map(t => ({ t, ans: ansRe.test(t) })); }, ph: 'उत्तर / नोट', t: 'x', q, i };
+  return { get: () => q.text, set: v => { q.text = v; if (q.kind === 'table') q.rows = v.split('\n').filter(l => l.trim()).map(l => l.split('|').map(c => c.trim())); }, ph: 'यहाँ सवाल लिखें', t: q.kind ? 'k' : 'q', q, i };
+}
+function sledOpen(id, el) {
+  sledClose(true); const R = sledRef(id); if (!R) return; const box = $('#sprev'), card = $('#slCard'), sl = $('#sled'), ta = $('#sledT');
+  el = el && el.isConnected ? el : box.querySelector(`[data-ed="${id}"]`);
+  const b = box.getBoundingClientRect(), c = card.getBoundingClientRect(), r = el ? (el.closest('.e, .simgbox') || el).getBoundingClientRect() : { left: b.left, top: b.top + b.height * .15, width: b.width };
+  const w = Math.min(c.width - 12, Math.max(r.width + 16, Math.min(b.width, 340))), left = Math.max(6, Math.min(r.left - c.left - 8, c.width - w - 6));
+  sl.hidden = false; sl.style.width = w + 'px'; sl.style.left = left + 'px'; sl.style.top = Math.max(r.top, b.top) - c.top - 8 + 'px';
+  const px = el ? parseFloat(getComputedStyle(el).fontSize) || 16 : 18;
+  ta.style.fontSize = Math.max(16, Math.min(30, px)) + 'px'; ta.style.background = R.t === 'o' && S.optBoxOn === '1' ? S.optBox : S.bg; ta.style.color = R.o ? R.o.c || S.qFg : R.t === 'o' ? S.optFg : S.qFg; ta.style.caretColor = ta.style.color;
+  ta.value = R.get(); ta.placeholder = R.ph; SL = { id, R };
+  $('#sledB').innerHTML = '<button class="ok" data-s="ok">✔ हो गया</button>' + (['q', 'o', 's'].includes(R.t) ? '<button data-s="m" title="अक्षर छोटे">A−</button><button data-s="p" title="अक्षर बड़े">A+</button>' : '') + (R.t === 'q' || R.t === 'o' ? '<button data-s="add">+ ऑप्शन</button>' : '') + (R.t === 'o' || R.t === 's' ? '<button data-s="del">🗑 हटाएँ</button>' : '') + (R.t === 'T' && !S.subtitle ? '<button data-s="sub">+ छोटी लाइन</button>' : '');
+  autoH(ta); { const hb = document.querySelector('header').getBoundingClientRect().bottom, t = sl.getBoundingClientRect(); if (t.top < hb + 6) scrollBy(0, t.top - hb - 6); else if (t.top > innerHeight * .55) scrollBy(0, t.top - hb - 40); }
+  ta.focus({ preventScroll: true }); ta.setSelectionRange(ta.value.length, ta.value.length);
+}
+function sledClose(quiet) {
+  if (!SL) return; const { R, fresh } = SL; SL = null; $('#sled').hidden = true; if (document.activeElement === $('#sledT')) $('#sledT').blur();
+  if (R.t === 's' && !R.get().trim()) { const T = stextList(slideList()[pv]), k = T.indexOf(R.o); if (k >= 0) T.splice(k, 1); }
+  if (R.t === 'q' && fresh && !R.q.text.trim() && !R.q.opts.length && Q.length === 1) Q = [];
+  if (!quiet) { save(); renderQs(); drawPreview(); }
+}
+$('#sledT').addEventListener('input', e => { if (!SL) return; SL.R.set(e.target.value); autoH(e.target); $('#qs').dataset.stale = 1; changed(false); });
+$('#sledT').addEventListener('keydown', e => { if (e.key === 'Escape') sledClose(); if (e.key === 'Enter' && SL && ['T', 'U'].includes(SL.R.t)) { e.preventDefault(); sledClose(); } });
+$('#sledB').addEventListener('pointerdown', e => e.preventDefault()); // keep the phone keyboard open
+$('#sledB').onclick = e => {
+  const b = e.target.closest('[data-s]'); if (!b || !SL) return; const a = b.dataset.s, R = SL.R;
+  if (a === 'ok') return sledClose();
+  if (a === 'm' || a === 'p') { const d = a === 'p' ? 2 : -2; if (R.o) R.o.fs = Math.max(6, Math.min(120, R.o.fs + d)); else R.q.fs = Math.max(8, Math.min(90, Math.round(slideAt(pv).fitPt || 24) + d)); changed(false); return toast('अक्षर ' + (d > 0 ? 'बड़े' : 'छोटे') + ' किए (सिर्फ़ इस स्लाइड पर)'); }
+  if (a === 'sub') { sledClose(); return sledOpen('U'); }
+  if (a === 'del') { if (R.t === 'o') R.q.opts.splice(R.j, 1); else R.set(''); return sledClose(); }
+  if (a === 'add') { const n = R.q.opts.length, l0 = (R.q.opts[0] || {}).label || '(A)', set = /[A-H]/.test(l0) ? 'ABCDEFGH' : /[a-h]/.test(l0) ? 'abcdefgh' : /[1-9]/.test(l0) ? '12345678' : /[क-ङ]/.test(l0) ? 'कखगघङच' : ''; const ch = set && set[n]; R.q.opts.push({ label: n ? (ch ? l0.replace(/[A-Ha-h1-9क-ङ]/, ch) : '') : '(A)', text: '' }); const i = R.i; $('#curq').dataset.key = ''; sledClose(); sledOpen('o' + i + '_' + n); }
+};
+document.addEventListener('pointerdown', e => { if (!SL || e.target.closest('#sled')) return; if (!e.target.closest('#sprev')) return sledClose(); const f = SL.fresh; sledClose(true); save(); $('#curq').dataset.key = ''; if (f && !Q.length) { renderQs(); drawPreview(); } }, true);
 /* ---------- PPT: add a slide, duplicate, copy matter from one slide and paste on another ---------- */
 (() => {
   let clip = null;
@@ -25918,14 +26068,63 @@ document.addEventListener('input', e => { const k = e.target.dataset.c; if (k) {
 
 /* ---------- tabs, actions ---------- */
 let tab = 'paste';
-$('#tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; bkDiff(); tab = b.dataset.t; CURTAB = tab; bkAskShow(); try { bkColSide(); } catch (er) {} setTimeout(() => { try { syncInputs(); } catch (er) {} }, 0); if (tab !== 'book') ED.off(); $$('#tabs button').forEach(x => x.classList.toggle('on', x === b)); $$('.panel').forEach(p => p.classList.toggle('on', p.id === tab)); window.scrollTo(0, 0); redraw(true); };
-function goTab(t) { $(`#tabs button[data-t="${t}"]`).click(); }
-let rT;
-function changed(full) { bkDiff(); save(); if (full) renderQs(); clearTimeout(rT); rT = setTimeout(redraw, 120); }
-let bookStale = false;
+var KSK = Object.keys(DEF).filter(k => /^book/.test(k)).concat('paper', 'cols', 'colRule', 'qKeep', 'titleStyle', 'titleBg', 'stripBox', 'hdHead', 'ansKey');
+var EBDEF = { paper: 'Ebook', cols: '1', bookPt: 12, bookEdge: 6, bookOpt: 'auto', bookTitle: '1.4', bookBorder: 'none', qKeep: true }, EBOWN = ['paper', 'cols', 'bookPt', 'bookEdge', 'bookOpt', 'bookTitle', 'bookBorder', 'qKeep'];
+$('#tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; sledClose(); bkDiff(); tab = b.dataset.t; CURTAB = tab; bkAskShow(); try { bkColSide(); } catch (er) {} setTimeout(() => { try { syncInputs(); } catch (er) {} }, 0); if (tab !== 'book') ED.off(); $$('#tabs button').forEach(x => x.classList.toggle('on', x === b)); $$('.panel').forEach(p => p.classList.toggle('on', p.id === tab)); window.scrollTo(0, 0); redraw(true); };
+function goTab(t) { if (S.mk === 'ppt' && t === 'book') t = 'ppt'; else if (S.mk && S.mk !== 'ppt' && t === 'ppt') t = 'book'; if (document.body.classList.contains('athome')) homeOff(); $(`#tabs button[data-t="${t}"]`).click(); }
+/* ---------- first page: PPT / book / e-book; each opens only its own work ---------- */
+const MKN = { ppt: 'PPT बनाएँ', book: 'बुक बनाएँ', ebook: 'ई-बुक बनाएँ' }, firstTab = () => S.mk === 'ppt' ? 'paste' : 'set';
+function kindUI() {
+  const k = S.mk || 'ppt', home = document.body.classList.contains('athome'); document.body.dataset.mk = k;
+  $('#mkNm').textContent = home ? 'PPT, बुक और ई-बुक' : MKN[k]; $('#dlPDFt').textContent = k === 'ebook' ? 'ई-बुक' : 'बुक';
+  // books: institute list sits on the setup page, because it fills the header and footer
+  const pc = $('#profCard'); if (k === 'ppt') { if (pc.parentElement.id !== 'paste') $('#paste').prepend(pc); } else if ($('#profSel').options.length > 1) $('#set').firstElementChild.after(pc); else $('#set').append(pc);
+}
+// book and e-book each remember their own page size, columns, letters and colours
+function setKind(k) {
+  const from = S.mk === 'ebook' ? 'ebook' : 'book', to = k === 'ebook' ? 'ebook' : 'book';
+  if (from !== to) {
+    if (ED.edited && !confirm('बुक में हाथ से किए बदलाव (✏️ एडिट वाले) यहाँ नहीं आएँगे और हट जाएँगे। आगे बढ़ूँ?')) return false;
+    bkDiff(); const o = {}; KSK.forEach(x => o[x] = S[x]); S.ks = Object.assign({}, S.ks, { [from]: JSON.parse(JSON.stringify(o)) });
+    Object.assign(S, S.ks[to] || (to === 'ebook' ? EBDEF : {})); BKSNAP = null; ED.edited = false; $('#bwrap').innerHTML = '';
+  }
+  S.mk = k; kindUI(); return true;
+}
+function homeOff() { document.body.classList.remove('athome'); if (!S.mk) S.mk = tab === 'ppt' ? 'ppt' : 'book'; kindUI(); }
+function goHome() { sledClose(); ED.off(); document.body.classList.add('athome'); kindUI(); homeNow(); window.scrollTo(0, 0); }
+function homeNow() {
+  const n = Q.filter(q => !q.kind).length, has = Q.length > 0, nm = LIBCUR ? LIBCUR.name : (S.title || 'बिना नाम का काम');
+  $('#hmNow').innerHTML = has ? `<span>अभी खुला है: <b>${esc(nm)}</b> <small class="hint">(${n ? n + ' सवाल' : Q.length + ' हिस्से'})</small><br><small class="hint">ऊपर जो चुनेंगे, वह इसी मैटर से बनेगा।</small></span><button class="btn sm" data-hm="go">▶ जारी रखें</button><button class="btn alt sm" data-hm="new">➕ नया खाली शुरू करें</button>` : '<span>पुराना काम खोलना हो तो:</span><button class="btn alt sm" data-hm="lib">📁 मेरी फ़ाइलें</button>';
+}
+async function startNew() {
+  if (LIBCUR) { const d = libSnap(); await libPut(LIBCUR.id, LIBCUR.name, d.S, d.Q, d.raw); }
+  else if (Q.length && !confirm('अभी वाला काम किसी नाम से सेव नहीं है, वह हट जाएगा।\n\nOK = हटाकर नया शुरू करें\nCancel = रहने दें')) return;
+  clearTimeout(rawT); libSetCur(null); Q = []; S.title = S.subtitle = ''; S.titleAuto = false; delete S.titleImgs; delete S.titleTexts; pv = 0; lastRaw = ''; LIBRAW0 = ''; $('#raw').value = ''; saveRaw(); $('#pmsg').style.display = 'none';
+  ED.edited = false; $('#bwrap').innerHTML = ''; syncInputs(); changed(true); homeNow(); toast('नया काम तैयार है। अब ऊपर से चुनें क्या बनाना है');
+}
+$('#home').onclick = e => {
+  const c = e.target.closest('.hmc'); if (c) { if (!setKind(c.dataset.mk)) return; $('#toast').style.display = 'none'; save(); goTab(firstTab()); return; }
+  const h = e.target.closest('[data-hm]'); if (!h) return; const a = h.dataset.hm;
+  if (a === 'lib') return $('#libOpen').click();
+  if (a === 'new') return startNew();
+  goTab(S.mk === 'ppt' ? 'ppt' : 'book');
+};
+$('#homeBtn').onclick = goHome;
+$('#dlNext').onclick = () => goTab('paste');
+$('#set').addEventListener('click', e => { const b = e.target.closest('.hfmore'); if (!b) return; const o = b.closest('.hfc').classList.toggle('open'); b.textContent = o ? '▴ कम दिखाएँ' : '🎨 लोगो, रंग, फ़ॉन्ट भी बदलें ▾'; });
+// phone's back button: one step back; false = nothing left to close
+function goBack() {
+  const m = [...document.querySelectorAll('.libm.on')].pop(); if (m) { m.classList.remove('on'); return true; }
+  if (!$('#sled').hidden) { sledClose(); return true; }
+  if (document.body.classList.contains('athome')) return false;
+  if (CURTAB !== firstTab()) { goTab(firstTab()); return true; }
+  goHome(); return true;
+}
+let rT; var bookStale = false;
+function changed(full) { if (tab === 'set' && ED.edited) bookStale = true; bkDiff(); save(); if (full) renderQs(); clearTimeout(rT); rT = setTimeout(redraw, 120); }
 function applyBook(force) { if (ED.edited && force !== true && !confirm('बुक में आपने हाथ से जो बदलाव किए हैं वो हट जाएँगे और बुक नई सेटिंग से दोबारा बनेगी। ठीक है?')) return; bookStale = false; $('#applybar').classList.remove('on'); loadBookFont().then(drawBook); }
-function redraw(fromTab) { if (tab === 'ppt') drawPreview(); if (tab === 'book') { if (!$('#bwrap').children.length) applyBook(true); else if (fromTab === true || !ED.edited) { if (!ED.edited) applyBook(true); } else { bookStale = true; $('#applybar').classList.add('on'); } } if (tab === 'list' && $('#qs').dataset.stale) { $('#qs').dataset.stale = ''; renderQs(); } dockFor(); }
-function dockFor() { const show = { paste: ['dlPPT', 'dlDOC', 'dlPDF'], list: ['dlPPT', 'dlDOC', 'dlPDF'], set: ['dlPPT', 'dlDOC', 'dlPDF'], ppt: ['dlPPT', 'dlSPDF'], book: ['dlDOC', 'dlPDF'] }[tab]; ['dlPPT', 'dlSPDF', 'dlDOC', 'dlPDF'].forEach(id => $('#' + id).style.display = show.includes(id) ? '' : 'none'); }
+function redraw(fromTab) { if (tab === 'ppt') drawPreview(); if (tab === 'book') { if (!$('#bwrap').children.length) applyBook(true); else if (fromTab === true || !ED.edited) { if (!ED.edited) applyBook(true); else if (bookStale) $('#applybar').classList.add('on'); } else { bookStale = true; $('#applybar').classList.add('on'); } } if (tab === 'list' && $('#qs').dataset.stale) { $('#qs').dataset.stale = ''; renderQs(); } dockFor(); }
+function dockFor() { const pp = S.mk === 'ppt', nx = !pp && tab === 'set', use = nx ? ['dlNext'] : pp ? ['dlPPT', 'dlSPDF'] : ['dlDOC', 'dlPDF']; ['dlPPT', 'dlSPDF', 'dlDOC', 'dlPDF', 'dlNext'].forEach(id => $('#' + id).style.display = use.includes(id) ? '' : 'none'); }
 window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { if (tab === 'book') { if (ED.edited) ED.rescale(); else applyBook(true); } else redraw(); }, 150); });
 $('#applyBook').onclick = () => { applyBook(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
 $('#pp').onclick = () => { pv--; drawPreview(); };
@@ -25944,18 +26143,21 @@ function doParse(append, auto) {
     let t = '', st = '';
     if (S.mode === 'notes') { if (r.qs[0] && r.qs[0].kind === 'h1') { t = r.qs.shift().text; if (r.qs[0] && r.qs[0].kind === 'h2') st = r.qs.shift().text; } }
     else { const first = (raw.split('\n').find(l => l.trim()) || '').trim(); const mm = first.match(/^#{1,3}\s+(.+)$/) || first.match(/^\*\*([^*]{2,80})\*\*\s*$/); if (mm && !/^(Q|प्र)/i.test(stripMd(mm[1])) && !TYPE_RE.test(stripMd(mm[1]))) t = stripMd(mm[1]); }
-    if (t) { S.title = t; S.subtitle = st; S.titleAuto = true; }
+    if (t && S.mk && S.mk !== 'ppt' && String(S.title || '').trim() && !S.titleAuto) {
+      // heading was filled on the setup page: keep it; a different heading in the pasted matter stays inside the matter
+      if (t.trim() !== S.title.trim()) { const h = (kind, x, o) => Object.assign({ id: uid++, kind, prefix: '', text: x, opts: [], extra: [], img: null }, o); if (st) r.qs.unshift(h('h2', st)); r.qs.unshift(S.mode === 'notes' ? h('h1', t) : h('h3', t, { qh: 1 })); }
+    } else if (t) { S.title = t; S.subtitle = st; S.titleAuto = true; }
     else if (S.titleAuto) { S.title = ''; S.subtitle = ''; S.titleAuto = false; }
   }
   let detached = '';
   if (!append) { const old = {}; Q.forEach(q => { if (q.kind === 'tag') old[q.text] = q; }); r.qs.forEach(q => { if (q.kind === 'tag' && old[q.text]) tagCopy(q, old[q.text]); }); }
   Q = append ? Q.concat(r.qs) : r.qs;
   const wo = r.qs.filter(q => !q.kind && !q.opts.length).length;
-  msg(S.mode === 'notes' ? `${r.qs.length} हिस्से ${append ? 'जोड़े गए' : 'बने'}। अब "2. सवाल" में जाँच लें या सीधे फ़ाइल डाउनलोड करें।` : `${r.qs.filter(q => !q.kind).length} सवाल ${append ? 'जोड़े गए' : 'मिले'}${wo ? ` (${wo} बिना ऑप्शन के)` : ''}। अब "2. सवाल" में जाँच लें या सीधे फ़ाइल डाउनलोड करें।`);
+  msg(S.mode === 'notes' ? `${r.qs.length} हिस्से ${append ? 'जोड़े गए' : 'बने'}। अब "सवाल" वाले टैब में जाँच लें या सीधे फ़ाइल डाउनलोड करें।` : `${r.qs.filter(q => !q.kind).length} सवाल ${append ? 'जोड़े गए' : 'मिले'}${wo ? ` (${wo} बिना ऑप्शन के)` : ''}। अब "सवाल" वाले टैब में जाँच लें या सीधे फ़ाइल डाउनलोड करें।`);
   pv = 0; syncInputs(); changed(true);
   toast(S.mode === 'notes' ? `बुक तैयार: ${r.qs.length} हिस्से` : `${r.qs.filter(q => !q.kind).length} सवाल मिले`);
   if (detached) setTimeout(() => toast('नया काम शुरू — पुरानी फ़ाइल "' + detached + '" सुरक्षित है। इसे रखना हो तो नीचे "💾 फ़ाइल में सेव करें" दबाएँ'), 1800);
-  if (auto !== 'quiet') setTimeout(() => goTab(S.mode === 'notes' ? 'book' : 'ppt'), 350);
+  if (auto !== 'quiet') setTimeout(() => goTab(S.mk === 'ppt' ? 'ppt' : 'book'), 350);
   if (auto !== 'quiet' && S.lang === 'both') setTimeout(() => translateAll(), 600);
 }
 /* ---------- bilingual: translate with Claude ---------- */
@@ -26115,21 +26317,21 @@ if (!S.area || typeof S.area !== 'object') S.area = { x: 0, y: 0, w: 100, h: 100
 if (S.logo) { if (!S.hiL) S.hiL = S.logo; delete S.logo; }
 S.ansPos = 'with';
 if (S.kruti) { S.offHi = S.wordHi = 'Kruti Dev 010'; } delete S.kruti;
-syncInputs(); renderImgPickers(); renderQs(); dockFor();
+syncInputs(); renderImgPickers(); renderQs(); dockFor(); kindUI(); homeNow();
 IDB.get(KEY).then(d => {
   if (!d || !d.S) return; let lts = 0; try { lts = (JSON.parse(localStorage.getItem(KEY) || '{}').ts) || 0; } catch (e) {}
-  if ((d.ts || 0) > lts) { S = Object.assign({}, DEF, d.S); migS(); try { fixImgs(S, 'titleImgs'); } catch (e) {} Q = d.Q || []; syncInputs(); renderImgPickers(); renderQs(); try { renderSw(); } catch (e) {} changed(false); document.dispatchEvent(new Event('pb-restored')); }
+  if ((d.ts || 0) > lts) { S = Object.assign({}, DEF, d.S); migS(); try { fixImgs(S, 'titleImgs'); } catch (e) {} Q = d.Q || []; syncInputs(); renderImgPickers(); renderQs(); try { renderSw(); } catch (e) {} changed(false); kindUI(); homeNow(); document.dispatchEvent(new Event('pb-restored')); }
   saveSt(true, d.ts);
 });
 /* ---------- institute profiles: save all look settings under a name ---------- */
 (() => {
-  const PK = KEY + '_profiles', SKIP = ['title', 'subtitle', 'titleAuto', 'pv', 'cv', 'scope', 'prof'];
+  const PK = KEY + '_profiles', SKIP = ['title', 'subtitle', 'titleAuto', 'pv', 'cv', 'scope', 'prof', 'mk', 'ks'];
   let PC = null;
   const load = () => { if (PC) return PC; try { PC = JSON.parse(localStorage.getItem(PK) || '{}') || {}; } catch (e) { PC = {}; } return PC; };
   const store = P => { PC = P; IDB.set(PK, JSON.parse(JSON.stringify(P))); try { localStorage.setItem(PK, JSON.stringify(P)); } catch (e) {} return true; };
   IDB.get(PK).then(v => { if (v && Object.keys(v).length >= Object.keys(load()).length) { PC = v; fill(); } });
   document.addEventListener('pb-restored', () => fill());
-  const pick = () => { const o = {}; Object.keys(S).forEach(k => { if (!SKIP.includes(k)) o[k] = S[k]; }); return JSON.parse(JSON.stringify(o)); };
+  const pick = () => { const o = {}; Object.keys(S).forEach(k => { if (!SKIP.includes(k)) o[k] = S[k]; }); if (S.mk === 'ebook' && S.ks && S.ks.book) Object.assign(o, S.ks.book); return JSON.parse(JSON.stringify(o)); };
   function fill() {
     const P = load(), names = Object.keys(P).sort();
     $('#profSel').innerHTML = `<option value="">— इंस्टीट्यूट चुनें —</option>` + names.map(n => `<option${n === S.prof ? ' selected' : ''}>${esc(n)}</option>`).join('');
@@ -26138,7 +26340,7 @@ IDB.get(KEY).then(d => {
   }
   function use(name) {
     const P = load(), pr = P[name]; if (!pr) return;
-    Object.keys(pr).forEach(k => { if (!SKIP.includes(k)) S[k] = pr[k]; });
+    const eb = S.mk === 'ebook'; Object.keys(pr).forEach(k => { if (SKIP.includes(k)) return; if (eb && KSK.includes(k)) { S.ks = S.ks || {}; (S.ks.book = S.ks.book || {})[k] = pr[k]; if (EBOWN.includes(k)) return; } S[k] = pr[k]; });
     S.prof = name; save(); syncInputs(); renderImgPickers(); try { renderSw(); } catch (e) {}
     fill(); changed(false);
     if (tab === 'book') applyBook();
